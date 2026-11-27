@@ -1062,33 +1062,48 @@ async function pimV(){
  try{const F=await api('pimList',S.t);if(S.view!=='pim'||!$('#pmBody'))return;
   if(JSON.stringify(F)!==JSON.stringify(S._pimL)){S._pimL=F;$('#pmBody').innerHTML=pimTbody_(F)}}catch(e){}} // hanya isi tabel yang diganti, isian formulir tidak terganggu
 // ---------- Kalkulator Perjalanan (Admin Bidang & Super Admin): hitung perkiraan biaya perjalanan dinas. Hanya MEMBACA tarif & DPA; tidak menyimpan apa pun ----------
-// Biaya = tarif per hari x lama (hari) x jumlah petugas. Sisa DPA setelah perjalanan dihitung sama seperti peringatan di formulir Input (Sisa DPA - ST lain belum berkwitansi - perkiraan ini).
-async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Luar Daerah'],st=S.kalk=S.kalk||{jn:'Luar Kota',org:1,hr:1,tf:null,bd:''};
- if(!BD.includes(st.bd))st.bd=BD[0];if(st.tf===null)st.tf=tarifFor(st.jn);
- $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-1">Kalkulator Perjalanan</h1><p class="text-xs mb-3" style="color:var(--text-2)">Hitung perkiraan biaya perjalanan dinas sebelum Surat Tugas diterbitkan. Tarif bawaan diambil dari Pengaturan Cetak (Tarif Kwitansi) dan boleh diubah di sini untuk simulasi. Tidak ada data yang disimpan.</p>
+// Biaya utama = tarif per hari x lama (hari) x jumlah petugas. Khusus jenis "Luar Daerah" tampil komponen tambahan (opsional): transport keluar daerah, penginapan, transport lokal.
+// Sisa DPA setelah perjalanan dihitung sama seperti peringatan di formulir Input (Sisa DPA - ST lain belum berkwitansi - perkiraan ini).
+async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Luar Daerah'],st=S.kalk=S.kalk||{jn:'Luar Kota',org:1,hr:1,tf:null,bd:'',c1:1,t1:0,n1:2,c2:1,t2:0,n2:null,k2:2,c3:0,t3:0,n3:1};
+ if(!BD.includes(st.bd))st.bd=BD[0];if(st.tf===null)st.tf=tarifFor(st.jn);if(st.n2===null)st.n2=Math.max(0,st.hr-1);
+ const dot=n=>String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),num=i=>Number(String($(i).value).replace(/\D/g,''))||0,rp=n=>'Rp '+dot(n),int=(i,m)=>Math.max(m,Math.round(Number($(i).value)||0));
+ const opt=(k,jd,ket,isi)=>`<div class="glass p-4 mb-3" id="ko${k}"><label class="flex items-center gap-2" style="cursor:pointer"><input type="checkbox" id="kc${k}" ${st['c'+k]?'checked':''} style="width:18px;height:18px"><b>${jd}</b><small style="color:var(--text-2);margin-left:auto">${ket}</small></label><div class="grid gap-3 md:grid-cols-3 mt-3" id="kd${k}">${isi}</div></div>`;
+ $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-1">Kalkulator Perjalanan</h1><p class="text-xs mb-3" style="color:var(--text-2)">Hitung perkiraan biaya perjalanan dinas sebelum Surat Tugas diterbitkan. Tarif bawaan diambil dari Pengaturan Cetak (Tarif Kwitansi) dan boleh diubah di sini untuk simulasi. Untuk jenis <b>Luar Daerah</b> tersedia komponen tambahan (transport, penginapan). Tidak ada data yang disimpan.</p>
  <div class="glass p-5 mb-4"><div class="grid gap-3 md:grid-cols-3">
  <div><label for="kj">Jenis Perjalanan</label><select id="kj" class="inp">${jns.map(j=>`<option${j===st.jn?' selected':''}>${j}</option>`).join('')}</select></div>
- <div><label for="kt">Tarif per Hari (Rp)</label><input id="kt" type="number" min="0" step="1000" class="inp" value="${st.tf}"></div>
+ <div><label for="kt">Tarif per Hari (Rp)</label><input id="kt" type="text" inputmode="numeric" class="inp krp" value="${dot(st.tf)}"></div>
  <div><label for="kb">Bidang</label>${sup()?`<select id="kb" class="inp">${BD.map(b=>`<option${b===st.bd?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="kb" class="inp" value="${esc(st.bd)}" readonly>`}</div>
  <div><label for="ko">Jumlah Petugas</label><input id="ko" type="number" min="1" class="inp" value="${st.org}"></div>
  <div><label for="kh">Lama Perjalanan (hari)</label><input id="kh" type="number" min="1" class="inp" value="${st.hr}"></div></div></div>
- <div class="grid gap-3 md:grid-cols-2 mb-4"><div class="glass p-5"><small style="color:var(--text-2)">Biaya per Petugas</small><div id="kpp" class="text-2xl font-bold">-</div></div><div class="glass p-5"><small style="color:var(--text-2)">Total Perkiraan Biaya</small><div id="ktt" class="text-2xl font-bold" style="color:var(--accent-text)">-</div></div></div>
- <p id="krm" class="text-xs mb-4" style="color:var(--text-2)"></p><div id="kdpa"></div>
+ <div id="kx" style="display:none"><b class="block mb-2">Komponen Tambahan (opsional)</b>
+ ${opt(1,'Transport keluar daerah','pergi-pulang per petugas',`<div><label for="kt1">Biaya per orang sekali jalan (Rp)</label><input id="kt1" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t1)}"></div><div><label for="kn1">Kali perjalanan</label><input id="kn1" type="number" min="1" class="inp" value="${st.n1}"></div>`)}
+ ${opt(2,'Penginapan','per kamar per malam',`<div><label for="kt2">Tarif per kamar per malam (Rp)</label><input id="kt2" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t2)}"></div><div><label for="kn2">Jumlah malam</label><input id="kn2" type="number" min="0" class="inp" value="${st.n2}"></div><div><label for="kk2">Orang per kamar</label><input id="kk2" type="number" min="1" class="inp" value="${st.k2}"></div>`)}
+ ${opt(3,'Transport lokal di tujuan','per hari, per kendaraan',`<div><label for="kt3">Biaya per hari (Rp)</label><input id="kt3" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t3)}"></div><div><label for="kn3">Jumlah kendaraan</label><input id="kn3" type="number" min="1" class="inp" value="${st.n3}"></div>`)}</div>
+ <div class="glass p-5 mb-4"><small style="color:var(--text-2)">Rincian Biaya</small><table class="w-full mt-1" id="krn"></table></div>
+ <div class="grid gap-3 md:grid-cols-2 mb-4"><div class="glass p-5"><small style="color:var(--text-2)">Rata-rata per Petugas</small><div id="kpp" class="text-2xl font-bold">-</div></div><div class="glass p-5"><small style="color:var(--text-2)">Total Perkiraan Biaya</small><div id="ktt" class="text-2xl font-bold" style="color:var(--accent-text)">-</div></div></div>
+ <div id="kdpa"></div>
  <div class="flex gap-2 flex-wrap"><button class="btn" id="kin"><span class="ms">edit_document</span> Lanjut ke Input Surat Tugas</button><button class="btn2" id="krs"><span class="ms">restart_alt</span> Reset</button></div>`;
- const hit=()=>{const tf=Math.max(0,Number($('#kt').value)||0),org=Math.max(1,Math.round(Number($('#ko').value)||1)),hr=Math.max(1,Math.round(Number($('#kh').value)||1)),bd=$('#kb').value,pp=tf*hr,est=pp*org;
-  st.jn=$('#kj').value;st.tf=tf;st.org=org;st.hr=hr;st.bd=bd;
-  $('#kpp').textContent=rpf(pp);$('#ktt').textContent=rpf(est);$('#krm').textContent=org+' petugas × '+hr+' hari × '+rpf(tf)+' ('+st.jn+') = '+rpf(est);
+ const hit=()=>{const tf=num('#kt'),org=int('#ko',1),hr=int('#kh',1),bd=$('#kb').value,luar=$('#kj').value==='Luar Daerah',rows=[];let est=tf*hr*org;
+  rows.push([org+' petugas × '+hr+' hari × '+rp(tf)+' ('+$('#kj').value+')',tf*hr*org]);
+  $('#kx').style.display=luar?'':'none';[1,2,3].forEach(k=>{st['c'+k]=$('#kc'+k).checked?1:0;$('#kd'+k).style.display=st['c'+k]?'':'none'});
+  if(luar){if(st.c1){const a=num('#kt1')*int('#kn1',1)*org;est+=a;rows.push(['Transport keluar daerah: '+org+' orang × '+int('#kn1',1)+' kali × '+rp(num('#kt1')),a])}
+   if(st.c2){const km=Math.ceil(org/int('#kk2',1)),b=num('#kt2')*int('#kn2',0)*km;est+=b;rows.push(['Penginapan: '+km+' kamar × '+int('#kn2',0)+' malam × '+rp(num('#kt2')),b])}
+   if(st.c3){const c=num('#kt3')*hr*int('#kn3',1);est+=c;rows.push(['Transport lokal: '+int('#kn3',1)+' kendaraan × '+hr+' hari × '+rp(num('#kt3')),c])}}
+  st.jn=$('#kj').value;st.tf=tf;st.org=org;st.hr=hr;st.bd=bd;st.t1=num('#kt1');st.n1=int('#kn1',1);st.t2=num('#kt2');st.n2=int('#kn2',0);st.k2=int('#kk2',1);st.t3=num('#kt3');st.n3=int('#kn3',1);
+  $('#krn').innerHTML=rows.map(r=>`<tr><td class="t">${esc(r[0])}</td><td class="t" style="text-align:right;white-space:nowrap">${rp(r[1])}</td></tr>`).join('')+(rows.length>1?`<tr><td class="t"><b>Total</b></td><td class="t" style="text-align:right"><b>${rp(est)}</b></td></tr>`:'');
+  $('#kpp').textContent=rp(est/org);$('#ktt').textContent=rp(est);
   const el=$('#kdpa'),r=S.dpaCache[y];if(!r){el.innerHTML='';return}const rec=r.find(x=>x.Bidang===bd);
   if(!rec){el.innerHTML='';return}
   if(!rec.Pagu){el.innerHTML=`<div class="dw dw-info mb-4"><span class="ms">info</span><div>Pagu DPA Bidang <b>${esc(bd)}</b> tahun ${esc(y)} belum diisi, sehingga sisa anggaran tidak dapat dibandingkan.</div></div>`;return}
   const K=idxST_(S.kwi);let pend=0;(S.d||[]).forEach(x=>{if(x.Bidang===bd&&String(x.TglST).slice(0,4)===y&&!K.has(x.NoST))pend+=tarifFor(x.JenisPerjalanan||'Luar Kota')*(Number(x.Lama)||0)});
   const sisa=rec.Sisa-pend-est,lvl=sisa<0?'minus':sisa<rec.Pagu*0.1?'tipis':'aman',jd={minus:'⚠ Sisa DPA TIDAK MENCUKUPI untuk perjalanan ini',tipis:'Perhatian: Sisa DPA hampir habis (di bawah 10% Pagu)',aman:'Sisa DPA mencukupi'}[lvl];
   el.innerHTML=`<div class="dw dw-${lvl} mb-4"><span class="ms">${lvl==='aman'?'account_balance_wallet':'warning'}</span><div><b>${jd}</b>
-  <div class="dw-g"><span>Sisa DPA Bidang ${esc(bd)} ${esc(y)}</span><b>${rpf(rec.Sisa)}</b><small>Pagu ${rpf(rec.Pagu)} − Kwitansi terbit ${rpf(rec.Jumlah)}</small>
-  <span>ST lain belum ada Kwitansi</span><b>${rpf(pend)}</b><small>perkiraan, belum masuk realisasi</small>
-  <span>Perkiraan sisa setelah perjalanan ini</span><b class="dw-s">${rpf(sisa)}</b><small>${(sisa/rec.Pagu*100).toFixed(1).replace('.',',')}% dari Pagu</small></div></div></div>`};
- $('#kj').onchange=()=>{$('#kt').value=tarifFor($('#kj').value);hit()};
- ['#kt','#ko','#kh'].forEach(i=>$(i).oninput=hit);if(sup())$('#kb').onchange=hit;
+  <div class="dw-g"><span>Sisa DPA Bidang ${esc(bd)} ${esc(y)}</span><b>${rp(rec.Sisa)}</b><small>Pagu ${rp(rec.Pagu)} − Kwitansi terbit ${rp(rec.Jumlah)}</small>
+  <span>ST lain belum ada Kwitansi</span><b>${rp(pend)}</b><small>perkiraan, belum masuk realisasi</small>
+  <span>Perkiraan sisa setelah perjalanan ini</span><b class="dw-s">${rp(sisa)}</b><small>${(sisa/rec.Pagu*100).toFixed(1).replace('.',',')}% dari Pagu</small></div></div></div>`};
+ document.querySelectorAll('.krp').forEach(el=>el.addEventListener('input',()=>{const d=el.value.slice(el.selectionStart||0).replace(/\D/g,'').length;el.value=dot(String(el.value).replace(/\D/g,''));let p=el.value.length,c=0;while(p>0&&c<d){p--;if(/\d/.test(el.value[p]))c++}el.setSelectionRange(p,p);hit()})); // titik pemisah ribuan otomatis saat mengetik
+ $('#kj').onchange=()=>{$('#kt').value=dot(tarifFor($('#kj').value));hit()};
+ ['#ko','#kn1','#kn2','#kk2','#kn3','#kc1','#kc2','#kc3'].forEach(i=>{$(i).oninput=hit;$(i).onchange=hit});$('#kh').oninput=()=>{if($('#kc2').checked)$('#kn2').value=Math.max(0,int('#kh',1)-1);hit()};if(sup())$('#kb').onchange=hit;
  $('#krs').onclick=()=>{S.kalk=null;kalkV()};$('#kin').onclick=()=>{S.view='input';S.page=1;shell()};
  hit();
  if(!S.dpaCache[y]){try{S.dpaCache[y]=await api('dpaGet',S.t,y)}catch(e){}if($('#kdpa')&&S.view==='kalk')hit()}} // sisa DPA dimuat di belakang layar; hitungan biaya sudah tampil lebih dulu
