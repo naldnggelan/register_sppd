@@ -408,3 +408,27 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 #side.collapsed .nt-tree{display:none}
 .hp-mati #natal *{animation:none!important}
 @media(prefers-reduced-motion:reduce){#natal *{animation:none!important}}
+
+/* ---------- CMS (Cash Management System): responsif di HP ---------- */
+.cms-act{display:flex;gap:.75rem;flex-wrap:wrap}
+@media(max-width:640px){
+ .cms-f{display:grid!important;grid-template-columns:1fr 1fr;gap:.75rem!important}
+ .cms-f>div{min-width:0}
+ .cms-f>.cms-w{grid-column:1/-1}
+ .cms-f .inp{width:100%!important;min-width:0;box-sizing:border-box}
+ .cms-f #cmkb{min-width:0!important;width:100%}
+ .cms-f #cmkd{width:100%!important}
+ .cms-act{display:grid;grid-template-columns:1fr 1fr}
+ .cms-act .btn,.cms-act .btn2{width:100%;justify-content:center}
+ table.cms-tb{min-width:0!important;display:block}
+ .cms-tb thead{display:none}
+ .cms-tb tbody{display:block}
+ .cms-tb tr{display:block;padding:.5rem .15rem;border-bottom:1px solid var(--line)}
+ .cms-tb tr:last-child{border-bottom:0}
+ .cms-tb td.t{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.2rem .5rem;border:0;text-align:right}
+ .cms-tb td.t::before{content:attr(data-l);flex:none;color:var(--text-2);font-size:.75rem;text-align:left}
+ .cms-tb td.t:empty{display:none}
+ .cms-tb td.t b,.cms-tb td.t{overflow-wrap:anywhere}
+ .cms-k{min-width:0!important;flex:1 1 calc(50% - .4rem)!important;padding:.55rem .8rem!important;border-radius:1rem!important}
+ .cms-k .text-lg{font-size:1rem;line-height:1.3}
+}
