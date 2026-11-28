@@ -612,10 +612,22 @@ async function bkuV(){let bl=S.bkuCache;if(!bl){bl=S.bkuCache=S.bidang&&BID.incl
  <p class="text-xs mb-3" style="color:var(--text-2)">Disusun otomatis dari Pagu DPA dan Kwitansi yang sudah terbit, jadi selalu tersinkron dengan Surat Tugas dan Kwitansi.</p>
  <div class="glass p-4 mb-4 flex flex-wrap items-end gap-3">${bl.length>1?`<div><label for="bb">Bidang</label><select id="bb" class="inp" style="width:auto">${bl.map(b=>`<option ${b==S.bb?'selected':''}>${b}</option>`).join('')}</select></div>`:''}
  <div><label for="by">Tahun</label><select id="by" class="inp" style="width:auto">${yrs().map(y=>`<option ${y==S.by?'selected':''}>${y}</option>`).join('')}</select></div>
- <button class="btn" id="bg"><span class="ms">auto_awesome</span> Generate BKU</button><button class="btn2" id="xx"><span class="ms">download</span> Export Excel</button></div>`;
+ <button class="btn" id="bg"><span class="ms">auto_awesome</span> Generate BKU</button><button class="btn2" id="xx"><span class="ms">download</span> Export Excel</button></div><div id="bkres"></div>`;
  if($('#bb'))$('#bb').onchange=e=>{S.bb=e.target.value;bkuV()};$('#by').onchange=e=>{S.by=e.target.value;bkuV()};
  $('#bg').onclick=async()=>{const done=busy($('#bg'),'Menyusun BKU…');try{const key=S.bb+'|'+S.by;const v=await run(()=>api('bkuPreview',S.t,key));if(v)prev(v,key,'bkuPdf')}finally{done()}};
- $('#xx').onclick=async()=>{const done=busy($('#xx'),'Membuat Excel…');try{const p=await run(()=>api('exportBkuXlsx',S.t,S.bb+'|'+S.by),'Excel siap diunduh');if(p)dlXlsx(p)}finally{done()}}}
+ $('#xx').onclick=async()=>{const done=busy($('#xx'),'Membuat Excel…');try{const p=await run(()=>api('exportBkuXlsx',S.t,S.bb+'|'+S.by),'Excel siap diunduh');if(p)dlXlsx(p)}finally{done()}};
+ bkuTampil_()}
+// BKU tampil langsung di halaman (tanpa menunggu klik Generate). Hasil terakhir disimpan di memori saja: buka ulang tampil seketika, lalu diperbarui di belakang.
+function bkuIsi_(v){const box=$('#bkres');if(!box)return;box.innerHTML='<div class="glass p-2" style="height:calc(100vh - 300px);min-height:420px;display:flex"><iframe id="bkfr" title="Buku Kas Umum (BKU)" style="flex:1;border:0;border-radius:.5rem;background:#cfd8d3"></iframe></div>';
+ const fr=$('#bkfr'),pas=()=>{try{const d=fr.contentDocument;if(!d||!d.documentElement)return;d.documentElement.style.zoom='';const lebar=Math.max(d.documentElement.scrollWidth,840),k=fr.clientWidth/lebar;d.documentElement.style.zoom=k<1?k.toFixed(3):''}catch(e){}};
+ fr.addEventListener('load',()=>{pas();setTimeout(pas,300)});fr.srcdoc=PRINT_CSS+v;
+ if(S._bkuPas)removeEventListener('resize',S._bkuPas);S._bkuPas=()=>{if($('#bkfr'))pas()};addEventListener('resize',S._bkuPas)}
+async function bkuTampil_(){const key=S.bb+'|'+S.by,box=$('#bkres');if(!box)return;S.bkuPv=S.bkuPv||{};
+ if(S.bkuPv[key])bkuIsi_(S.bkuPv[key]);else box.innerHTML='<div class="glass p-4 text-sm" style="color:var(--text-2)"><span class="spin"></span> Menyusun BKU…</div>';
+ let v=null;try{v=await run(()=>api('bkuPreview',S.t,key))}catch(e){}
+ if(S.view!=='bku'||key!==S.bb+'|'+S.by||!$('#bkres'))return;
+ if(!v){if(!S.bkuPv[key])$('#bkres').innerHTML='<div class="glass p-4 text-sm" style="color:var(--text-2)">BKU belum bisa ditampilkan. Klik <b>Generate BKU</b> untuk mencoba lagi.</div>';return}
+ if(S.bkuPv[key]===v)return;S.bkuPv[key]=v;bkuIsi_(v)}
 function dpaSubRow(s){const jn=s.jenis||'Luar Kota',ro=dpaRO(),dis=ro?'disabled':'';return `<tr data-sub="${esc(s.id||'')}"><td class="t" data-label="Sub Kegiatan"><input class="inp" data-f="nama" value="${esc(s.nama||'')}" placeholder="mis. Pembinaan Ketentraman Masyarakat" style="min-width:220px" aria-label="Nama Sub Kegiatan" ${dis}></td><td class="t" data-label="Jenis Perjalanan"><select class="inp" data-f="jenis" style="min-width:130px" aria-label="Jenis Perjalanan" ${dis}><option ${jn=='Dalam Kota'?'selected':''}>Dalam Kota</option><option ${jn=='Luar Kota'?'selected':''}>Luar Kota</option><option ${jn=='Luar Daerah'?'selected':''}>Luar Daerah</option></select></td><td class="t" data-label="Kode Rekening"><input class="inp" data-f="kode" value="${esc(s.kode||'')}" placeholder="mis. 1 05 02 2 01 04 5 1 02 04 01 0001" style="min-width:230px" aria-label="Kode Rekening" ${dis}></td><td class="t" data-label="Pagu"><input type="text" inputmode="numeric" class="inp" data-f="pagu" value="${s.pagu?dotN(s.pagu):''}" placeholder="0" style="min-width:140px" aria-label="Pagu" ${dis}></td><td class="t">${ro?'':'<button class="btn-d" data-del aria-label="Hapus baris"><span class="ms">delete</span></button>'}</td></tr>`}
 function dpaCard(x){const pc=x.Pagu?Math.min(100,x.Jumlah/x.Pagu*100):0;
  return `<div class="glass p-4" data-card="${esc(x.Bidang)}">
