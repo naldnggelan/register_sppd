@@ -120,8 +120,10 @@ function natalPasang_(id){const d=document.documentElement,old=document.getEleme
  natalDom_()}
 // Ukuran tampilan 90/112/125% memakai zoom pada <html>; lapisan Natal (fixed) ikut mengecil/membesar, jadi zoom-nya dibatalkan di sini supaya garland tetap penuh selebar layar.
 function natalZoom_(){const el=document.getElementById('natal');if(!el)return;const z=parseFloat(document.documentElement.style.zoom)||1;el.style.zoom=z===1?'':String(1/z)}
-try{new MutationObserver(()=>{natalZoom_();ukuranHp_()}).observe(document.documentElement,{attributes:true,attributeFilter:['style']})}catch(e){}
+try{new MutationObserver(()=>{natalZoom_();ukuranHp_();ukuranVar_()}).observe(document.documentElement,{attributes:true,attributeFilter:['style']})}catch(e){}
 // Ukuran tampilan 90/112/125% di HP: <html> ikut mengecil sehingga halaman tidak penuh (ada pita gelap di kanan); lebarnya diperbesar seukuran kebalikan zoom. Hanya di layar HP (<=640px).
+// Nilai zoom ukuran tampilan sebagai variabel CSS (--uz): tinggi Side Panel memakai satuan vh yang tidak ikut mengecil, jadi dibagi zoom agar tetap penuh sampai bawah.
+function ukuranVar_(){const d=document.documentElement,z=String(parseFloat(d.style.zoom)||1);if(d.style.getPropertyValue('--uz')!==z)d.style.setProperty('--uz',z)}
 function ukuranHp_(){const d=document.documentElement,z=parseFloat(d.style.zoom)||1,on=z!==1&&matchMedia('(max-width:640px)').matches,w=on?(100/z)+'vw':'',m=on?'none':'';if(d.style.width!==w)d.style.width=w;if(d.style.maxWidth!==m)d.style.maxWidth=m;if(document.body&&document.body.style.maxWidth!==m)document.body.style.maxWidth=m}
 window.addEventListener('resize',ukuranHp_);
 function natalDom_(){document.querySelectorAll('.nt-dom').forEach(e=>e.remove());const el=document.getElementById('natal');if(!el)return;const id=el.className.slice(3);
