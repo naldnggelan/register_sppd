@@ -114,10 +114,13 @@ addEventListener('resize',()=>{clearTimeout(window._ntRs);window._ntRs=setTimeou
 function natalPasang_(id){const d=document.documentElement,old=document.getElementById('natal');if(old)old.remove();document.querySelectorAll('.nt-dom').forEach(e=>e.remove());d.classList.remove('natal-on');
  const n=NATAL.find(x=>x[0]===String(id||''));if(!n)return;
  d.classList.add('natal-on');const s=d.style;['--lq-a','--lq-b','--lq-c'].forEach((k,i)=>s.setProperty(k,n[3+i]));
- const el=document.createElement('div');el.id='natal';el.className='nt-'+n[0];el.innerHTML=natalHtml_(n[0]);document.body.appendChild(el);
+ const el=document.createElement('div');el.id='natal';el.className='nt-'+n[0];el.innerHTML=natalHtml_(n[0]);document.body.appendChild(el);natalZoom_();
  const hp=d.classList.contains('hp-mati');
  if(window.Partikel&&!hp){const terang=d.dataset.theme==='light';Partikel.set({jenis:'salju',jumlah:n[6].jumlah,kecepatan:n[6].kecepatan,ukuran:n[6].ukuran,opasitas:1,warna:terang?n[3]:n[6].w,interaksi:false,tempat:'semua'})}
  natalDom_()}
+// Ukuran tampilan 90/112/125% memakai zoom pada <html>; lapisan Natal (fixed) ikut mengecil/membesar, jadi zoom-nya dibatalkan di sini supaya garland tetap penuh selebar layar.
+function natalZoom_(){const el=document.getElementById('natal');if(!el)return;const z=parseFloat(document.documentElement.style.zoom)||1;el.style.zoom=z===1?'':String(1/z)}
+try{new MutationObserver(natalZoom_).observe(document.documentElement,{attributes:true,attributeFilter:['style']})}catch(e){}
 function natalDom_(){document.querySelectorAll('.nt-dom').forEach(e=>e.remove());const el=document.getElementById('natal');if(!el)return;const id=el.className.slice(3);
  if(id==='1'){const b=document.querySelector('.sb-brand');if(b){b.style.position='relative';b.insertAdjacentHTML('beforeend','<svg class="nt-dom nt-hat" viewBox="0 0 60 50"><path d="M6 38C8 14 30 2 46 10C40 16 44 26 52 38Z" fill="#dc2626"/><rect x="2" y="34" width="54" height="11" rx="5.5" fill="#fff"/><circle cx="48" cy="10" r="6" fill="#fff"/></svg>')}}
  if(id==='4'){const f=document.querySelector('#side .sb-foot');if(f){let t='<svg class="nt-dom nt-tree" viewBox="0 0 160 200">'+ntDefs_('ntt',['#ef4444','#fbbf24','#60a5fa'])+'<polygon points="80,10 40,70 62,70 28,125 56,125 16,180 144,180 104,125 132,125 98,70 120,70" fill="#15803d" stroke="#14532d" stroke-width="2"/><rect x="70" y="180" width="20" height="16" fill="#7c2d12"/><circle class="nt-glow" cx="80" cy="12" r="22" fill="url(#nttg1)"/><polygon class="nt-glass" points="80,0 84,9 94,9 86,15 89,25 80,19 71,25 74,15 66,9 76,9" fill="#fde68a"/>';[[80,40,0],[62,80,1],[98,84,2],[48,128,1],[84,120,0],[116,132,2],[36,166,0],[76,160,1],[120,168,2]].forEach((l,i)=>{t+=ntBall_('ntt',l[2],l[0],l[1],5,(i*.25).toFixed(2))});f.insertAdjacentHTML('beforebegin',t+'</svg>')}}}
