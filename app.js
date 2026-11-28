@@ -131,9 +131,11 @@ body:has(#lw.lampmode){background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .lmp-wrap svg{position:relative;z-index:1;width:100%;height:auto;overflow:visible;display:block}
 .lmp-hint{position:relative;z-index:1}
 .lmp-wrap::before{content:"";position:absolute;inset:-22% -42% -8% -42%;border-radius:50%;background:radial-gradient(closest-side at 50% 40%,rgba(255,60,160,.42),rgba(255,60,160,.16) 48%,transparent 100%),radial-gradient(closest-side at 50% 42%,rgba(25,213,255,.30),rgba(25,213,255,.10) 55%,transparent 100%);opacity:0;transition:opacity 1s ease;pointer-events:none}
-#lw[data-lamp=on] .lmp-wrap::before{opacity:1}
+#lw[data-lamp=on] .lmp-wrap::before{opacity:var(--nx,1)}
 .nx-glow{opacity:0;transition:opacity .6s ease}
-#lw[data-lamp=on] .nx-glow{opacity:1}
+#lw[data-lamp=on] .nx-glow{opacity:var(--nx,1)}
+#lw[data-lamp=on] .nx-led{opacity:1}
+#lw.fx .nx-glow,#lw.fx .lmp-wrap::before{transition:opacity .05s linear}
 @keyframes nxKedip{0%{opacity:0}8%{opacity:1}14%{opacity:.15}22%{opacity:1}30%{opacity:.3}38%,100%{opacity:1}}
 #lw[data-lamp=on] .nx-kedip{animation:nxKedip 1.2s steps(1,end) 1}
 #lmpTap{cursor:pointer;outline:none}#lmpTap:focus-visible{outline:2px solid #fff;outline-offset:4px}
@@ -161,14 +163,23 @@ ${R('stroke="#ff4fa3" stroke-width="6"')}${R('stroke="#ffd6ec" stroke-width="2"'
 <path d="M140 240 C140 262 112 268 112 286" fill="none" stroke="#0a0f10" stroke-width="4"/>
 <g id="lmpTap" tabindex="0" role="button" aria-pressed="false" aria-label="Tekan sakelar untuk menyalakan neon"><rect x="106" y="284" width="68" height="100" rx="9" fill="url(#nxPlate)" stroke="#7c8789" stroke-width="2"/><circle cx="140" cy="296" r="3.4" fill="#8a9496"/><circle cx="140" cy="372" r="3.4" fill="#8a9496"/>
 <rect x="121" y="306" width="38" height="56" rx="6" fill="#e7ebeb" stroke="#8a9496" stroke-width="1.5"/><rect x="121" y="306" width="38" height="28" rx="6" fill="#fff" opacity=".55"/><rect x="121" y="334" width="38" height="28" rx="6" fill="#98a3a5" opacity=".45"/><line x1="124" y1="334" x2="156" y2="334" stroke="#6b7678" stroke-width="1.2"/>
-<circle cx="152" cy="299" r="2.6" fill="#5a6466"/><circle class="nx-glow" cx="152" cy="299" r="2.8" fill="#ff5a4d" filter="url(#nxBl)"/></g></svg>
+<circle cx="152" cy="299" r="2.6" fill="#5a6466"/><circle class="nx-glow nx-led" cx="152" cy="299" r="2.8" fill="#ff5a4d" filter="url(#nxBl)"/></g></svg>
 <p class="lmp-hint" id="lmpHint">Tekan sakelar untuk menyalakan</p></div>`}
 function lampuInit(){
  const lw=$('#lw'),card=$('#lcard'),tap=$('#lmpTap'),hint=$('#lmpHint');
  if(!lw||!card||!tap)return;
- let on=!!window._lampOn;
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let on=!!window._lampOn,tok=0;
+ // efek korslet: setelah menyala, neon sesekali berkedip liar seperti gangguan listrik (tidak dijalankan bila pengguna memilih mengurangi animasi)
+ const rnd=(a,b)=>a+Math.random()*(b-a),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const fxStop=()=>{tok++;lw.classList.remove('fx');lw.style.removeProperty('--nx')};
+ const fxStart=()=>{fxStop();if(!on||reduce)return;const t=tok;setTimeout(()=>{if(t!==tok||!lw.isConnected)return;lw.classList.add('fx');
+  (async()=>{while(t===tok&&lw.isConnected){await sleep(rnd(2200,4500));if(t!==tok||!lw.isConnected)return;const n=Math.round(rnd(8,16));
+   for(let i=0;i<n&&t===tok&&lw.isConnected;i++){lw.style.setProperty('--nx',Math.random()<.35?0:rnd(.2,1));await sleep(rnd(35,100))}
+   if(t===tok)lw.style.setProperty('--nx',1)}})()},2600)};
  const setOn=(v,anim)=>{on=v;window._lampOn=v;lw.dataset.lamp=v?'on':'off';card.classList.toggle('lampoff',!v);if(v)card.removeAttribute('inert');else card.setAttribute('inert','');
   tap.setAttribute('aria-pressed',v?'true':'false');tap.setAttribute('aria-label',v?'Tekan sakelar untuk mematikan neon':'Tekan sakelar untuk menyalakan neon');hint.textContent=v?'Tekan lagi untuk mematikan':'Tekan sakelar untuk menyalakan';
+  fxStart();
   if(v&&anim)setTimeout(()=>{const u=$('#u');if(u&&on&&!matchMedia('(pointer:coarse)').matches)u.focus({preventScroll:true})},900)};
  setOn(on,false);
  tap.addEventListener('click',()=>setOn(!on,true));
