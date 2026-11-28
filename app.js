@@ -129,7 +129,7 @@ function lampuCss(){if(document.getElementById('lampuCss'))return;const st=docum
 .lmp-wrap{position:relative;flex:0 0 auto;width:min(270px,64vw);user-select:none;-webkit-user-select:none}
 .lmp-wrap svg{position:relative;z-index:1;width:100%;height:auto;overflow:visible;display:block}
 .lmp-hint{position:relative;z-index:1}
-.lmp-wrap::before{content:"";position:absolute;inset:-14% -30% -4% -30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,79,163,.30),rgba(25,213,255,.12) 62%,transparent 76%);opacity:0;transition:opacity 1s ease;pointer-events:none}
+.lmp-wrap::before{content:"";position:absolute;inset:-22% -42% -8% -42%;border-radius:50%;background:radial-gradient(closest-side at 50% 40%,rgba(255,60,160,.42),rgba(255,60,160,.16) 48%,transparent 100%),radial-gradient(closest-side at 50% 42%,rgba(25,213,255,.30),rgba(25,213,255,.10) 55%,transparent 100%);opacity:0;transition:opacity 1s ease;pointer-events:none}
 #lw[data-lamp=on] .lmp-wrap::before{opacity:1}
 .nx-glow{opacity:0;transition:opacity .6s ease}
 #lw[data-lamp=on] .nx-glow{opacity:1}
@@ -147,7 +147,9 @@ return `<div class="lmp-wrap"><svg id="lmpSvg" viewBox="0 0 280 400" role="group
 <linearGradient id="nxAcr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d181d"/><stop offset="1" stop-color="#1c2c33"/></linearGradient>
 <linearGradient id="nxPlate" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f1f3f3"/><stop offset="1" stop-color="#aeb7b8"/></linearGradient>
 <filter id="nxBl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="nxBl3" x="-60%" y="-90%" width="220%" height="280%"><feGaussianBlur stdDeviation="22"/></filter>
 <filter id="nxBl2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<g class="nx-glow" filter="url(#nxBl3)"><ellipse cx="140" cy="168" rx="150" ry="96" fill="#ff2f94" opacity=".45"/><ellipse cx="140" cy="168" rx="112" ry="66" fill="#19d5ff" opacity=".32"/></g>
 <rect x="20" y="96" width="240" height="144" rx="22" fill="url(#nxAcr)" stroke="#2a3f48" stroke-width="2"/><path d="M26 110 L120 96 H70 L26 150Z" fill="#fff" opacity=".05"/>
 <g fill="url(#nxPlate)" stroke="#6b7678"><circle cx="34" cy="110" r="4.5"/><circle cx="246" cy="110" r="4.5"/><circle cx="34" cy="226" r="4.5"/><circle cx="246" cy="226" r="4.5"/></g>
 <g class="nx-glow"><rect x="20" y="96" width="240" height="144" rx="22" fill="#ff4fa3" opacity=".10"/></g>
