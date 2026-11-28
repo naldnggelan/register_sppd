@@ -126,6 +126,7 @@ function loadingCard(msg,steps){ // animasi loading: logo berdenyut di dalam cin
 window._lampOn=false; // status lampu selama halaman belum dimuat ulang (setelah salah sandi, kartu tidak tersembunyi lagi)
 function lampuCss(){if(document.getElementById('lampuCss'))return;const st=document.createElement('style');st.id='lampuCss';st.textContent=`
 #lw.lampmode{gap:clamp(8px,4vw,64px)}
+body:has(#lw.lampmode){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .32 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),radial-gradient(ellipse at 50% 45%,#141a1e 0,#0a0e11 60%,#030506 100%)!important;background-size:220px 220px,cover!important;background-position:0 0,center!important;background-blend-mode:overlay,normal!important;background-color:#05080a!important}
 .lmp-wrap{position:relative;flex:0 0 auto;width:min(270px,64vw);user-select:none;-webkit-user-select:none}
 .lmp-wrap svg{position:relative;z-index:1;width:100%;height:auto;overflow:visible;display:block}
 .lmp-hint{position:relative;z-index:1}
