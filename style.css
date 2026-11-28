@@ -385,3 +385,21 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 #side .nav,#side .navg{padding:.28rem .8rem;min-height:34px;font-size:.9rem;line-height:1.25}
 #side .nav.sub{padding-left:2rem;font-size:.85rem}
 #side .nav.sub::before{left:1.35rem}
+
+/* Tema Natal (Control Panel > Warna Tampilan): lapisan hiasan di atas halaman, tidak menangkap klik */
+#natal{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.nt-lamp{position:absolute;top:0;left:0;width:100%;height:60px}
+.nt-bulb{animation:ntKedip 1.6s infinite ease-in-out}
+@keyframes ntKedip{0%,100%{opacity:1}50%{opacity:.25}}
+.nt-star{position:absolute;font-style:normal;animation:ntTw 2.4s infinite ease-in-out}
+@keyframes ntTw{0%,100%{opacity:.9;transform:scale(1)}50%{opacity:.2;transform:scale(.6)}}
+.nt-moon{position:absolute;right:5%;bottom:16%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e0f2fe 55%,#bae6fd);box-shadow:0 0 60px 20px rgba(186,230,253,.4)}
+.nt-pine{position:absolute;left:0;bottom:0;width:100%;height:90px;opacity:.9}
+.nt-aur{position:absolute;left:-10%;right:-10%;top:-5%;height:55%;filter:blur(38px);opacity:.45;mix-blend-mode:screen}
+.nt-aur i{position:absolute;top:0;bottom:0;width:40%;border-radius:50%;animation:ntSway 9s infinite ease-in-out alternate}
+@keyframes ntSway{from{transform:translateX(-12%) scaleY(.8)}to{transform:translateX(30%) scaleY(1.15)}}
+.nt-hat{position:absolute;left:4px;top:-4px;width:30px;transform:rotate(-14deg);pointer-events:none;z-index:2}
+.nt-tree{display:block;width:120px;margin:10px auto 6px;flex:none}
+#side.collapsed .nt-tree{display:none}
+.hp-mati #natal *{animation:none!important}
+@media(prefers-reduced-motion:reduce){#natal *{animation:none!important}}
