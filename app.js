@@ -143,6 +143,7 @@ body:has(#lw.lampmode){background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 #lw[data-lamp=on] .lmp-hint{opacity:0}
 #lcard{transition:opacity .8s ease .25s,transform .8s cubic-bezier(.2,.8,.2,1) .25s,visibility 0s}
 #lcard.lampoff{opacity:0;visibility:hidden;transform:translateY(18px) scale(.97);pointer-events:none;transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
+@media(min-width:821px){#lw.lampmode{position:relative;--w:min(180px,22vw)}#lw .lmp-wrap{position:absolute;width:var(--w);top:calc(18px - var(--w)*.24);left:calc(24px - var(--w)*.07);z-index:2}#lw #lcard{zoom:.86}}
 @media(max-width:820px){#lw.lampmode{flex-direction:column;justify-content:flex-start!important;padding-top:1.6rem}.lmp-wrap{width:min(210px,52vw)}}
 @media(prefers-reduced-motion:reduce){#lcard,#lcard.lampoff,.lmp-wrap::before,.nx-glow,.lmp-hint{transition-duration:.01ms!important;transition-delay:0s!important}#lw[data-lamp=on] .nx-kedip{animation:none!important}}`;document.head.appendChild(st)}
 function lampuHtml(){const T=(a)=>`<text x="140" y="187" text-anchor="middle" font-size="58" font-weight="800" textLength="150" lengthAdjust="spacingAndGlyphs" fill="none" ${a}>SPPD</text>`,R=(a)=>`<rect x="46" y="122" width="188" height="92" rx="20" fill="none" ${a}/>`;
