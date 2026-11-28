@@ -14,8 +14,8 @@ select option{background:var(--opt-bg);color:var(--text)}
 :root{--btn-bg:var(--primary);--btn-hover:var(--primary-hover);--input-bg:rgba(var(--w),.85);--input-bd:color-mix(in srgb,var(--brand) 25%,transparent);--focus:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
 *{font-family:'Plus Jakarta Sans',sans-serif;box-sizing:border-box}
 canvas{max-width:100%}
-body{margin:0;background-image:linear-gradient(var(--ov,transparent),var(--ov,transparent)),var(--bg-img,none),var(--canvas);background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);font-size:14px;min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@supports (height:100svh){.min-h-screen{min-height:100svh}}
+body{margin:0;background-image:linear-gradient(var(--ov,transparent),var(--ov,transparent)),var(--bg-img,none),var(--canvas);background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);font-size:14px;min-height:calc(100vh / var(--uz,1));min-height:calc(100svh / var(--uz,1));padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports (height:100svh){.min-h-screen{min-height:calc(100svh / var(--uz,1))}}
 main{max-width:1680px;margin-inline:auto;width:100%}
 @media(max-width:768px){body{background-attachment:scroll}.inp{font-size:16px}}
 @media(max-width:340px){#side{width:min(260px,84vw)}}
@@ -52,7 +52,7 @@ td.t{padding:.7rem;border-bottom:1px solid var(--line);vertical-align:top}tr:hov
 }
 .bscrim{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:55;animation:fadein .2s ease}
 .bsheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--glass-2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:1.5rem 1.5rem 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 36px -10px rgba(0,0,0,.4);animation:bsheetup .25s cubic-bezier(.4,0,.2,1)}
-.bsheet .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:60vh;overflow-y:auto}
+.bsheet .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:calc(60vh / var(--uz,1));overflow-y:auto}
 .bsheet .bitem2{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:1rem;color:var(--text-2);font-size:11px;font-weight:700;cursor:pointer;text-align:center}
 .bsheet .bitem2 .ms{font-size:24px}
 .bsheet .bitem2.on{color:#fff;background:var(--primary)}
