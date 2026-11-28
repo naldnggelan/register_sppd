@@ -94,19 +94,20 @@ const ntDefs_=(pre,cols)=>'<defs>'+cols.map((c,i)=>`<radialGradient id="${pre}g$
 // lampu pir realistis: halo cahaya, kaca bergradasi dengan pantulan, tutup logam
 const ntBulb_=(pre,i,ci,x,y,rot,s,d,dur)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})"><circle class="nt-glow" style="animation-duration:${dur}s;animation-delay:${d}s" cx="0" cy="11" r="26" fill="url(#${pre}g${ci})"/><rect x="-3.2" y="-6" width="6.4" height="7.5" rx="1" fill="#34343a"/><path d="M-3.2 -3.6H3.2M-3.2 -1.2H3.2" stroke="#6b6b75" stroke-width=".7"/><path class="nt-glass" style="animation-duration:${dur}s;animation-delay:${d}s" d="M-3.6 1.4C-9.5 8-8.6 17-.1 21C8.5 17 9.4 8 3.6 1.4Z" fill="url(#${pre}b${ci})"/><ellipse cx="-3.1" cy="9" rx="1.5" ry="3.8" fill="#fff" opacity=".65" transform="rotate(12 -3.1 9)"/><circle cx="2.6" cy="15.2" r="1" fill="#fff" opacity=".35"/></g>`;
 const ntBall_=(pre,ci,x,y,r,d)=>`<g><circle class="nt-glow" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="${r*3.2}" fill="url(#${pre}g${ci})"/><circle class="nt-glass" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="${r}" fill="url(#${pre}b${ci})"/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.3}" ry="${r*.2}" fill="#fff" opacity=".7"/></g>`;
-function ntGarland_(W,cols){W=Math.max(320,Math.round(W||innerWidth));const pre='ntl'+Math.floor(Math.random()*1e6)+'_',ang=Math.max(3,Math.round(W/260)),sw=W/ang,H=84;let wire='',bl='',k=0;
- for(let a=0;a<ang;a++){const x0=a*sw,x1=x0+sw,cy=2+Math.min(15,sw*.06)*1.9,y0=-2,y1=-2;wire+=`M${x0.toFixed(1)} ${y0}Q${(x0+sw/2).toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1}`;
-  const n=Math.max(4,Math.round(sw/42));for(let j=0;j<n;j++){const t=(j+.5)/n,u=1-t,x=u*u*x0+2*u*t*(x0+sw/2)+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1,dx=2*u*(sw/2)+2*t*(sw/2),dy=2*u*(cy-y0)+2*t*(y1-cy),ang2=Math.atan2(dy,dx)*180/Math.PI;
-   bl+=ntBulb_(pre,k,k%cols.length,x,y,Math.max(-14,Math.min(14,ang2*.5))+((k*7)%5-2),.85,((k*37)%13)/10,2.2+((k*17)%12)/10);k++}}
+const ntW_=()=>Math.min(innerWidth,document.documentElement.clientWidth||innerWidth);
+function ntGarland_(W,cols){W=Math.max(300,Math.round(W||ntW_()));const hp=W<640,pre='ntl'+Math.floor(Math.random()*1e6)+'_',ang=hp?Math.max(4,Math.round(W/90)):Math.max(3,Math.round(W/260)),sw=W/ang,H=hp?46:84,SK=hp?.62:.85;let wire='',bl='',k=0;
+ for(let a=0;a<ang;a++){const x0=a*sw,x1=x0+sw,cy=2+Math.min(hp?7:15,sw*.06)*1.9,y0=-2,y1=-2;wire+=`M${x0.toFixed(1)} ${y0}Q${(x0+sw/2).toFixed(1)} ${cy.toFixed(1)} ${x1.toFixed(1)} ${y1}`;
+  const n=hp?Math.max(1,Math.round(sw/38)):Math.max(4,Math.round(sw/42));for(let j=0;j<n;j++){const t=(j+.5)/n,u=1-t,x=u*u*x0+2*u*t*(x0+sw/2)+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1,dx=2*u*(sw/2)+2*t*(sw/2),dy=2*u*(cy-y0)+2*t*(y1-cy),ang2=Math.atan2(dy,dx)*180/Math.PI;
+   bl+=ntBulb_(pre,k,k%cols.length,x,y,Math.max(-14,Math.min(14,ang2*.5))+((k*7)%5-2),SK,((k*37)%13)/10,2.2+((k*17)%12)/10);k++}}
  return`<svg class="nt-lamp" data-c="${cols.join(',')}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${ntDefs_(pre,cols)}<path d="${wire}" fill="none" stroke="#0e0e10" stroke-width="2.4" stroke-linecap="round"/><path d="${wire}" fill="none" stroke="#3a3a40" stroke-width=".7" transform="translate(0 -.8)"/>${bl}</svg>`}
 const ntStars_=(n,c)=>{let h='';for(let i=0;i<n;i++)h+=`<i class="nt-star" style="left:${(i*37.7)%100}%;top:${(i*53.3)%48}%;font-size:${8+(i*7)%10}px;color:${c};animation-delay:${(i%6)*.4}s">✦</i>`;return h};
 function natalHtml_(id){switch(id){
- case '1':return ntGarland_(innerWidth,['#ef4444','#fbbf24','#22c55e','#3b82f6']);
+ case '1':return ntGarland_(ntW_(),['#ef4444','#fbbf24','#22c55e','#3b82f6']);
  case '2':return '<div class="nt-moon"></div>'+ntStars_(26,'#fff')+'<svg class="nt-pine" viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M0 110V86Q60 84 100 70L130 20L160 70Q200 84 260 80L300 46L330 80Q400 88 460 78L500 12L540 78Q620 88 680 80L720 40L760 80Q840 88 900 74L940 30L980 74L1000 80V110Z" fill="#0b1226"/><path d="M0 110V98Q250 84 500 100T1000 94V110Z" fill="#f1f5f9"/></svg>';
- case '3':return ntGarland_(innerWidth,['#fbbf24','#fde68a','#f59e0b','#fff3c4'])+ntStars_(30,'#fcd34d');
- case '4':return ntGarland_(innerWidth,['#ef4444','#fbbf24','#22c55e']);
+ case '3':return ntGarland_(ntW_(),['#fbbf24','#fde68a','#f59e0b','#fff3c4'])+ntStars_(30,'#fcd34d');
+ case '4':return ntGarland_(ntW_(),['#ef4444','#fbbf24','#22c55e']);
  case '5':return '<div class="nt-aur"><i style="left:0;background:linear-gradient(#2dd4bf,transparent)"></i><i style="left:30%;background:linear-gradient(#34d399,transparent);animation-delay:-3s"></i><i style="left:58%;background:linear-gradient(#a78bfa,transparent);animation-delay:-6s"></i></div>'+ntStars_(40,'#fff')}return''}
-addEventListener('resize',()=>{clearTimeout(window._ntRs);window._ntRs=setTimeout(()=>{const g=document.querySelector('#natal .nt-lamp');if(g)g.outerHTML=ntGarland_(innerWidth,g.dataset.c.split(','))},250)});
+addEventListener('resize',()=>{clearTimeout(window._ntRs);window._ntRs=setTimeout(()=>{const g=document.querySelector('#natal .nt-lamp');if(g)g.outerHTML=ntGarland_(ntW_(),g.dataset.c.split(','))},250)});
 function natalPasang_(id){const d=document.documentElement,old=document.getElementById('natal');if(old)old.remove();document.querySelectorAll('.nt-dom').forEach(e=>e.remove());d.classList.remove('natal-on');
  const n=NATAL.find(x=>x[0]===String(id||''));if(!n)return;
  d.classList.add('natal-on');const s=d.style;['--lq-a','--lq-b','--lq-c'].forEach((k,i)=>s.setProperty(k,n[3+i]));
