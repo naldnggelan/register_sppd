@@ -435,3 +435,6 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 
 /* Side Panel: tinggi penuh walau ukuran tampilan 90/112/125% (zoom <html> tidak mengubah satuan vh) */
 #side{height:calc((100vh - 24px) / var(--uz,1))}
+/* Ikon Aksi tabel Rekap & Data SPPD: kecil (30px) */
+.aksi-k .btn2{width:30px;height:30px;min-height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.aksi-k .btn2 .ms{font-size:17px}
