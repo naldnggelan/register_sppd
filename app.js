@@ -122,12 +122,18 @@ function ntCem_(){if(_ntCemUri)return _ntCemUri;
  return _ntCemUri='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="104" viewBox="0 0 800 104">'+h+'</svg>')}
 const NT_HOLLY_=(()=>{const d='M0 0C6 -4 8 -8 14 -8C16 -12 20 -10 22 -14C26 -12 30 -14 34 -10C38 -10 40 -6 46 -4C40 -2 40 2 38 4C34 4 32 8 28 8C24 12 20 8 18 10C14 10 10 8 8 6C4 4 2 2 0 0Z';let s='';[[52,26,-150,.95],[54,30,-100,.95],[56,34,-40,.9],[50,40,10,.8],[58,30,-190,.8]].forEach(l=>{s+=`<g transform="translate(${l[0]} ${l[1]}) rotate(${l[2]}) scale(${l[3]})"><path d="${d}" fill="#1c7a45" stroke="#0b4226" stroke-width="1.2"/><path d="M2 0L40 -3" stroke="#7fd09c" stroke-width="1" fill="none"/></g>`});
  [[48,38],[58,43],[53,50]].forEach(q=>{s+=`<circle cx="${q[0]}" cy="${q[1]}" r="6.5" fill="#d0222a" stroke="#7a0f15"/><circle cx="${q[0]-2}" cy="${q[1]-2}" r="1.8" fill="#ff9aa0"/>`});return s})();
+// lampu pir kelap-kelip di atas rangkaian cemara (tema 6): digambar sebagai SVG biasa (bukan gambar latar) supaya mode hemat HP (.hp-mati) dan "kurangi gerakan" ikut mematikan animasinya; dibangun ulang saat lebar layar berubah
+function ntLampu_(){const W=ntW_(),hp=W<640,s=hp?.55:.85,TW=800,sc=hp?.55:.8,cols=['#ef4444','#fbbf24','#3b82f6','#f472b6','#22c55e'],pre='nlp'+Math.floor(Math.random()*1e6)+'_',Y=x=>44+Math.sin(x/TW*Math.PI*4)*12+Math.sin(x/TW*Math.PI*26)*2.2;let b='',k=0;
+ for(let t=0;t*TW*s<W+60;t++)for(let j=0;j<12;j++){const xt=22+j*66;if([150,560].some(q=>Math.abs(xt-q)<36)||[40,355,760].some(q=>Math.abs(xt-q)<16))continue;
+  const x=(t*TW+xt)*s,y=(Y(xt)+3)*s-2;b+=ntBulb_(pre,k,k%cols.length,x,y,((k*7)%9)-4,sc,(((k*37)%13)/10).toFixed(1),(1.1+((k*17)%13)/10).toFixed(1));k++}
+ return`<svg class="nt-lmp" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Math.round(104*s)}">${ntDefs_(pre,cols)}${b}</svg>`}
+addEventListener('resize',()=>{clearTimeout(window._ntRs2);window._ntRs2=setTimeout(()=>{const g=document.querySelector('#natal .nt-lmp');if(g)g.outerHTML=ntLampu_()},250)});
 function natalHtml_(id){switch(id){
  case '1':return ntGarland_(ntW_(),['#ef4444','#fbbf24','#22c55e','#3b82f6']);
  case '2':return '<div class="nt-moon"></div>'+ntStars_(26,'#fff')+'<svg class="nt-pine" viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M0 110V86Q60 84 100 70L130 20L160 70Q200 84 260 80L300 46L330 80Q400 88 460 78L500 12L540 78Q620 88 680 80L720 40L760 80Q840 88 900 74L940 30L980 74L1000 80V110Z" fill="#0b1226"/><path d="M0 110V98Q250 84 500 100T1000 94V110Z" fill="#f1f5f9"/></svg>';
  case '3':return ntGarland_(ntW_(),['#fbbf24','#fde68a','#f59e0b','#fff3c4'])+ntStars_(30,'#fcd34d');
  case '4':return ntGarland_(ntW_(),['#ef4444','#fbbf24','#22c55e']);
- case '6':return '<div class="nt-cem" style="background-image:url(&quot;'+ntCem_()+'&quot;)"></div>'+ntStars_(16,'#f4d77a');
+ case '6':return '<div class="nt-cem" style="background-image:url(&quot;'+ntCem_()+'&quot;)"></div>'+ntLampu_()+ntStars_(16,'#f4d77a');
  case '5':return '<div class="nt-aur"><i style="left:0;background:linear-gradient(#2dd4bf,transparent)"></i><i style="left:30%;background:linear-gradient(#34d399,transparent);animation-delay:-3s"></i><i style="left:58%;background:linear-gradient(#a78bfa,transparent);animation-delay:-6s"></i></div>'+ntStars_(40,'#fff')}return''}
 addEventListener('resize',()=>{clearTimeout(window._ntRs);window._ntRs=setTimeout(()=>{const g=document.querySelector('#natal .nt-lamp');if(g)g.outerHTML=ntGarland_(ntW_(),g.dataset.c.split(','))},250)});
 function natalPasang_(id){const d=document.documentElement,old=document.getElementById('natal');if(old)old.remove();document.querySelectorAll('.nt-dom').forEach(e=>e.remove());d.classList.remove('natal-on');
