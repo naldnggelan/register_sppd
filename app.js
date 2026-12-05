@@ -432,20 +432,20 @@ function groups(){const m=new Map();filt().forEach(r=>{if(!m.has(r.NoST))m.set(r
 const RG_BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],RG_WB={Trantibum:'#3b82f6',Sekretariat:'#8b5cf6',Linmas:'#f59e0b',Damkar:'#ef4444'};
 function registerV(){
  if(!sup())S.fb=''; // selain Super Admin hanya melihat Bidangnya sendiri (data dari server sudah dibatasi); filter Bidang lain tidak berlaku
- const g=groups(),n=10,pgs=Math.max(1,Math.ceil(g.length/n));S.page=Math.min(S.page,pgs);const v=g.slice((S.page-1)*n,S.page*n);S.rgT=S.rgT||{};
+ const g=groups(),n=10,pgs=Math.max(1,Math.ceil(g.length/n));S.page=Math.min(S.page,pgs);const v=g.slice((S.page-1)*n,S.page*n);
  const pm={};S.d.forEach(r=>(pm[r.NoST]=pm[r.NoST]||[]).push(r));
  const info=k=>{const all=pm[k]||[],x=all[0]||{},nm=all.map(r=>+String(r.NoSPPD).split(' / ')[2]).filter(Boolean),un=[...new Set(nm)];return{all,x,kh:all.length>1&&un.length===1,rg:un.length>1?Math.min(...nm)+' – '+Math.max(...nm):(un[0]||'-')}};
  let orang=0,khs=0,lama=0;g.forEach(k=>{const i=info(k);orang+=i.all.length;if(i.kh)khs++;lama+=+i.x.Lama||0});
  const mb={};Object.keys(pm).forEach(k=>{const m=String(pm[k][0].TglST).slice(0,7);mb[m]=(mb[m]||0)+1});const mk=Object.keys(mb).sort().slice(-6),mx=Math.max(1,...mk.map(k=>mb[k]));
  const bd={};g.forEach(k=>{const b=info(k).x.Bidang||'-';bd[b]=(bd[b]||0)+1});let off=25,dn='',lg='';Object.entries(bd).forEach(([b,c])=>{const p=g.length?c/g.length*100:0,w=RG_WB[b]||'#64748b';dn+=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${w}" stroke-width="6" stroke-dasharray="${p} ${100-p}" stroke-dashoffset="${off}"/>`;off-=p;lg+=`<div><i style="background:${w}"></i>${esc(b)} — <b>${c}</b></div>`});
- const item=k=>{const{all,x,kh,rg}=info(k),tup=S.rgT[k];
-  return`<div class="glass rg-item${tup?'':' buka'}" data-k="${esc(k)}"><div class="rg-atas"><div class="rg-tgl"><b>${String(x.TglST).slice(8,10)}</b><span>${RG_BL[+String(x.TglST).slice(5,7)-1].slice(0,3).toUpperCase()}</span><small>${String(x.TglST).slice(0,4)}</small></div>
+ const item=k=>{const{all,x,kh,rg}=info(k);
+  return`<div class="glass rg-item" data-k="${esc(k)}"><div class="rg-atas"><div class="rg-tgl"><b>${String(x.TglST).slice(8,10)}</b><span>${RG_BL[+String(x.TglST).slice(5,7)-1].slice(0,3).toUpperCase()}</span><small>${String(x.TglST).slice(0,4)}</small></div>
   <div class="rg-no"><small>No. Surat Tugas</small><b>${esc(k)}</b><small>No. SPPD ${rg}</small></div>
   <div class="rg-tuj"><b>${esc(x.Tujuan)}</b><small>${esc(x.Maksud)}</small></div>
   <div class="rg-st">${badge(x.Bidang)}${kh?'<span class="bd" style="background:rgba(245,158,11,.15);color:#d97706">Khusus · 1 SPPD</span>':''}<span class="bd rg-n">${all.length} petugas · ${x.Lama} hr</span><span class="ms rg-pn">expand_more</span></div></div>
   <div class="rg-rinci"><h4>DAFTAR PETUGAS (${all.length})</h4><div class="rg-ptg">${all.map((r,i)=>`<div><em>${i+1}</em><span>${esc(r.Nama)}<small>${esc([r.Pangkat,r.NIP?'NIP '+r.NIP:''].filter(Boolean).join(' · '))}</small></span></div>`).join('')}</div>
   <div class="flex gap-2 flex-wrap mt-3"><button class="btn2" data-a="pvst" data-i="${esc(k)}"><span class="ms">assignment</span> Cetak Surat Tugas</button>${kh?`<button class="btn2" data-a="pvsp" data-i="${esc(k)}"><span class="ms">flight_takeoff</span> Cetak SPPD</button>`:''}<button class="btn2" data-a="pv" data-i="${esc(k)}"><span class="ms">auto_awesome</span> Generate Surat Tugas &amp; SPPD</button></div></div></div>`};
- $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-1 flex items-center gap-2 flex-wrap">Data Register<button class="btn2" id="rxx" style="font-size:.8rem"><span class="ms">download</span> Unduh Excel</button><button class="btn2" id="rtg" style="font-size:.8rem"><span class="ms">unfold_less</span> Tutup Semua Petugas</button></h1><p class="mb-3" style="color:var(--text-2);font-size:.85rem">Seluruh register Surat Tugas &amp; SPPD beserta daftar lengkap petugasnya.</p>
+ $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-1 flex items-center gap-2 flex-wrap">Data Register<button class="btn2" id="rxx" style="font-size:.8rem"><span class="ms">download</span> Unduh Excel</button></h1><p class="mb-3" style="color:var(--text-2);font-size:.85rem">Seluruh register Surat Tugas &amp; SPPD beserta daftar lengkap petugasnya.</p>
  <div class="rg-stat"><div class="glass"><span>Total Surat Tugas</span><b>${g.length}</b></div><div class="glass"><span>Total Penugasan Petugas</span><b>${orang}</b></div><div class="glass"><span>SPPD Khusus</span><b>${khs}</b></div><div class="glass"><span>Rata-rata Lama</span><b>${g.length?(lama/g.length).toFixed(1):'0'} hari</b></div></div>
  <div class="rg-grafik"><div class="glass p-4"><h3>SURAT TUGAS PER BULAN</h3><div class="rg-bars">${mk.map((k,i)=>`<div class="${i===mk.length-1?'cur':''}"><em>${mb[k]}</em><u style="height:${mb[k]/mx*100}%"></u>${RG_BL[+k.slice(5)-1].slice(0,3)} ${k.slice(2,4)}</div>`).join('')||'<small>Belum ada data.</small>'}</div></div>
  <div class="glass p-4"><h3>PER BIDANG</h3><div class="rg-donat"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="6"/>${dn}<text x="21" y="22.8" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">${g.length}</text></svg><div class="rg-leg">${lg||'<small>—</small>'}</div></div></div></div>
@@ -458,9 +458,7 @@ function registerV(){
  $('#rfm').onchange=e=>{S.fm=e.target.value;re()};$('#rrs').onclick=()=>{S.q=S.fb=S.fm='';re()};
  document.querySelectorAll('.rg-chip').forEach(b=>b.onclick=()=>{S.fb=b.dataset.b;re()});
  $('#rpv').onclick=()=>{S.page=Math.max(1,S.page-1);registerV()};$('#rnx').onclick=()=>{S.page=Math.min(pgs,S.page+1);registerV()};
- document.querySelectorAll('.rg-atas').forEach(a=>a.onclick=()=>{const it=a.parentNode,k=it.dataset.k;it.classList.toggle('buka');S.rgT[k]=!it.classList.contains('buka')});
- $('#rtg').onclick=()=>{const tutup=document.querySelectorAll('.rg-item.buka').length>0;v.forEach(k=>S.rgT[k]=tutup);registerV()};
- if(!document.querySelectorAll('.rg-item.buka').length){const b=$('#rtg');b.innerHTML='<span class="ms">unfold_more</span> Buka Semua Petugas'}
+ document.querySelectorAll('.rg-atas').forEach(a=>a.onclick=()=>{const it=a.parentNode,bk=it.classList.contains('buka');document.querySelectorAll('.rg-item.buka').forEach(e=>e.classList.remove('buka'));if(!bk)it.classList.add('buka')}); // awal semua tertutup; klik membuka satu kartu, kartu lain otomatis menutup; tidak disimpan (muat ulang/ganti halaman = tertutup lagi)
  document.querySelectorAll('.rg-rinci [data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.i,b));
  $('#rxx').onclick=async()=>{const done=busy($('#rxx'),'Membuat Excel…');try{const p=await run(()=>api('exportDataRegisterXlsx',S.t,g),'Excel siap diunduh');if(p)dlXlsx(p)}finally{done()}}}
 function rekap(){const g=groups(),n=10,pgs=Math.max(1,Math.ceil(g.length/n));S.page=Math.min(S.page,pgs);const v=g.slice((S.page-1)*n,S.page*n);
