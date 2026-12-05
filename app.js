@@ -431,6 +431,7 @@ function groups(){const m=new Map();filt().forEach(r=>{if(!m.has(r.NoST))m.set(r
 // ---------- Data Register: tampilan ringkas seluruh register (No. Surat Tugas, tujuan, bidang, daftar LENGKAP petugas) + statistik; untuk Admin & Super Admin ----------
 const RG_BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],RG_WB={Trantibum:'#3b82f6',Sekretariat:'#8b5cf6',Linmas:'#f59e0b',Damkar:'#ef4444'};
 function registerV(){
+ if(!sup())S.fb=''; // selain Super Admin hanya melihat Bidangnya sendiri (data dari server sudah dibatasi); filter Bidang lain tidak berlaku
  const g=groups(),n=10,pgs=Math.max(1,Math.ceil(g.length/n));S.page=Math.min(S.page,pgs);const v=g.slice((S.page-1)*n,S.page*n);S.rgT=S.rgT||{};
  const pm={};S.d.forEach(r=>(pm[r.NoST]=pm[r.NoST]||[]).push(r));
  const info=k=>{const all=pm[k]||[],x=all[0]||{},nm=all.map(r=>+String(r.NoSPPD).split(' / ')[2]).filter(Boolean),un=[...new Set(nm)];return{all,x,kh:all.length>1&&un.length===1,rg:un.length>1?Math.min(...nm)+' – '+Math.max(...nm):(un[0]||'-')}};
@@ -449,7 +450,7 @@ function registerV(){
  <div class="rg-grafik"><div class="glass p-4"><h3>SURAT TUGAS PER BULAN</h3><div class="rg-bars">${mk.map((k,i)=>`<div class="${i===mk.length-1?'cur':''}"><em>${mb[k]}</em><u style="height:${mb[k]/mx*100}%"></u>${RG_BL[+k.slice(5)-1].slice(0,3)} ${k.slice(2,4)}</div>`).join('')||'<small>Belum ada data.</small>'}</div></div>
  <div class="glass p-4"><h3>PER BIDANG</h3><div class="rg-donat"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="6"/>${dn}<text x="21" y="22.8" text-anchor="middle" font-size="7" font-weight="800" fill="currentColor">${g.length}</text></svg><div class="rg-leg">${lg||'<small>—</small>'}</div></div></div></div>
  <div class="glass p-4 mb-4 grid gap-3 md:grid-cols-3"><div class="md:col-span-3"><input id="rq" class="inp" placeholder="Cari nama pegawai, NIP, nomor surat/SPPD, atau tujuan…" value="${esc(S.q)}" aria-label="Cari"></div>
- <div class="md:col-span-2 rg-chips">${['',...BID].map(b=>`<button class="rg-chip${S.fb===b?' on':''}" data-b="${esc(b)}">${b||'Semua Bidang'}</button>`).join('')}</div><div class="flex gap-2"><input id="rfm" type="month" class="inp" value="${S.fm}" aria-label="Bulan"><button class="btn2" id="rrs">Reset</button></div></div>
+ ${sup()?`<div class="md:col-span-2 rg-chips">${['',...BID].map(b=>`<button class="rg-chip${S.fb===b?' on':''}" data-b="${esc(b)}">${b||'Semua Bidang'}</button>`).join('')}</div>`:`<div class="md:col-span-2 rg-chips"><span class="rg-chip on" style="cursor:default">${esc(S.bidang||'Bidang saya')}</span></div>`}<div class="flex gap-2"><input id="rfm" type="month" class="inp" value="${S.fm}" aria-label="Bulan"><button class="btn2" id="rrs">Reset</button></div></div>
  <div class="rg-daftar">${v.map(item).join('')||'<div class="glass p-6" style="text-align:center;color:var(--text-2)">Tidak ada data.</div>'}</div>
  <div class="flex justify-between items-center mt-3"><small>${g.length} surat tugas</small><div class="flex gap-2 items-center"><button class="btn2" id="rpv">‹</button><b>${S.page} / ${pgs}</b><button class="btn2" id="rnx">›</button></div></div>`;
  const re=()=>{S.page=1;registerV()};
