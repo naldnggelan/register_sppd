@@ -475,3 +475,14 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .rg-ptg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px}.rg-ptg>div{display:flex;gap:9px;align-items:center;background:rgba(128,128,128,.09);border-radius:11px;padding:7px 10px;font-size:.85rem}
 .rg-ptg em{font-style:normal;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--brand) 22%,transparent);color:var(--accent-text);font-size:.68rem;font-weight:800;display:grid;place-items:center;flex:none}.rg-ptg small{display:block;color:var(--text-2);font-size:.68rem;line-height:1.25}
 
+/* Data Register: kartu tidak memakai lapisan blur/GPU sendiri-sendiri (penyebab teks tampak bergetar saat lampu & kilau Natal beranimasi di atasnya); latar tetap kaca terang */
+#main .rg-stat .glass,#main .rg-grafik .glass,#main .rg-daftar .glass,#main .rg-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;will-change:auto!important;isolation:auto!important}
+#main .rg-stat,#main .rg-grafik,#main .rg-daftar{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Ringan di laptop biasa: animasi lampu/kilau Natal hanya memakai opacity (tanpa filter/skala yang memaksa seluruh layar digambar ulang tiap frame -> tulisan menu tampak bergetar/dobel) dan tiap lapisan Natal dipisah ke lapisan GPU sendiri */
+@keyframes ntKelipG{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ntKelip{0%,100%{opacity:1}50%{opacity:.08}}
+@keyframes ntTw{0%,100%{opacity:.9}50%{opacity:.25}}
+@keyframes scGlow{0%,100%{opacity:.95}50%{opacity:.5}}
+.nt-lmp,.nt-cem,.nt-scene,#natal{will-change:transform}
+.nt-star{will-change:opacity}
+.nt-lmp .nt-glow,.nt-lmp .nt-glass,.nt-scene .sg,.nt-scene .sl{will-change:opacity}
