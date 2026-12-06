@@ -491,4 +491,4 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .cpv-in{width:216mm;transform-origin:top left}
 .cpv-pg{position:relative;width:216mm;background:#fff;color:#000;overflow:hidden;line-height:1.25}
 .cpv-mg{position:absolute;border:.35mm dashed #f59e0b;pointer-events:none;z-index:2}
-
+.cpv-fr{display:block;width:216mm;border:0;background:#fff}

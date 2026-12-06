@@ -1333,31 +1333,25 @@ function aksesV(){if(!sup()){S.view='dash';return shell()}
  gambar();document.querySelectorAll('[data-akt]').forEach(b=>b.onclick=()=>{cur=b.dataset.akt;pv()});
  $('#akRs').onclick=()=>{hid={};gambar()};
  $('#akSv').onclick=async()=>{const done=busy($('#akSv'),'Menyimpan…');try{const r=await run(()=>api('aksesSave',S.t,hid),'Hak akses fitur tersimpan');if(r){S.akses=r.akses||{};hid=JSON.parse(JSON.stringify(S.akses));gambar()}}finally{done()}}}
-// ---------- Pengaturan Cetak: contoh tampilan langsung (Surat Tugas & SPPD) - berubah seketika saat huruf/margin/kertas/TTD diubah, tanpa menyimpan ----------
-function cfgPv_(c){
- const V=k=>{const e=$('#'+k);return e?(+e.value||0):(+c[k]||0)},T=k=>{const e=$('#'+k);return e?e.value:(c[k]||'')};
- const kertas=T('KERTAS')==='Letter'?'Letter':'Legal',H=kertas==='Letter'?279:356,font="'"+T('FONT')+"','Archivo Narrow','Arial Narrow',Arial,sans-serif";
- const gi=$('#gp img'),ti=$('#tp img'),img=gi?gi.src:(ti?ti.src:''),gab=!!(gi&&ti&&gi.src!==ti.src)||(!!gi&&!ti);
- const sk=gab?(+c.TTDCAP_SKALA||+T('cz')||1):1,tl=(V('TTD_LEBAR')||40)*sk,geser=tl*(0.5-0.5/sk);
- const ttd=img?`<img src="${img}" alt="" style="position:absolute;left:calc(50% - ${geser.toFixed(1)}mm);top:1.8em;transform:translate(-50%,-50%);width:${tl}mm;max-width:none;pointer-events:none">`:'';
- const jab=esc(c.TTD_JABATAN||'Asisten Pemerintahan dan Kesejahteraan Rakyat'),nm=esc(c.TTD_NAMA||'Nama Pejabat Penandatangan'),pk=esc(c.TTD_PANGKAT||'Pembina Tk. I (IV/b)'),nip=esc(c.TTD_NIP||'19700101 199001 1 001');
- const kop=`<table style="width:100%;border-bottom:3px solid #000;margin-bottom:6px"><tr><td style="width:60px"><div style="width:56px;height:56px;border-radius:50%;border:2px solid #999;display:flex;align-items:center;justify-content:center;font-size:7pt;color:#999">LOGO</div></td><td style="text-align:center"><div style="font-size:1.3em">PEMERINTAH KABUPATEN NGADA</div><b style="font-size:1.2em">SATUAN POLISI PAMONG PRAJA DAN KEBAKARAN</b><div style="font-size:.85em">Jln. Soekarno – Hatta No.1 Tlp. (0384) 2200019</div></td></tr></table>`;
- const pg=(p,isi)=>{const a=V(p+'_ATAS'),b=V(p+'_BAWAH'),ki=V(p+'_KIRI'),ka=V(p+'_KANAN'),z=V('UKURAN_'+p);
-  return`<div class="cpv-pg" data-h="${H}" style="font-family:${font};font-size:${z}pt;height:${H}mm"><div class="cpv-mg" style="top:${a}mm;bottom:${b}mm;left:${ki}mm;right:${ka}mm"></div><div style="padding:${a}mm ${ka}mm ${b}mm ${ki}mm;position:relative">${isi}</div></div>`};
- const ptg=['ANDI PRATAMA, S.Sos','BUDI SANTOSO','CITRA LESTARI, S.H'].map((n,i)=>`<tr><td style="border:1px solid #000;padding:2px 4px;text-align:center">${i+1}</td><td style="border:1px solid #000;padding:2px 4px">${n}</td><td style="border:1px solid #000;padding:2px 4px">Penata (III/c)</td><td style="border:1px solid #000;padding:2px 4px">19900101 201501 1 00${i+1}</td></tr>`).join('');
- const st=kop+`<div style="text-align:center;margin-top:4px"><b><u>SURAT TUGAS</u></b><br>Nomor : 094 / Pol. PP &amp; Kar / 1 / 12 / 2026</div><p style="margin:8px 0 3px"><b>Dasar</b> : Peraturan Bupati tentang Perjalanan Dinas Kabupaten Ngada.</p><p style="margin:3px 0"><b>MEMERINTAHKAN</b></p><p style="margin:3px 0"><b>Kepada</b> :</p><table style="width:100%;border-collapse:collapse"><tr style="font-weight:bold;text-align:center"><td style="border:1px solid #000;padding:2px 4px">No</td><td style="border:1px solid #000;padding:2px 4px">Nama</td><td style="border:1px solid #000;padding:2px 4px">Pangkat</td><td style="border:1px solid #000;padding:2px 4px">NIP</td></tr>${ptg}</table><p style="margin:6px 0 2px"><b>Untuk</b> : Melaksanakan kegiatan koordinasi dinas ke Kecamatan Bajawa selama 1 (satu) hari.</p><p style="margin:2px 0">Demikian Surat Tugas ini dibuat untuk dilaksanakan dengan penuh tanggung jawab.</p><div style="margin-left:50%;margin-top:10px">Dikeluarkan di : Bajawa<br>an.KEPALA SATUAN POLISI PAMONG PRAJA DAN KEBAKARAN<br>KABUPATEN NGADA<br>${jab}<div style="position:relative;display:table"><br><br><br><b><u>${nm}</u></b><br>${pk}<br>NIP. ${nip}${ttd}</div></div>`;
- const baris=[['Pejabat Pembuat Komitmen','Kepala Satuan Pol PP dan Kebakaran'],['Nama / NIP Pegawai','ANDI PRATAMA, S.Sos / 19900101 201501 1 001'],['Pangkat / Golongan','Penata (III/c)'],['Maksud Perjalanan Dinas','Koordinasi dinas'],['Alat Angkutan','Kendaraan Dinas'],['Tempat Berangkat / Tujuan','Bajawa / Kecamatan Bajawa'],['Lamanya Perjalanan Dinas','1 (satu) hari'],['Tanggal Berangkat / Kembali','1 Desember 2026 / 1 Desember 2026'],['Pengikut','-'],['Pembebanan Anggaran','DPA Satpol PP dan Kebakaran']];
- const sp=kop+`<div style="text-align:center"><b>SURAT PERJALANAN DINAS (SPPD)</b><br>Nomor : 094 / Pol. PP &amp; Kar / 2 / 12 / 2026</div><table style="width:100%;border-collapse:collapse;margin-top:6px">${baris.map((x,i)=>`<tr><td style="border:1px solid #000;padding:2px 4px;width:6%;text-align:center">${i+1}</td><td style="border:1px solid #000;padding:2px 4px;width:38%">${x[0]}</td><td style="border:1px solid #000;padding:2px 4px">${x[1]}</td></tr>`).join('')}</table><div style="margin-left:50%;margin-top:10px">Dikeluarkan di : Bajawa<br>an.KEPALA SATUAN POLISI PAMONG PRAJA DAN KEBAKARAN<br>KABUPATEN NGADA<br><br><br><br><br>(ditandatangani &amp; dicap manual)</div>`;
- [['ST',st],['SP',sp]].forEach(([p,isi])=>{const box=$('#pv_'+p);if(!box)return;
-  box.innerHTML=`<div class="cpv-wrap"><div class="cpv-in">${pg(p,isi)}</div></div><div class="text-xs mt-1" style="color:var(--text-2)">Garis putus-putus oranye = batas margin. Contoh memakai data rekaan; isi asli mengikuti Surat Tugas yang dicetak.</div>`;
-  const w=box.querySelector('.cpv-wrap'),inn=box.querySelector('.cpv-in'),sc=(w.clientWidth||360)/816.5;
-  inn.style.transform='scale('+sc+')';w.style.height=(H*3.7795*sc)+'px'})}
+// ---------- Pengaturan Cetak: contoh tampilan langsung (Surat Tugas & SPPD) - dibuat SERVER dari template cetak asli + pengaturan yang sedang diisi (belum perlu disimpan); data rekaan ----------
+const CPV_K=['KERTAS','FONT','UKURAN_ST','ST_ATAS','ST_BAWAH','ST_KIRI','ST_KANAN','UKURAN_SP','SP_ATAS','SP_BAWAH','SP_KIRI','SP_KANAN','TTD_LEBAR'];
+let _cpvT=0,_cpvN=0;
+function cfgPv_(){clearTimeout(_cpvT);_cpvT=setTimeout(cfgPvMuat_,700)}
+function cfgPvSkala_(){['ST','SP'].forEach(p=>{const box=$('#pv_'+p),w=box&&box.querySelector('.cpv-wrap'),i=w&&w.querySelector('.cpv-in');if(!i)return;const sc=(w.clientWidth||360)/816.5;i.style.transform='scale('+sc+')';w.style.height=((+i.dataset.h||356)*3.7795*sc)+'px'})}
+async function cfgPvMuat_(){if(!$('#pv_ST'))return;const ov={};CPV_K.forEach(k=>{const e=$('#'+k);if(e)ov[k]=e.value});const n=++_cpvN;
+ ['ST','SP'].forEach(p=>{const b=$('#pv_'+p);if(b&&!b.querySelector('.cpv-wrap'))b.innerHTML='<small style="color:var(--text-2)"><span class="spin"></span> Memuat contoh tampilan…</small>';else if(b)b.style.opacity='.55'});
+ let r;try{r=await api('previewContoh',S.t,ov)}catch(e){['ST','SP'].forEach(p=>{const b=$('#pv_'+p);if(b){b.style.opacity='';if(!b.querySelector('.cpv-wrap'))b.innerHTML='<small style="color:var(--red)">Contoh tampilan gagal dimuat: '+esc(e.message||'')+'</small>'}});return}
+ if(n!==_cpvN||!$('#pv_ST'))return;
+ [['ST',r.st],['SP',r.sp]].forEach(([p,html])=>{const b=$('#pv_'+p);if(!b)return;const g=k=>(+ov[k]||0);b.style.opacity='';
+  b.innerHTML=`<div class="cpv-wrap"><div class="cpv-in" data-h="${r.hm}"><div class="cpv-pg" style="height:${r.hm}mm"><iframe class="cpv-fr" title="Contoh ${p==='ST'?'Surat Tugas':'SPPD'}" style="height:${r.hm}mm"></iframe><div class="cpv-mg" style="top:${g(p+'_ATAS')}mm;bottom:${g(p+'_BAWAH')}mm;left:${g(p+'_KIRI')}mm;right:${g(p+'_KANAN')}mm"></div></div></div></div><div class="text-xs mt-1" style="color:var(--text-2)">Garis putus-putus oranye = batas margin. Contoh memakai template cetak asli dengan data rekaan; berubah otomatis saat pengaturan diubah (tidak perlu disimpan dulu).</div>`;
+  b.querySelector('.cpv-fr').srcdoc='<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff">'+html+'</body>'});
+ cfgPvSkala_()}
 function cfgPvPasang_(c){const m=$('#main');if(!m)return;
  if(m._cpvH){m.removeEventListener('input',m._cpvH);m.removeEventListener('change',m._cpvH)}
- m._cpvH=()=>cfgPv_(c);m.addEventListener('input',m._cpvH);m.addEventListener('change',m._cpvH);
- ['gp','tp'].forEach(i=>{const e=$('#'+i);if(e)new MutationObserver(m._cpvH).observe(e,{childList:true,subtree:true})});
- if(!window._cpvR){window._cpvR=1;addEventListener('resize',()=>{if(S.view==='cfg'&&$('#pv_ST'))cfgPv_(S.cfgCache||(S.cfgSnap&&S.cfgSnap.c)||{})})}
- cfgPv_(c)}
+ m._cpvH=cfgPv_;m.addEventListener('input',m._cpvH);m.addEventListener('change',m._cpvH);
+ ['gp','tp'].forEach(i=>{const e=$('#'+i);if(e)new MutationObserver(cfgPv_).observe(e,{childList:true,subtree:true})}); // TTD/CAP baru diunggah/dihapus -> contoh dimuat ulang
+ if(!window._cpvR){window._cpvR=1;addEventListener('resize',()=>{if(S.view==='cfg')cfgPvSkala_()})}
+ cfgPvMuat_()}
 function cfgR(c){
  const num=(k,l)=>`<div><label for="${k}">${l}</label><input id="${k}" type="number" min="0" max="60" class="inp" value="${c[k]}"></div>`;
  const blok=(p,t)=>`<div class="glass p-5 mb-4"><b>${t}</b><div class="grid gap-3 grid-cols-2 md:grid-cols-5">${num('UKURAN_'+p,'Ukuran huruf (pt)')}${num(p+'_ATAS','Margin atas (mm)')}${num(p+'_BAWAH','Margin bawah (mm)')}${num(p+'_KIRI','Margin kiri (mm)')}${num(p+'_KANAN','Margin kanan (mm)')}</div><div class="mt-4"><b class="text-xs" style="color:var(--text-2)">CONTOH TAMPILAN (langsung berubah saat pengaturan diubah)</b><div id="pv_${p}" class="mt-2"></div></div></div>`;
