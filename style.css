@@ -492,3 +492,6 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .cpv-pg{position:relative;width:216mm;background:#fff;color:#000;overflow:hidden;line-height:1.25}
 .cpv-mg{position:absolute;border:.35mm dashed #f59e0b;pointer-events:none;z-index:2}
 .cpv-fr{display:block;width:216mm;border:0;background:#fff}
+.cpv-bd{position:absolute;background:rgba(245,158,11,.16);pointer-events:none;z-index:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cpv-bd b{font:700 22px/1 Arial,sans-serif;color:#b45309;white-space:nowrap}.cpv-bd .cpv-v{writing-mode:vertical-rl}
+.cpv-wrap{max-width:520px}
