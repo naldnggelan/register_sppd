@@ -486,3 +486,9 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .nt-lmp,.nt-cem,.nt-scene,#natal{will-change:transform}
 .nt-star{will-change:opacity}
 .nt-lmp .nt-glow,.nt-lmp .nt-glass,.nt-scene .sg,.nt-scene .sl{will-change:opacity}
+/* Pengaturan Cetak: contoh tampilan kertas */
+.cpv-wrap{width:100%;max-width:440px;overflow:hidden;border-radius:.6rem;background:#cbd5e1;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.cpv-in{width:216mm;transform-origin:top left}
+.cpv-pg{position:relative;width:216mm;background:#fff;color:#000;overflow:hidden;line-height:1.25}
+.cpv-mg{position:absolute;border:.35mm dashed #f59e0b;pointer-events:none;z-index:2}
+
