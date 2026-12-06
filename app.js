@@ -958,7 +958,7 @@ function rwData_(){const y=String(S.rwY||S.yr),bd=S.rwB||'',K=idxST_(S.kwi),M=ne
 function riwayatV(){const yrsAda=[...new Set((S.d||[]).map(r=>String(r.Berangkat||r.TglST).slice(0,4)))].filter(Boolean).sort().reverse();if(!yrsAda.includes(String(S.yr)))yrsAda.unshift(String(S.yr));
  const{y,L,nol}=rwData_(),q=(S.rwQ||'').toLowerCase(),F=q?L.filter(o=>o.nama.toLowerCase().includes(q)||o.nip.includes(q)):L,mx=Math.max(1,...L.map(o=>o.trip.length)),tot=L.reduce((a,o)=>a+o.trip.length,0),rata=L.length?tot/L.length:0;
  const tile=(i,l,v,u)=>`<div class="glass p-4"><div class="rw-tl"><span class="ms">${i}</span>${l}</div><div class="text-2xl font-bold mt-1">${v} <small class="rw-u">${u||''}</small></div></div>`;
- $('#main').innerHTML=`<div class="flex flex-wrap items-center gap-3 mb-3"><h1 class="text-2xl font-bold">Riwayat Perjalanan Petugas</h1><button class="btn2" id="rwXl"><span class="ms">download</span> Download Excel</button></div>
+ $('#main').innerHTML=`<div class="flex flex-wrap items-center gap-3 mb-3"><h1 class="text-2xl font-bold">Riwayat Perjalanan Petugas</h1>${sup()?'<button class="btn2" id="rwXl"><span class="ms">download</span> Download Excel</button>':''}</div>
  <div class="glass p-4 mb-4"><div class="rw-ctl"><div><label for="rwY">Tahun</label><select id="rwY" class="inp">${yrsAda.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select></div>
  ${sup()?`<div><label for="rwB">Bidang</label><select id="rwB" class="inp"><option value="">Semua Bidang</option>${BID.map(b=>`<option ${b===S.rwB?'selected':''}>${b}</option>`).join('')}</select></div>`:''}
  <div><label for="rwS">Urutkan</label><select id="rwS" class="inp"><option value="banyak">Perjalanan terbanyak</option><option value="sedikit">Perjalanan tersedikit</option><option value="nama">Nama (A–Z)</option></select></div>
@@ -972,7 +972,7 @@ function riwayatV(){const yrsAda=[...new Set((S.d||[]).map(r=>String(r.Berangkat
  </tbody></table></div>
  ${!S.rwB&&!q&&nol.length?`<details class="glass p-4 mt-4"><summary style="cursor:pointer;font-weight:700">Belum pernah bertugas tahun ${y} (semua bidang): ${nol.length} pegawai</summary><div class="rw-nol">${nol.map(p=>`<span>${esc(p.Nama)}</span>`).join('')}</div><p class="text-xs mt-2" style="color:var(--text-2)">Dapat dipertimbangkan untuk penugasan berikutnya agar tugas lebih merata.</p></details>`:''}`;
  $('#rwS').value=S.rwS||'banyak';
- $('#rwXl').onclick=async()=>{const done=busy($('#rwXl'),'Membuat Excel…');try{const p=await run(()=>api('exportRiwayatXlsx',S.t,y,S.rwB||''),'Excel siap diunduh');if(p)dlXlsx(p)}finally{done()}};
+ if($('#rwXl'))$('#rwXl').onclick=async()=>{const done=busy($('#rwXl'),'Membuat Excel…');try{const p=await run(()=>api('exportRiwayatXlsx',S.t,y,S.rwB||''),'Excel siap diunduh');if(p)dlXlsx(p)}finally{done()}};
  $('#rwY').onchange=e=>{S.rwY=e.target.value;riwayatV()};if($('#rwB'))$('#rwB').onchange=e=>{S.rwB=e.target.value;riwayatV()};$('#rwS').onchange=e=>{S.rwS=e.target.value;riwayatV()};
  let tq;$('#rwQ').oninput=e=>{clearTimeout(tq);tq=setTimeout(()=>{S.rwQ=e.target.value;const c=e.target.selectionStart;riwayatV();const n=$('#rwQ');n.focus();try{n.setSelectionRange(c,c)}catch(x){}},250)};
  document.querySelectorAll('[data-rw]').forEach(b=>b.onclick=()=>rwDetail(L.find(o=>o.nip===b.dataset.rw),y))}
