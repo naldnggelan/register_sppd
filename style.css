@@ -495,3 +495,12 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .cpv-bd{position:absolute;background:rgba(245,158,11,.16);pointer-events:none;z-index:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cpv-bd b{font:700 22px/1 Arial,sans-serif;color:#b45309;white-space:nowrap}.cpv-bd .cpv-v{writing-mode:vertical-rl}
 .cpv-wrap{max-width:520px}
+
+/* ===== Kartu statistik Dashboard - Model A (aksen samping): garis warna tebal di kiri, ikon kecil tanpa kotak, angka besar ===== */
+.stat3d{padding:.95rem 1rem .95rem 1.15rem;border-radius:1rem;border-left:4px solid var(--ak,#60a5fa)}
+.stat3d:hover{transform:translateY(-2px)}
+.stat3d .itile3{width:auto;height:auto;border-radius:0;background:transparent!important;box-shadow:none;display:block;line-height:1}
+.stat3d .itile3 .ms{font-size:20px!important;color:var(--ak,#60a5fa)}
+.stat3d .text-xs{margin-top:.45rem!important}
+.stat3d .text-3xl{margin-top:.1rem!important;line-height:1.1}
+.s-blue{--ak:#60a5fa}.s-green{--ak:#34d399}.s-amber{--ak:#fbbf24}.s-rose{--ak:#fb7185}
