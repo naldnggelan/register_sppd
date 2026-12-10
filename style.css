@@ -504,3 +504,14 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .stat3d .text-xs{margin-top:.45rem!important}
 .stat3d .text-3xl{margin-top:.1rem!important;line-height:1.1}
 .s-blue{--ak:#60a5fa}.s-green{--ak:#34d399}.s-amber{--ak:#fbbf24}.s-rose{--ak:#fb7185}
+
+/* ===== Dashboard - semua kartu memakai Model A (aksen samping). Hanya berlaku di halaman Dashboard (yang memuat kartu .stat3d) ===== */
+#main:has(.stat3d) .glass{border-left:4px solid var(--ak,#60a5fa);border-radius:1rem}
+#main:has(.stat3d) .glass .glass{border-radius:.85rem}
+#main:has(.stat3d) .glass[data-d="Trantibum"]{--ak:var(--b-trantibum,#3b82f6)}
+#main:has(.stat3d) .glass[data-d="Sekretariat"]{--ak:var(--b-sekretariat,#8b5cf6)}
+#main:has(.stat3d) .glass[data-d="Linmas"]{--ak:var(--b-linmas,#f59e0b)}
+#main:has(.stat3d) .glass[data-d="Damkar"]{--ak:var(--b-damkar,#ef4444)}
+#main:has(.stat3d) .glass[data-d="Pimpinan"]{--ak:var(--b-pimpinan,#a855f7)}
+#main:has(.stat3d) #dpaBox .sm\:grid-cols-3>.glass:nth-child(2){--ak:#fbbf24}
+#main:has(.stat3d) #dpaBox .sm\:grid-cols-3>.glass:nth-child(3){--ak:#34d399}
