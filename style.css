@@ -516,3 +516,14 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .glass[data-d="Pimpinan"]{--ak:var(--b-pimpinan,#a855f7)}
 #dpaBox .sm\:grid-cols-3>.glass:nth-child(2){--ak:#fbbf24}
 #dpaBox .sm\:grid-cols-3>.glass:nth-child(3){--ak:#34d399}
+
+/* Side Panel 2 lapis (Contoh 5): rel ikon kategori + daftar menu */
+#side.sb2{display:flex;flex-direction:row;padding:0;width:310px}
+#side.sb2 .sb-rail{width:56px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;background:color-mix(in srgb,var(--text) 7%,transparent);border-right:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+#side.sb2 .sr-logo{width:34px;height:34px;object-fit:contain;margin-bottom:8px}
+#side.sb2 .sr-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;cursor:pointer;color:var(--text-2);transition:background-color .18s ease,color .18s ease,transform .12s ease}
+#side.sb2 .sr-ic:hover{background:rgba(16,185,129,.12)}#side.sb2 .sr-ic:active{transform:scale(.94)}
+#side.sb2 .sr-ic.a{background:rgba(16,185,129,.16);color:var(--accent-text);box-shadow:inset 3px 0 0 var(--accent-text)}
+#side.sb2 .sb-list{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden}
+#side.sb2 .sl-h{font-size:12px;font-weight:700;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin:2px 10px 8px}
+#side.sb2.collapsed{width:56px}#side.sb2.collapsed .sb-list{display:none}
