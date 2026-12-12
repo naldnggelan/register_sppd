@@ -531,3 +531,5 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 /* Pengecekan Pembayaran Perjalanan Dinas: label status */
 .by-ok{background:rgba(16,185,129,.16);color:#047857}.by-wt{background:rgba(245,158,11,.18);color:#b45309}.by-no{background:rgba(239,68,68,.16);color:#b91c1c}
 :root[data-theme=dark] .by-ok{color:#6ee7b7}:root[data-theme=dark] .by-wt{color:#fbbf24}:root[data-theme=dark] .by-no{color:#fca5a5}
+/* Data Master Pegawai: tabel panjang + kaca blur menimbulkan area kosong/terpotong di Chrome tertentu (sama seperti Data Register) -> matikan blur & lapisan GPU khusus halaman ini (termasuk blur tiap tombol Ubah/Hapus: ratusan lapisan blur membuat Chrome gagal menggambar sebagian layar) */
+#main .pg-fix,#main .pg-fix .inp,#main .pg-fix .btn2,#main .pg-fix .btn-d{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;will-change:auto!important;isolation:auto!important}
