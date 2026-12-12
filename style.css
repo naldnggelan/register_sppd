@@ -527,3 +527,7 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 #side.sb2 .sb-list{flex:1;min-width:0;overflow-y:auto;overflow-x:hidden}
 #side.sb2 .sl-h{font-size:12px;font-weight:700;color:var(--text-2);letter-spacing:.04em;text-transform:uppercase;margin:2px 10px 8px}
 #side.sb2.collapsed{width:56px}#side.sb2.collapsed .sb-list{display:none}
+
+/* Pengecekan Pembayaran Perjalanan Dinas: label status */
+.by-ok{background:rgba(16,185,129,.16);color:#047857}.by-wt{background:rgba(245,158,11,.18);color:#b45309}.by-no{background:rgba(239,68,68,.16);color:#b91c1c}
+:root[data-theme=dark] .by-ok{color:#6ee7b7}:root[data-theme=dark] .by-wt{color:#fbbf24}:root[data-theme=dark] .by-no{color:#fca5a5}
