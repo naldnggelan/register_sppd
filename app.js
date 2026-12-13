@@ -288,7 +288,7 @@ function loginSuccessAnim(){return new Promise(res=>{const d=document.createElem
  document.body.appendChild(d);setTimeout(()=>{d.remove();res()},700)})}
 function stamp(){const e=$('#sy');if(e&&S.at)e.textContent='Diperbarui '+S.at.toLocaleTimeString('id-ID',{hour12:false}).replace(/\./g,':')}
 function fill(r){S._sig=bootSig(r);if(r.look&&!S._twPrev){look(r.look);store.set('sppd_look',JSON.stringify(r.look))} // warna tampilan dari Control Panel ikut terbarui untuk pengguna yang sudah login
- S.cfgCache=null;S.dpaCache={};S.bkuCache=null;S.pegCache=null;S.ajuanElig=null;S.ajuanList=null;S.maintenance=!!r.maintenance;S.maintPesan=r.maintPesan||'';S.ver=r.ver;S.sync=r.sync||60;S.at=new Date();if(r.role){S.role=r.role;S.nama=r.nama}S.bidang=r.bidang||'';S.jadwal=r.jadwal||[];S.d=r.data;S.pg=r.pegawai;S.us=r.users;S.kwi=r.kwi||[];S.lap=r.lap||[];S.wil=r.wilayah||[];S.foto=r.foto||'';S.tarif=r.tarif||S.tarif;S.logo=r.logo;S.footer=r.footer;S.akses=r.akses||{};look(r.look);
+ S.cfgCache=null;S.dpaCache={};S.bkuCache=null;S.pegCache=null;S.ajuanElig=null;S.ajuanList=null;S.maintenance=!!r.maintenance;S.maintPesan=r.maintPesan||'';S.ver=r.ver;S.sync=r.sync||60;S.at=new Date();if(r.role){S.role=r.role;S.nama=r.nama}S.bidang=r.bidang||'';S.jadwal=r.jadwal||[];S.d=r.data;S.pg=r.pegawai;S.us=r.users;S.kwi=r.kwi||[];S.ins=new Set(r.ins||[]);S.lap=r.lap||[];S.wil=r.wilayah||[];S.foto=r.foto||'';S.tarif=r.tarif||S.tarif;S.logo=r.logo;S.footer=r.footer;S.akses=r.akses||{};look(r.look);
  if(S.t&&!r._t){try{localStorage.setItem('sppd_boot',JSON.stringify(Object.assign({},r,{_t:S.t,t:undefined})))}catch(e){store.del('sppd_boot')}}} // simpan data terakhir di perangkat ini untuk pembukaan berikutnya yang instan
 async function load(){const r=await run(()=>api('boot',S.t));if(!r)return;fill(r);shell()}
 /* Sinkron otomatis: periksa perubahan Spreadsheet secara berkala; muat ulang data bila berubah */
@@ -1138,6 +1138,7 @@ async function lihatDok_(b,k,fnPrev,fnPdf,nama){const isi=b.innerHTML,done=()=>{
 function kwiV(){const G=grupD_(),K=idxST_(S.kwi);let g=urutInput([...G.keys()]).map(k=>G.get(k)); // paling baru diinput di atas (sama seperti Rekap)
  S.kwm=S.kwm||today().slice(0,7);S.fbk=S.fbk||'';
  if(S.fbk)g=g.filter(a=>a[0].Bidang===S.fbk);
+ g=g.filter(a=>!(S.ins&&S.ins.has(a[0].NoST))); // dibayar instansi lain: tidak ada Kwitansi
  $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-3">Cetak Kwitansi</h1>
  <div class="glass p-4 mb-4 flex flex-wrap items-end gap-3"><div><label for="km">Cetak Massal — Bulan Surat Tugas</label><input id="km" type="month" class="inp" style="width:auto" value="${S.kwm}"></div><button class="btn2" id="kmg"><span class="ms">picture_as_pdf</span> Cetak Semua Kwitansi Bulan Ini</button><p class="text-xs" style="color:var(--text-2);flex:1;min-width:200px">Menggabungkan semua Kwitansi yang sudah diatur (jenis &amp; tarif terisi) dari Surat Tugas pada bulan terpilih${S.fbk?' dan Bidang '+esc(S.fbk):''} menjadi satu file PDF.</p></div>
  <div class="glass p-3 mb-4 flex flex-wrap items-end gap-3"><div><label for="fbk">Filter Bidang</label><select id="fbk" class="inp" aria-label="Bidang"><option value="">Semua Bidang</option>${BID.map(b=>`<option ${S.fbk==b?'selected':''}>${b}</option>`).join('')}</select></div></div>
@@ -1194,7 +1195,7 @@ function dpaWarn(){const el=$('#dpaW');if(!el)return;S._dpaW=null;const f1=$('#f
  const rec=(r||[]).find(x=>x.Bidang===bd);if(!rec){el.innerHTML='';return}
  if(!rec.Pagu){el.innerHTML=`<div class="dw dw-info mb-4"><span class="ms">info</span><div>Pagu DPA Bidang <b>${esc(bd)}</b> tahun ${y} belum diisi, sehingga sisa anggaran tidak dapat diperiksa.</div></div>`;return}
  const op=$('#f7')&&$('#f7').selectedOptions[0],jn=op&&op.value?op.dataset.jenis:'Luar Kota',tf=tarifFor(jn),est=tf*lama*n;
- const K=idxST_(S.kwi);let pend=0;(S.d||[]).forEach(x=>{if(x.Bidang===bd&&String(x.TglST).slice(0,4)===y&&!K.has(x.NoST))pend+=tarifFor(x.JenisPerjalanan||'Luar Kota')*(Number(x.Lama)||0)});
+ const K=idxST_(S.kwi);let pend=0;(S.d||[]).forEach(x=>{if(x.Bidang===bd&&String(x.TglST).slice(0,4)===y&&!K.has(x.NoST)&&!(S.ins&&S.ins.has(x.NoST)))pend+=tarifFor(x.JenisPerjalanan||'Luar Kota')*(Number(x.Lama)||0)});
  const sisa=rec.Sisa-pend-est,lvl=sisa<0?'minus':sisa<rec.Pagu*0.1?'tipis':'aman';S._dpaW={lvl,est,sisa,bd};
  const jd={minus:'⚠ Sisa DPA TIDAK MENCUKUPI untuk Surat Tugas ini',tipis:'Perhatian: Sisa DPA hampir habis (di bawah 10% Pagu)',aman:'Sisa DPA mencukupi'}[lvl];
  el.innerHTML=`<div class="dw dw-${lvl} mb-4"><span class="ms">${lvl==='aman'?'account_balance_wallet':'warning'}</span><div><b>${jd}</b>
@@ -1258,7 +1259,7 @@ function inslRender(){const r=S.ilD,el=$('#ilRes');if(!r||!el)return;const F=S.i
  const cari=id=>r.list.find(x=>x.id===id);
  el.querySelectorAll('[data-il]').forEach(b=>b.onclick=e=>{e.stopPropagation();inslDlg(cari(b.dataset.il))});
  el.querySelectorAll('tr[data-ild]').forEach(tr=>tr.onclick=e=>{if(e.target.closest('button'))return;inslDetail(cari(tr.dataset.ild),r.tulis)});
- el.querySelectorAll('[data-ilh]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const k=cari(b.dataset.ilh);if(!k)return;if(!await confirmDlg('Lepas penandaan "dibayar '+k.instansi+'" pada Surat Tugas '+k.id+'?\n\nData Surat Tugas tidak berubah.','Lepas Penandaan'))return;const ok=await run(()=>api('inslHapus',S.t,k.id),'Penandaan dilepas');if(ok){Object.assign(k,{instansi:'',cat:'',oleh:'',waktu:''});inslRender()}})}
+ el.querySelectorAll('[data-ilh]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const k=cari(b.dataset.ilh);if(!k)return;if(!await confirmDlg('Lepas penandaan "dibayar '+k.instansi+'" pada Surat Tugas '+k.id+'?\n\nData Surat Tugas tidak berubah.','Lepas Penandaan'))return;const ok=await run(()=>api('inslHapus',S.t,k.id),'Penandaan dilepas');if(ok){Object.assign(k,{instansi:'',cat:'',oleh:'',waktu:''});if(S.ins)S.ins.delete(k.id);inslRender()}})}
 function inslDlg(k){if(!k)return;const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="glass2 p-6 w-full max-w-md"><h2 class="text-lg font-bold">${k.instansi?'Ubah':'Tandai'} dibayar instansi lain</h2><small style="color:var(--text-2)">${esc(k.id)} · ${esc(k.maksud||'-')} · ${esc(k.tujuan)}</small>
  <label for="il1">Nama instansi pembayar</label><input id="il1" class="inp" maxlength="120" placeholder="mis. Pemerintah Provinsi NTT" value="${esc(k.instansi||'')}">
@@ -1266,7 +1267,7 @@ function inslDlg(k){if(!k)return;const m=document.createElement('div');m.classNa
  <p id="il3" class="mt-3" style="color:var(--red)"></p><div class="flex gap-2 justify-end mt-4"><button class="btn2" id="ilx">Batal</button><button class="btn" id="ils2">Simpan</button></div></div>`;document.body.appendChild(m);
  $('#ilx').onclick=()=>m.remove();$('#il1').focus();
  $('#ils2').onclick=async()=>{const ins=$('#il1').value.trim(),ct=$('#il2').value.trim();if(!ins){$('#il3').textContent='Isi nama instansi pembayar.';return}
-  const d=busy($('#ils2'),'Menyimpan…');try{const x=await run(()=>api('inslSimpan',S.t,k.id,ins,ct),'Penandaan disimpan');if(x){Object.assign(k,{instansi:x.instansi,cat:x.cat,oleh:x.oleh,waktu:x.waktu});m.remove();inslRender()}}finally{d()}}}
+  const d=busy($('#ils2'),'Menyimpan…');try{const x=await run(()=>api('inslSimpan',S.t,k.id,ins,ct),'Penandaan disimpan');if(x){Object.assign(k,{instansi:x.instansi,cat:x.cat,oleh:x.oleh,waktu:x.waktu});(S.ins=S.ins||new Set()).add(k.id);m.remove();inslRender()}}finally{d()}}}
 function inslDetail(k,tulis){if(!k)return;const rs=(S.d||[]).filter(x=>x.NoST===k.id),a=rs[0]||{},m=document.createElement('div');m.className='modal';
  const row=(l,v)=>`<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.2)"><div style="flex:0 0 38%;color:var(--text-2);font-size:.85em">${l}</div><div style="flex:1;min-width:0;overflow-wrap:anywhere">${v}</div></div>`;
  m.innerHTML=`<div class="glass2 p-6 w-full max-w-lg" style="max-height:calc(90vh / var(--uz,1));overflow:auto"><h2 class="text-lg font-bold">Detail Surat Tugas</h2><small style="color:var(--text-2)">${esc(k.id)}</small>
@@ -1462,7 +1463,7 @@ async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Lua
   const el=$('#kdpa'),r=S.dpaCache[y];if(!r){el.innerHTML='';return}const rec=r.find(x=>x.Bidang===bd);
   if(!rec){el.innerHTML='';return}
   if(!rec.Pagu){el.innerHTML=`<div class="dw dw-info mb-4"><span class="ms">info</span><div>Pagu DPA Bidang <b>${esc(bd)}</b> tahun ${esc(y)} belum diisi, sehingga sisa anggaran tidak dapat dibandingkan.</div></div>`;return}
-  const K=idxST_(S.kwi);let pend=0;(S.d||[]).forEach(x=>{if(x.Bidang===bd&&String(x.TglST).slice(0,4)===y&&!K.has(x.NoST))pend+=tarifFor(x.JenisPerjalanan||'Luar Kota')*(Number(x.Lama)||0)});
+  const K=idxST_(S.kwi);let pend=0;(S.d||[]).forEach(x=>{if(x.Bidang===bd&&String(x.TglST).slice(0,4)===y&&!K.has(x.NoST)&&!(S.ins&&S.ins.has(x.NoST)))pend+=tarifFor(x.JenisPerjalanan||'Luar Kota')*(Number(x.Lama)||0)});
   const sisa=rec.Sisa-pend-est,lvl=sisa<0?'minus':sisa<rec.Pagu*0.1?'tipis':'aman',jd={minus:'⚠ Sisa DPA TIDAK MENCUKUPI untuk perjalanan ini',tipis:'Perhatian: Sisa DPA hampir habis (di bawah 10% Pagu)',aman:'Sisa DPA mencukupi'}[lvl];
   el.innerHTML=`<div class="dw dw-${lvl} mb-4"><span class="ms">${lvl==='aman'?'account_balance_wallet':'warning'}</span><div><b>${jd}</b>
   <div class="dw-g"><span>Sisa DPA Bidang ${esc(bd)} ${esc(y)}</span><b>${rp(rec.Sisa)}</b><small>Pagu ${rp(rec.Pagu)} − Kwitansi terbit ${rp(rec.Jumlah)}</small>
