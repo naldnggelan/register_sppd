@@ -546,3 +546,5 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 @media(max-width:1023px){html,body{overflow-x:clip}}
 /* Panel samping (side panel) tidak ditampilkan di HP/tablet kecil; menu memakai bilah bawah */
 @media(max-width:1023px){#side.sb2{display:none}}
+/* Tampilan HP: kilau bintang emas Tema Natal (titik-titik) tidak ditampilkan */
+@media(max-width:1023px){#natal .nt-star{display:none}}
