@@ -535,3 +535,8 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 :root[data-theme=dark] .by-ok{color:#6ee7b7}:root[data-theme=dark] .by-wt{color:#fbbf24}:root[data-theme=dark] .by-no{color:#fca5a5}
 /* Data Master Pegawai: tabel panjang + kaca blur menimbulkan area kosong/terpotong di Chrome tertentu (sama seperti Data Register) -> matikan blur & lapisan GPU khusus halaman ini (termasuk blur tiap tombol Ubah/Hapus: ratusan lapisan blur membuat Chrome gagal menggambar sebagian layar) */
 #main .pg-fix,#main .pg-fix .inp,#main .pg-fix .btn2,#main .pg-fix .btn-d{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;will-change:auto!important;isolation:auto!important}
+/* ===== Efek kaca blur DIHAPUS di seluruh aplikasi (permintaan pengguna): blur membuat Chrome berat/terpotong saat banyak kartu & tombol. Warna, bayangan, dan animasi tetap. ===== */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* tanpa blur, permukaan yang menumpuk di atas isi halaman dibuat hampir pekat supaya tulisan di belakangnya tidak tembus */
+:root[data-theme=dark] .glass2,:root[data-theme=dark] .bsheet,:root[data-theme=dark] #bnav{background:rgba(14,26,38,.96)!important}
+:root[data-theme=light] .glass2,:root[data-theme=light] .bsheet,:root[data-theme=light] #bnav{background:rgba(255,255,255,.97)!important}
