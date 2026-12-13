@@ -792,7 +792,7 @@ async function bayarV(){
  <input id="bym" type="month" class="inp" value="${esc(F.m)}" aria-label="Bulan"><select id="bys" class="inp" aria-label="Status"><option value="">Semua status</option>${['Menunggu','Dibayar','Bermasalah'].map(x=>`<option ${F.s==x?'selected':''}>${x}</option>`).join('')}</select><button class="btn2" id="byr"><span class="ms">refresh</span> Muat ulang</button></div>
  <div id="byRes"><div class="glass p-5" style="color:var(--text-2)"><span class="spin"></span> Memuat data kwitansi…</div></div>`;
  if($('#bayarBox'))bayarBox();
- const muat=async segar=>{let r;try{r=await run(()=>api('bayarList',S.t,segar?1:0))}catch(e){return}if(!$('#byRes'))return;if(!r){$('#byRes').innerHTML='<div class="glass p-5" style="color:var(--text-2)">Data belum bisa dimuat. Tekan Muat ulang.</div>';return}S.byD=r;bayarRender()};
+ const muat=async segar=>{let r;try{r=await run(()=>api('bayarList',S.t,segar?1:0))}catch(e){return}if(!$('#byRes'))return;if(!r||!Array.isArray(r.list)){$('#byRes').innerHTML='<div class="glass p-5" style="color:var(--text-2)">Data belum bisa dimuat. Tekan Muat ulang.</div>';return}S.byD=r;bayarRender()};
  $('#byq').oninput=e=>{F.q=e.target.value;S.byPage=1;clearTimeout(S._byT);S._byT=setTimeout(bayarRender,250)};
  $('#byb').onchange=e=>{F.b=e.target.value;S.byPage=1;bayarRender()};$('#bym').onchange=e=>{F.m=e.target.value;S.byPage=1;bayarRender()};$('#bys').onchange=e=>{F.s=e.target.value;S.byPage=1;bayarRender()};
  $('#byr').onclick=async()=>{const d=busy($('#byr'),'Memuat…');try{await muat(1)}finally{d()}};
@@ -1232,7 +1232,7 @@ async function rekV(){
   <label class="flex items-center gap-2"><input type="checkbox" id="rkn"> Tampilkan nonaktif</label><button class="btn2" id="rkm"><span class="ms">refresh</span> Muat ulang</button></div>
  <div id="rkRes"><div class="glass p-5" style="color:var(--text-2)"><span class="spin"></span> Memuat data rekening…</div></div>`;
  const F=S.rk=S.rk||{q:'',s:'',n:false};S.rkPage=1;$('#rkq').value=F.q;$('#rks').value=F.s;$('#rkn').checked=F.n;
- const muat=async()=>{let r;try{r=await run(()=>api('rekList',S.t))}catch(e){return}if(!$('#rkRes'))return;if(!r){$('#rkRes').innerHTML='<div class="glass p-5" style="color:var(--text-2)">Data belum bisa dimuat. Tekan Muat ulang.</div>';return}S.rkD=r;rekRender()};
+ const muat=async()=>{let r;try{r=await run(()=>api('rekList',S.t))}catch(e){return}if(!$('#rkRes'))return;if(!r||!Array.isArray(r.list)){$('#rkRes').innerHTML='<div class="glass p-5" style="color:var(--text-2)">Data belum bisa dimuat. Tekan Muat ulang.</div>';return}S.rkD=r;rekRender()};
  $('#rkq').oninput=e=>{F.q=e.target.value;S.rkPage=1;clearTimeout(S._rkT);S._rkT=setTimeout(rekRender,250)};
  $('#rks').onchange=e=>{F.s=e.target.value;S.rkPage=1;rekRender()};$('#rkn').onchange=e=>{F.n=e.target.checked;S.rkPage=1;rekRender()};$('#rkm').onclick=muat;
  if(S.rkD)rekRender();muat()}
