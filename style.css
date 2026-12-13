@@ -553,3 +553,18 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .wil-it{display:block;width:100%;text-align:left;padding:.65rem .9rem;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .wil-it:last-child{border-bottom:0}.wil-it:hover,.wil-it:active{background:color-mix(in srgb,var(--brand) 16%,transparent)}
 .wil-no{padding:.65rem .9rem;color:var(--text-2);font-size:.85rem}
+/* Animasi Keluar: papan neon SPPD padam (sakelar turun, neon berkedip lalu mati), lalu ucapan perpisahan */
+.kxn{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#05080a;animation:kxnIn .3s ease both}
+@keyframes kxnIn{from{opacity:0}to{opacity:1}}
+.kxn.out{animation:kxout .4s ease forwards}
+.kxn .lmp-wrap{position:relative;width:min(240px,60vw)}
+.kxn .lmp-wrap svg{position:relative;z-index:1;width:100%;height:auto;overflow:visible;display:block}
+.kxn .lmp-wrap::before{content:"";position:absolute;inset:-22% -42% -8% -42%;border-radius:50%;background:radial-gradient(closest-side at 50% 40%,rgba(255,60,160,.42),rgba(255,60,160,.16) 48%,transparent 100%),radial-gradient(closest-side at 50% 42%,rgba(25,213,255,.30),rgba(25,213,255,.10) 55%,transparent 100%);opacity:0;animation:kxnOff 1.3s .7s both;pointer-events:none}
+.kxn .nx-glow{opacity:0;animation:kxnOff 1.3s .7s both}
+@keyframes kxnOff{0%,10%{opacity:1}18%{opacity:.15}26%{opacity:1}36%{opacity:.2}46%{opacity:.85}58%{opacity:.1}70%{opacity:.5}82%,100%{opacity:0}}
+.kxn-lv{transform-origin:140px 334px;animation:kxnLv .22s .55s ease-in both}
+@keyframes kxnLv{from{transform:scaleY(1)}to{transform:scaleY(-1)}}
+.kxn-t{display:flex;flex-direction:column;align-items:center;gap:4px;color:#e3f4ef;font-size:1.2rem;animation:kxnIn .5s 2.1s both}
+.kxn-t b{font-weight:800}.kxn-t small{font-size:.8rem;color:#9fb8c0}
+.hp-mati .kxn,.hp-mati .kxn *,.hp-mati .kxn .lmp-wrap::before{animation:none!important}.hp-mati .kxn-lv{transform:scaleY(-1)}
+@media(prefers-reduced-motion:reduce){.kxn,.kxn *,.kxn .lmp-wrap::before{animation:none!important}.kxn-lv{transform:scaleY(-1)}}
