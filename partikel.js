@@ -32,6 +32,7 @@
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a * cfg.opasitas)).toFixed(3) + ')'; }
   function pakai() { // apakah tampil di halaman ini
     if (!cfg.jenis || GERAK_KURANG) return false;
+    if (matchMedia('(max-width: 1023px)').matches) return false; // tampilan HP: animasi partikel tidak ditampilkan
     if (cfg.tempat === 'login') return hal === 'login';
     if (cfg.tempat === 'login_dash') return hal === 'login' || hal === 'dash';
     return true;
@@ -133,6 +134,7 @@
   function henti() { aktif = false; cancelAnimationFrame(raf); if (cv) { cx.clearRect(0, 0, W, H); cv.style.display = 'none'; } }
   function segarkan() { PAL = palet(); if (pakai() && !document.hidden) { if (aktif) { isi(); } else mulai(); } else henti(); }
   addEventListener('resize', function () { if (aktif) { ukur(); isi(); } });
+  try { matchMedia('(max-width: 1023px)').addEventListener('change', segarkan); } catch (e) {} // layar berubah (putar/ubah ukuran): tampil/sembunyi otomatis
   addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
   addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
   addEventListener('pointerdown', function (e) { // Bara Api: klik / sentuh memunculkan semburan percikan
