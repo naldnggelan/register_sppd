@@ -67,7 +67,7 @@ function keluarTanya(){ // pesan konfirmasi Keluar: gembok menutup, lalu layar p
  m.querySelector('#kxYes').onclick=()=>{tutup();
   const b=document.createElement('div');b.className='kxn';b.setAttribute('role','status');
   // animasi keluar: papan neon SPPD (sama dengan halaman login) padam, sakelar turun, lalu "Anda telah keluar"
-  b.innerHTML=lampuHtml().replace(/<p class="lmp-hint"[^>]*>[^<]*<\/p>/,'').replace(/ id="lmp(Svg|Tap)"/g,'').replace(/ tabindex="0" role="button" aria-pressed="false" aria-label="[^"]*"/,'').replace(/(<rect x="121" y="306"[\s\S]*?<line x1="124"[^>]*\/>)/,'<g class="kxn-lv">$1</g>')+'<div class="kxn-t"><b>Anda telah keluar</b><small>Data Anda aman</small></div>';
+  b.innerHTML=lampuHtml().replace(/<p class="lmp-hint"[^>]*>[^<]*<\/p>/,'').replace(/ id="lmp(Svg|Tap)"/g,'').replace(/ tabindex="0" role="button" aria-pressed="false" aria-label="[^"]*"/,'').replace(/(<rect x="121" y="306"[\s\S]*?<line x1="124"[^>]*\/>)/,'<g class="kxn-lv">$1</g>')+'<div class="kxn-t"><span>Sampai jumpa, <b>'+esc(S.nama||'')+'</b></span><small>'+esc(S.role==='Admin'&&S.bidang?'Admin Bidang '+S.bidang:(S.role||'Pengguna')+(S.bidang?' '+S.bidang:''))+' telah keluar dari aplikasi</small></div>';
   document.body.appendChild(b);logout();
   setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},3300)}}
 async function logout(){const t=S.t;clearInterval(window._pv);store.del('sppd_t');store.del('sppd_v');store.del('sppd_boot');charts.forEach(c=>c.destroy());charts=[];document.querySelectorAll('.modal').forEach(m=>m.remove());S=S0();window._lampOn=false;loginView();if(t)api('logout',t).catch(()=>{})}
