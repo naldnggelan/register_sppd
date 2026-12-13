@@ -1225,6 +1225,7 @@ function inputV(){const lastST=S.lastST;S.lastST=null;$('#main').innerHTML=`${la
  $('#fsb').onchange=()=>{const l=$('#fsb').value==='lain';$('#fin').disabled=!l;if(l)$('#fin').focus();else $('#fin').value=''};
  $('#fdsL').onclick=()=>{const d=store.get('sppd_dasar');if(!d)return toast('Belum ada Dasar tersimpan di perangkat ini.',1);$('#fds').value=d};$('#fdsX').onclick=()=>{$('#fds').value=''};
  $('#pa').onclick=()=>{const v=$('#ps').value;if(!v||S.pick.includes(v))return;const c=clash(v,$('#f2').value,$('#f3').value);if(c)return warn([msgClash(v,c)+' dan tidak dapat ditambahkan.']);S.pick.push(v);warn([]);chips();const pq=$('#pq');if(pq&&pq.value){pq.value='';refreshPs();pq.focus()}};
+ $('#ps').onchange=()=>{if(!$('#ps').value)return;$('#pa').click();$('#ps').value=''}; // pilih pegawai dari daftar = langsung masuk (tanpa klik Tambah)
  $('#pq').oninput=refreshPs;$('#pq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#pa').click()}};
  $('#f2').onchange=$('#f3').oninput=refreshPs;refreshPs();
  $('#f1').onchange=loadSubKeg;$('#f4').onchange=loadSubKeg;$('#f7').onchange=subKegHint;loadSubKeg();
