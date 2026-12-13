@@ -783,7 +783,7 @@ async function notifBox(){const el=$('#notifBox');if(!el)return;
 const BAYAR_CH={Dibayar:['ok','check_circle'],Menunggu:['wt','schedule'],Bermasalah:['no','error']},rpB=n=>'Rp '+String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const bayarChip=s=>{const c=BAYAR_CH[s]||BAYAR_CH.Menunggu;return`<span class="bd by-${c[0]}"><span class="ms" style="font-size:14px;vertical-align:-3px">${c[1]}</span> ${esc(s)}</span>`};
 async function bayarV(){
- const F=S.by=S.by||{q:'',b:'',s:'',m:''};S.byPage=S.byPage||1;
+ const F=S.byF=S.byF||{q:'',b:'',s:'',m:''};S.byPage=S.byPage||1;
  $('#main').innerHTML=`<h1 class="text-2xl font-bold mb-1">Pengecekan Pembayaran Perjalanan Dinas</h1>
  <p class="text-xs mb-3" style="color:var(--text-2)">Status pembayaran tiap <b>Kwitansi yang sudah terbit</b>. ${sup()||S.role==='Bendahara'?'Bendahara dan Super Admin menandai status; Admin Bidang dan Super Admin menerima pesan saat sudah dibayar.':'Anda melihat Kwitansi bidang Anda sendiri; statusnya diisi Bendahara.'}</p>
  ${S.role==='Admin'||sup()?'<div id="bayarBox" class="mb-4"></div>':''}
@@ -797,7 +797,7 @@ async function bayarV(){
  $('#byb').onchange=e=>{F.b=e.target.value;S.byPage=1;bayarRender()};$('#bym').onchange=e=>{F.m=e.target.value;S.byPage=1;bayarRender()};$('#bys').onchange=e=>{F.s=e.target.value;S.byPage=1;bayarRender()};
  $('#byr').onclick=async()=>{const d=busy($('#byr'),'Memuat…');try{await muat(1)}finally{d()}};
  if(S.byD)bayarRender();muat(0)}
-function bayarRender(){const r=S.byD,el=$('#byRes');if(!r||!el)return;const F=S.by,q=F.q.trim().toLowerCase();
+function bayarRender(){const r=S.byD,el=$('#byRes');if(!r||!el)return;const F=S.byF,q=F.q.trim().toLowerCase();
  const dasar=r.list.filter(k=>(!F.b||k.bidang===F.b)&&(!F.m||String(k.tgl).slice(0,7)===F.m)&&(!q||[k.nomor,k.nama,k.tujuan,k.maksud,k.bidang].join(' ').toLowerCase().includes(q))),v=F.s?dasar.filter(k=>k.status===F.s):dasar;
  const n=15,pgs=Math.max(1,Math.ceil(v.length/n));S.byPage=Math.min(S.byPage,pgs);const hal=v.slice((S.byPage-1)*n,S.byPage*n),c=x=>dasar.filter(k=>k.status===x).length,tot=x=>dasar.filter(k=>k.status===x).reduce((a,k)=>a+k.total,0);
  const kartu=(l,j,w,ak)=>`<div class="glass p-3" style="--ak:${ak}"><small style="color:var(--text-2)">${l}</small><div class="text-xl font-bold">${j}</div><small style="color:var(--text-2)">${w}</small></div>`;
