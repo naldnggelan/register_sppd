@@ -540,3 +540,7 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 /* tanpa blur, permukaan yang menumpuk di atas isi halaman dibuat hampir pekat supaya tulisan di belakangnya tidak tembus */
 :root[data-theme=dark] .glass2,:root[data-theme=dark] .bsheet,:root[data-theme=dark] #bnav{background:rgba(14,26,38,.96)!important}
 :root[data-theme=light] .glass2,:root[data-theme=light] .bsheet,:root[data-theme=light] #bnav{background:rgba(255,255,255,.97)!important}
+/* Bilah judul (judul halaman + Update Data + Keluar) tetap di atas saat halaman digulir, untuk semua halaman */
+.topbar-tetap{position:sticky;top:12px;z-index:30;background:var(--glass-2)}
+@media(max-width:640px){.topbar-tetap{top:8px}}
+@media(max-width:1023px){html,body{overflow-x:clip}}
