@@ -428,6 +428,8 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
  .cms-tb td.t{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.2rem .5rem;border:0;text-align:right}
  .cms-tb td.t::before{content:attr(data-l);flex:none;color:var(--text-2);font-size:.75rem;text-align:left}
  .cms-tb td.t:empty{display:none}
+ .cms-tb td.tl{display:none}
+ .cms-tb td.t>.cc{text-align:right;min-width:0;overflow-wrap:anywhere}
  .cms-tb td.t b,.cms-tb td.t{overflow-wrap:anywhere}
  .cms-k{min-width:0!important;flex:1 1 calc(50% - .4rem)!important;padding:.55rem .8rem!important;border-radius:1rem!important}
  .cms-k .text-lg{font-size:1rem;line-height:1.3}
