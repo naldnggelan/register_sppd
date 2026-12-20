@@ -568,3 +568,9 @@ tr:hover td.t{background:rgba(255,255,255,.04)}
 .kxn-t b{font-weight:800}.kxn-t small{font-size:.8rem;color:#9fb8c0}
 .hp-mati .kxn,.hp-mati .kxn *,.hp-mati .kxn .lmp-wrap::before{animation:none!important}.hp-mati .kxn-lv{transform:scaleY(-1)}
 @media(prefers-reduced-motion:reduce){.kxn,.kxn *,.kxn .lmp-wrap::before{animation:none!important}.kxn-lv{transform:scaleY(-1)}}
+/* Menu titik tiga di kolom Aksi (Data SPPD) */
+.aksi-mn{position:fixed;z-index:70;min-width:210px;background:var(--glass-2);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(128,128,128,.28);border-radius:.9rem;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.aksi-mn button{display:flex;align-items:center;gap:10px;width:100%;padding:.6rem .75rem;border:0;background:transparent;border-radius:.6rem;font:inherit;font-size:.88rem;color:inherit;cursor:pointer;text-align:left}
+.aksi-mn button:hover,.aksi-mn button:focus-visible{background:rgba(128,128,128,.16);outline:none}
+.aksi-mn .ms{font-size:18px}.aksi-mn .d{color:#dc2626}.aksi-mn .o{color:#d97706}
+.aksi-mn hr{border:0;border-top:1px solid rgba(128,128,128,.24);margin:4px 6px}
