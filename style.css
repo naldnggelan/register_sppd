@@ -612,3 +612,12 @@ body.bopen #bnav .bfab .ms{transform:rotate(180deg)}
 @keyframes bitin{from{opacity:0;transform:translateY(26px) scale(.85)}}
 @media(prefers-reduced-motion:reduce){.bsheet,.bsheet .bitem2{animation:none!important}}
 }
+/* Tombol menu hijau (HP): cincin berdenyut saat menu tertutup; berhenti saat menu terbuka */
+@media(max-width:1023px){
+#bnav .bfab{position:relative}
+#bnav .bfab::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--primary);pointer-events:none;animation:bdenyut 1.9s ease-out infinite}
+#bnav .bfab::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--primary);pointer-events:none;animation:bdenyut 1.9s ease-out .95s infinite}
+body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opacity:0}
+@keyframes bdenyut{from{transform:scale(.95);opacity:.85}to{transform:scale(1.75);opacity:0}}
+@media(prefers-reduced-motion:reduce){#bnav .bfab::before,#bnav .bfab::after{animation:none;opacity:0}}
+}
