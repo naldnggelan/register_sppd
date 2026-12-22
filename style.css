@@ -621,7 +621,7 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 @keyframes bdenyut{from{transform:scale(.95);opacity:.85}to{transform:scale(1.75);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bnav .bfab::before,#bnav .bfab::after{animation:none;opacity:0}}
 }
-/* Ikon menu berwarna (gaya neon): tiap menu punya warna sendiri di sidebar laptop, bar bawah HP, dan layar menu HP. Item yang sedang aktif tetap memakai warna bawaan. */
+/* Ikon menu kotak gradasi: tiap menu punya warna sendiri (kotak warna + ikon putih) di sidebar laptop, bar bawah HP, dan layar menu HP. Item yang sedang aktif tetap memakai warna bawaan. */
 .nav[data-v=dash],#bnav .bitem[data-v=dash],.bsheet .bitem2[data-v=dash]{--c:#22c55e}
 .nav[data-v=rekap],#bnav .bitem[data-v=rekap],.bsheet .bitem2[data-v=rekap]{--c:#3b82f6}
 .nav[data-v=register],#bnav .bitem[data-v=register],.bsheet .bitem2[data-v=register]{--c:#8b5cf6}
@@ -650,6 +650,7 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .sr-ic[data-cat=utama]{--c:#22c55e}
 .sr-ic[data-cat=keu]{--c:#f59e0b}
 .sr-ic[data-cat=set]{--c:#94a3b8}
-.nav[data-v]:not(.on)>.ms,#bnav .bitem[data-v]:not(.on) .ms,.bsheet .bitem2[data-v]:not(.on) .ms,.sr-ic[data-cat]:not(.a) .ms{color:var(--c)}
-:root[data-theme=dark] .nav[data-v]:not(.on)>.ms,:root[data-theme=dark] #bnav .bitem[data-v]:not(.on) .ms,:root[data-theme=dark] .sr-ic[data-cat]:not(.a) .ms{text-shadow:0 0 10px var(--c),0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
-.bsheet .bitem2[data-v]:not(.on) .ms{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,rgba(7,22,27,.72));border:1.5px solid color-mix(in srgb,var(--c) 65%,transparent);box-shadow:0 0 12px -3px var(--c),inset 0 0 10px -5px var(--c);text-shadow:0 0 8px var(--c)}
+.nav[data-v]:not(.on)>.ms{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;font-size:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c));color:#fff;box-shadow:0 6px 14px -7px var(--c),inset 0 1px 0 rgba(255,255,255,.4)}
+#bnav .bitem[data-v]:not(.on) .ms{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;font-size:21px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c));color:#fff;box-shadow:0 6px 14px -7px var(--c),inset 0 1px 0 rgba(255,255,255,.4)}
+.bsheet .bitem2[data-v]:not(.on) .ms{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c));color:#fff;box-shadow:0 6px 14px -7px var(--c),inset 0 1px 0 rgba(255,255,255,.4)}
+.sr-ic[data-cat]:not(.a){background:linear-gradient(145deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c));color:#fff;box-shadow:0 6px 14px -7px var(--c),inset 0 1px 0 rgba(255,255,255,.4)}
