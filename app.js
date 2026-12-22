@@ -328,12 +328,12 @@ const BNAV_LABEL={inslain:'Instansi',rek:'Rekening',dash:'Dashboard',rekap:'Reka
 fetch('app-data.json').then(r=>r.json()).then(j=>{if(j&&j.navLabels)Object.assign(BNAV_LABEL,j.navLabels)}).catch(()=>{}); // opsional - timpa label navigasi bawah bila app-data.json ada isinya; gagal/tidak ada file = tetap pakai label bawaan di atas, tidak memengaruhi apa pun
 const bLbl=m=>BNAV_LABEL[m[0]]||m[2].split(' ')[0];
 const bitemHtml=(m,cls)=>`<div class="${cls||'bitem'} ${S.view===m[0]?'on':''}" data-v="${m[0]}" role="button" tabindex="0"><span class="ms">${m[1]}</span><span>${bLbl(m)}</span></div>`;
-function bmenuSheet(){const mi=menu();const ov=document.createElement('div');ov.className='bscrim';
+function bmenuSheet(){if(document.body.classList.contains('bopen')){const x=document.querySelector('#bsx');if(x)x.click();return}const mi=menu();const ov=document.createElement('div');ov.className='bscrim';
  const sh=document.createElement('div');sh.className='bsheet';
  sh.innerHTML=`<div class="flex items-center justify-between mb-3"><b style="color:var(--heading)">Menu</b><button class="btn2" id="bsx" aria-label="Tutup">Tutup</button></div><div class="grid4">${mi.map(m=>bitemHtml(m,'bitem2')).join('')}</div>`;
  document.body.appendChild(ov);document.body.appendChild(sh);
- document.body.classList.add('bopen');const close=()=>{ov.remove();sh.remove();document.body.classList.remove('bopen')};
- ov.onclick=close;sh.querySelector('#bsx').onclick=close;
+ document.body.classList.add('bopen');const close=()=>{if(sh.classList.contains('tutup'))return;sh.classList.add('tutup');ov.remove();setTimeout(()=>{sh.remove();document.body.classList.remove('bopen')},320)};
+ ov.onclick=close;sh.onclick=e=>{if(e.target===sh)close()};sh.querySelector('#bsx').onclick=close;
  sh.querySelectorAll('.bitem2').forEach(n=>n.onclick=()=>{close();if(n.classList.contains('on'))return;S.view=n.dataset.v;S.page=1;shell()})}
 // ---------- Menu grup di sidebar (submenu buka-tutup) - hanya tampilan; halaman & izin tetap dari menu() ----------
 const NAV_GRUP=[{id:'pengajuan',ikon:'assignment',nama:'Pengajuan',isi:['kwi','lap','pencairan','cms']},{id:'cp',ikon:'tune',nama:'Control Panel',isi:['tampilan','users','pjb','cfg','akses','log','dbsheet']}];

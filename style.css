@@ -582,3 +582,33 @@ main>footer.text-center{position:sticky;bottom:0;z-index:20;margin-top:2.5rem;pa
 @media(max-width:1023px){main>footer.text-center{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-bottom:.5rem}}
 /* Data Register di HP/tablet: Tujuan & Maksud memakai selebar kartu (sebelumnya terjepit di kolom tanggal yang sempit sehingga tulisan turun ke bawah) */
 @media(max-width:900px){.rg-atas .rg-tuj{grid-column:1/-1}}
+/* Menu tombol hijau (HP): layar melebar membulat dari tombol, pilihan masuk berurutan; tombol tetap tampil di atas dan berputar */
+@media(max-width:1023px){
+.bsheet{--oy:calc(100% - 54px - env(safe-area-inset-bottom,0px));inset:0;border-radius:0;padding:20px 16px calc(130px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;box-shadow:none;animation:bcirc .6s cubic-bezier(.6,0,.2,1) both}
+:root[data-theme] body .bsheet{background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 88%,#000),color-mix(in srgb,var(--primary) 42%,#000))!important}
+.bsheet.tutup{animation:bcirc-out .32s cubic-bezier(.6,0,.4,1) both}
+.bsheet b{color:#fff!important}.bsheet .bitem2{color:rgba(255,255,255,.94);animation:bitin .45s cubic-bezier(.2,.8,.2,1) both}.bsheet .bitem2.on{background:rgba(255,255,255,.24)!important;box-shadow:none}
+.bsheet.tutup .bitem2{animation:none}
+.bsheet .bitem2:nth-child(1){animation-delay:0.25s}
+.bsheet .bitem2:nth-child(2){animation-delay:0.29s}
+.bsheet .bitem2:nth-child(3){animation-delay:0.32s}
+.bsheet .bitem2:nth-child(4){animation-delay:0.35s}
+.bsheet .bitem2:nth-child(5){animation-delay:0.39s}
+.bsheet .bitem2:nth-child(6){animation-delay:0.43s}
+.bsheet .bitem2:nth-child(7){animation-delay:0.46s}
+.bsheet .bitem2:nth-child(8){animation-delay:0.49s}
+.bsheet .bitem2:nth-child(9){animation-delay:0.53s}
+.bsheet .bitem2:nth-child(10){animation-delay:0.57s}
+.bsheet .bitem2:nth-child(11){animation-delay:0.60s}
+.bsheet .bitem2:nth-child(12){animation-delay:0.64s}
+.bsheet .bitem2:nth-child(13){animation-delay:0.67s}
+.bsheet .bitem2:nth-child(14){animation-delay:0.71s}
+.bsheet .bitem2:nth-child(15){animation-delay:0.74s}
+.bsheet .bitem2:nth-child(16){animation-delay:0.78s}
+body.bopen #bnav{z-index:70}body.bopen #bnav .bitem{pointer-events:none;opacity:.4}
+body.bopen #bnav .bfab .ms{transform:rotate(180deg)}
+@keyframes bcirc{from{clip-path:circle(0 at 50% var(--oy))}to{clip-path:circle(150% at 50% var(--oy))}}
+@keyframes bcirc-out{from{clip-path:circle(150% at 50% var(--oy))}to{clip-path:circle(0 at 50% var(--oy))}}
+@keyframes bitin{from{opacity:0;transform:translateY(26px) scale(.85)}}
+@media(prefers-reduced-motion:reduce){.bsheet,.bsheet .bitem2{animation:none!important}}
+}
