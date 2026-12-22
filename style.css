@@ -621,3 +621,35 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 @keyframes bdenyut{from{transform:scale(.95);opacity:.85}to{transform:scale(1.75);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bnav .bfab::before,#bnav .bfab::after{animation:none;opacity:0}}
 }
+/* Ikon menu berwarna (gaya neon): tiap menu punya warna sendiri di sidebar laptop, bar bawah HP, dan layar menu HP. Item yang sedang aktif tetap memakai warna bawaan. */
+.nav[data-v=dash],#bnav .bitem[data-v=dash],.bsheet .bitem2[data-v=dash]{--c:#22c55e}
+.nav[data-v=rekap],#bnav .bitem[data-v=rekap],.bsheet .bitem2[data-v=rekap]{--c:#3b82f6}
+.nav[data-v=register],#bnav .bitem[data-v=register],.bsheet .bitem2[data-v=register]{--c:#8b5cf6}
+.nav[data-v=riwayat],#bnav .bitem[data-v=riwayat],.bsheet .bitem2[data-v=riwayat]{--c:#f59e0b}
+.nav[data-v=input],#bnav .bitem[data-v=input],.bsheet .bitem2[data-v=input]{--c:#ec4899}
+.nav[data-v=kalk],#bnav .bitem[data-v=kalk],.bsheet .bitem2[data-v=kalk]{--c:#06b6d4}
+.nav[data-v=pim],#bnav .bitem[data-v=pim],.bsheet .bitem2[data-v=pim]{--c:#ef4444}
+.nav[data-v=kwi],#bnav .bitem[data-v=kwi],.bsheet .bitem2[data-v=kwi]{--c:#14b8a6}
+.nav[data-v=dpa],#bnav .bitem[data-v=dpa],.bsheet .bitem2[data-v=dpa]{--c:#84cc16}
+.nav[data-v=pencairan],#bnav .bitem[data-v=pencairan],.bsheet .bitem2[data-v=pencairan]{--c:#f97316}
+.nav[data-v=rrpd],#bnav .bitem[data-v=rrpd],.bsheet .bitem2[data-v=rrpd]{--c:#a855f7}
+.nav[data-v=cms],#bnav .bitem[data-v=cms],.bsheet .bitem2[data-v=cms]{--c:#0ea5e9}
+.nav[data-v=bayar],#bnav .bitem[data-v=bayar],.bsheet .bitem2[data-v=bayar]{--c:#10b981}
+.nav[data-v=inslain],#bnav .bitem[data-v=inslain],.bsheet .bitem2[data-v=inslain]{--c:#e879f9}
+.nav[data-v=lap],#bnav .bitem[data-v=lap],.bsheet .bitem2[data-v=lap]{--c:#6366f1}
+.nav[data-v=bku],#bnav .bitem[data-v=bku],.bsheet .bitem2[data-v=bku]{--c:#eab308}
+.nav[data-v=pegawai],#bnav .bitem[data-v=pegawai],.bsheet .bitem2[data-v=pegawai]{--c:#38bdf8}
+.nav[data-v=rek],#bnav .bitem[data-v=rek],.bsheet .bitem2[data-v=rek]{--c:#2dd4bf}
+.nav[data-v=tampilan],#bnav .bitem[data-v=tampilan],.bsheet .bitem2[data-v=tampilan]{--c:#fb7185}
+.nav[data-v=users],#bnav .bitem[data-v=users],.bsheet .bitem2[data-v=users]{--c:#60a5fa}
+.nav[data-v=pjb],#bnav .bitem[data-v=pjb],.bsheet .bitem2[data-v=pjb]{--c:#c084fc}
+.nav[data-v=cfg],#bnav .bitem[data-v=cfg],.bsheet .bitem2[data-v=cfg]{--c:#94a3b8}
+.nav[data-v=akses],#bnav .bitem[data-v=akses],.bsheet .bitem2[data-v=akses]{--c:#fbbf24}
+.nav[data-v=log],#bnav .bitem[data-v=log],.bsheet .bitem2[data-v=log]{--c:#f472b6}
+.nav[data-v=dbsheet],#bnav .bitem[data-v=dbsheet],.bsheet .bitem2[data-v=dbsheet]{--c:#4ade80}
+.sr-ic[data-cat=utama]{--c:#22c55e}
+.sr-ic[data-cat=keu]{--c:#f59e0b}
+.sr-ic[data-cat=set]{--c:#94a3b8}
+.nav[data-v]:not(.on)>.ms,#bnav .bitem[data-v]:not(.on) .ms,.bsheet .bitem2[data-v]:not(.on) .ms,.sr-ic[data-cat]:not(.a) .ms{color:var(--c)}
+:root[data-theme=dark] .nav[data-v]:not(.on)>.ms,:root[data-theme=dark] #bnav .bitem[data-v]:not(.on) .ms,:root[data-theme=dark] .sr-ic[data-cat]:not(.a) .ms{text-shadow:0 0 10px var(--c),0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
+.bsheet .bitem2[data-v]:not(.on) .ms{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,rgba(7,22,27,.72));border:1.5px solid color-mix(in srgb,var(--c) 65%,transparent);box-shadow:0 0 12px -3px var(--c),inset 0 0 10px -5px var(--c);text-shadow:0 0 8px var(--c)}
