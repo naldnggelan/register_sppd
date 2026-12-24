@@ -267,17 +267,54 @@ function lampuInit(){
  setOn(on,false);
  tap.addEventListener('click',()=>setOn(!on,true));
  tap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOn(!on,true)}})}
-function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
+const ROBOT_LOGIN_SVG='<svg class="rblv" viewBox="-10 0 140 130" aria-hidden="true"><defs><linearGradient id="rbH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#f1a500"/></linearGradient><linearGradient id="rbV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a28"/><stop offset="1" stop-color="#0a121c"/></linearGradient><radialGradient id="rbB" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#f6b81c"/></radialGradient><filter id="rbG" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><line x1="60" y1="12" x2="60" y2="28" stroke="#d99a1a" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="9" r="8" fill="#ffd84a" opacity=".35" filter="url(#rbG)"/><circle cx="60" cy="9" r="5" fill="url(#rbB)"/><rect x="14" y="26" width="92" height="64" rx="32" fill="url(#rbH)"/><path d="M30 36q30-12 60 0" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="23" y="34" width="74" height="48" rx="23" fill="url(#rbV)"/><g class="mata"><circle cx="45" cy="55" r="9" fill="#2fe0b0" opacity=".35" filter="url(#rbG)"/><circle cx="75" cy="55" r="9" fill="#2fe0b0" opacity=".35" filter="url(#rbG)"/><circle cx="45" cy="55" r="6.5" fill="#43f0c4"/><circle cx="75" cy="55" r="6.5" fill="#43f0c4"/></g><path d="M51 66q9 8 18 0" stroke="#43f0c4" stroke-width="3" fill="none" stroke-linecap="round"/><g class="tgL"><ellipse cx="9" cy="99" rx="11" ry="7" transform="rotate(-18 9 99)" fill="url(#rbH)"/></g><g class="tgR"><ellipse cx="111" cy="99" rx="11" ry="7" transform="rotate(18 111 99)" fill="url(#rbH)"/></g><rect x="42" y="97" width="36" height="24" rx="12" fill="url(#rbH)"/><rect x="51" y="105" width="18" height="8" rx="4" fill="#10202e"/><rect x="55" y="108" width="10" height="2.4" rx="1.2" fill="#43f0c4"/></svg>'; // robot halaman login (laptop): mata berkedip, tangan menutup mata saat mengisi
+function robotLoginHtml(){return `<canvas id="rblC" class="rbl-c" aria-hidden="true"></canvas><div class="rbl-w" id="rbl" aria-hidden="true">${ROBOT_LOGIN_SVG}<div class="rbl-bub" id="rblB"></div></div>`}
+function robotLoginInit(){ // jaringan titik + robot di halaman login (hanya laptop). Hanya tampilan; proses login tidak diubah.
+ const lw=$('#lw'),w=$('#rbl'),b=$('#rblB'),c=$('#rblC');
+ if(!lw||!w||!b||!c||!matchMedia('(min-width:1024px)').matches)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,x=c.getContext('2d');
+ let W=0,H=0,P=[],m={x:-999,y:-999};
+ const ukur=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.round(W*H/11000)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))};
+ ukur();
+ const mv=e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+ window.addEventListener('pointermove',mv,{passive:true});
+ const ro=new ResizeObserver(()=>{if(c.isConnected)ukur()});ro.observe(c);
+ const gam=()=>{
+  if(!c.isConnected){window.removeEventListener('pointermove',mv);ro.disconnect();return}
+  x.clearRect(0,0,W,H);
+  if(!reduce)P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+  for(let i=0;i<P.length;i++){const a=P[i];x.fillStyle='rgba(74,222,128,.85)';x.beginPath();x.arc(a.x,a.y,1.8,0,6.283);x.fill();
+   for(let k=i+1;k<P.length;k++){const q=P[k],d=Math.hypot(a.x-q.x,a.y-q.y);if(d<110){x.strokeStyle='rgba(74,222,128,'+(.28*(1-d/110))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(q.x,q.y);x.stroke()}}
+   const dm=Math.hypot(a.x-m.x,a.y-m.y);if(dm<150){x.strokeStyle='rgba(255,216,74,'+(.5*(1-dm/150))+')';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(m.x,m.y);x.stroke()}}
+  if(!reduce)requestAnimationFrame(gam)};
+ gam();
+ // balon pesan
+ const T=['Selamat datang di REGISTER SPPD!','Tekan sakelar untuk masuk.'],PR='Silakan isi NIP dan password.',t0=Date.now();
+ let i=0,j=0,tm=0,fix=false,tLamp=0;
+ const say=(t,err)=>{b.textContent=t;b.classList.toggle('err',!!err)};
+ const loop=()=>{if(!w.isConnected||lw.dataset.lamp==='on'||fix)return;const s=T[i];
+  if(reduce){say(s);i=(i+1)%T.length;tm=setTimeout(loop,3200);return}
+  say(s.slice(0,++j));if(j<s.length)tm=setTimeout(loop,55);else tm=setTimeout(()=>{j=0;i=(i+1)%T.length;loop()},2200)};
+ new MutationObserver(()=>{clearTimeout(tm);if(lw.dataset.lamp==='on'){tLamp=Date.now();if(!fix)say(PR)}else{fix=false;w.classList.remove('tutup');j=0;loop()}}).observe(lw,{attributes:true,attributeFilter:['data-lamp']});
+ if(window._rbSalah){window._rbSalah=0;fix=true;say('NIP atau Password salah',true);w.classList.add('salah');setTimeout(()=>w.classList.remove('salah'),700)}
+ else if(lw.dataset.lamp==='on')say(PR);else loop();
+ // tangan menutup mata saat mengisi NIP / kata sandi
+ const tutup=()=>{w.classList.add('tutup');if(fix){fix=false;say(PR)}};
+ ['u','p'].forEach(id=>{const e=$('#'+id);if(!e)return;
+  e.addEventListener('focus',()=>{if(Date.now()-Math.max(t0,tLamp)>1300)tutup()});
+  e.addEventListener('input',tutup);e.addEventListener('click',tutup);
+  e.addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(!a||(a.id!=='u'&&a.id!=='p'))w.classList.remove('tutup')},150))})}
+function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${robotLoginHtml()}${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
 <div class="text-center"><div id="lg" style="width:84px;height:84px;margin:0 auto" class="flex items-center justify-center"><div style="background:var(--primary);color:#fff;width:64px;height:64px;border-radius:16px" class="flex items-center justify-center"><span class="ms" style="font-size:34px">assignment_turned_in</span></div></div>
 <div id="lb" class="text-xs font-bold mt-3" style="letter-spacing:.1em;color:var(--accent-text);display:none"></div><h1 id="lt" class="text-2xl font-bold mt-1" style="color:var(--heading)">REGISTER SPPD</h1><p id="ls" style="color:var(--text-2)">Penomoran & Registrasi Surat Tugas / SPPD</p></div>
 <label id="lu" for="u">Username / NIP</label><input id="u" class="inp" autocomplete="username"><label id="lp" for="p">Kata Sandi</label><div style="position:relative"><input id="p" type="password" class="inp" autocomplete="current-password" style="padding-right:2.6rem"><button type="button" id="pv" class="ms" aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi" style="position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);border:1px solid rgba(15,23,42,.18);border-radius:50%;cursor:pointer;color:#1e293b;padding:.25rem;line-height:1;z-index:2">visibility</button></div>
 <button class="btn w-full mt-5" id="go">Masuk ke Sistem</button><div id="lf" class="text-center text-xs mt-5" style="color:var(--text-2)"></div></div></div>`;
  const go=async()=>{const uname=$('#u').value,pass=$('#p').value;loadingCard('Masuk ke sistem…',['Memeriksa akun…','Mengambil data…','Menyiapkan dashboard…','Hampir selesai…']);
   const r=await run(()=>api('login',uname,pass));
-  if(!r){if(S._maint){S._maint=false;return}loginView();const iu=$('#u');if(iu){iu.value=uname;iu.focus()}return}
+  if(!r){if(S._maint){S._maint=false;return}window._rbSalah=1;loginView();const iu=$('#u');if(iu){iu.value=uname;iu.focus()}return}
   Object.assign(S,{t:r.t,role:r.role,nama:r.nama});store.set('sppd_t',r.t);fill(r);
   await loginSuccessAnim();shell()};
- lampuInit();$('#th').onclick=flip;setTheme(document.documentElement.dataset.theme);$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};
+ lampuInit();robotLoginInit();$('#th').onclick=flip;setTheme(document.documentElement.dataset.theme);$('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};
  $('#pv').onclick=()=>{const ip=$('#p'),show=ip.type==='password';ip.type=show?'text':'password';const b=$('#pv');b.textContent=show?'visibility_off':'visibility';b.title=b.ariaLabel=show?'Sembunyikan kata sandi':'Tampilkan kata sandi'};
  try{applyLogin(JSON.parse(store.get('sppd_login')||'null'))}catch(e){} // pulihkan judul/subjudul tersimpan secara instan, sebelum menunggu jaringan
  try{look(JSON.parse(store.get('sppd_look')||'null'))}catch(e){} // pulihkan warna & latar tersimpan secara instan juga (sebelumnya hanya teks yang dipulihkan dari cache, warna & logo selalu menunggu publicInfo() - itu sebabnya terasa lama di HP/koneksi lambat)

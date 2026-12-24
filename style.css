@@ -664,3 +664,26 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 @keyframes rbksh{50%{transform:translateX(-50%) scale(.78);opacity:.55}}
 @media(prefers-reduced-motion:reduce){.rbk,.rbk-sd{animation:none}}
 }
+
+/* Halaman login (laptop): robot + jaringan titik; sakelar ditekan -> robot ke kanan; mengisi NIP/kata sandi -> tangan menutup mata; salah -> pesan */
+.rbl-w,.rbl-c{display:none}
+@media(min-width:1024px){
+.rbl-c{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity 1.6s}
+#lw[data-lamp=on] .rbl-c{opacity:.4}
+#lw #lcard{position:relative;z-index:3}
+.rbl-w{display:block;position:absolute;left:50%;top:48%;width:min(210px,16vw);z-index:2;transform:translate(-50%,-50%);transition:left 1.6s cubic-bezier(.6,0,.2,1),width 1.6s}
+#lw[data-lamp=on] .rbl-w{left:82%;width:min(170px,13vw)}
+.rblv{display:block;width:100%;animation:rblAy 3.2s ease-in-out infinite}
+.rbl-w.salah .rblv{animation:rblGoyang .5s}
+@keyframes rblAy{50%{transform:translateY(-9px)}}
+@keyframes rblGoyang{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.rbl-bub{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;width:max-content;max-width:min(300px,24vw);min-height:30px;padding:6px 14px;border-radius:999px;background:rgba(5,15,20,.82);border:1px solid rgba(255,255,255,.18);font-size:13px;font-weight:600;text-align:center;color:#9fd8c8}
+.rbl-bub:empty{display:none}
+.rbl-bub.err{color:#fecaca;border-color:rgba(248,113,113,.55)}
+.rbl-w .mata{transform-box:fill-box;transform-origin:center;animation:rblKedip 5s infinite}
+@keyframes rblKedip{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.08)}}
+.rbl-w .tgL,.rbl-w .tgR{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.rbl-w.tutup .tgL{transform:translate(35px,-44px) scale(1.5)}
+.rbl-w.tutup .tgR{transform:translate(-35px,-44px) scale(1.5)}
+@media(prefers-reduced-motion:reduce){.rblv,.rbl-w .mata,.rbl-w.salah .rblv{animation:none}.rbl-w,.rbl-c,.rbl-w .tgL,.rbl-w .tgR{transition-duration:.01ms!important}}
+}
