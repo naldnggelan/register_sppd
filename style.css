@@ -726,3 +726,19 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .kc-tab.del{background:#c9564a;color:#fff;border-color:#9d3a30;margin-left:auto}
 .kc-auto{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(#16a34a,#0e7a37);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #0a5a28}
 .kc-auto:active{transform:translateY(3px);box-shadow:none}.kc-auto:disabled{opacity:.45;cursor:not-allowed}
+
+/* Robot bergerak saat kursor menyentuhnya (hanya laptop): melompat, tangan kanan melambai, mata berbinar */
+@media(min-width:1024px) and (hover:hover){
+.rbk .tgL,.rbk .tgR,.rbk .mata,.rbl-w .tgL,.rbl-w .tgR{transform-box:fill-box;transform-origin:center}
+.rbk-w:hover .rbk,.rbl-w:not(.tutup):not(.salah):hover .rblv{animation:rbSentuh .9s cubic-bezier(.3,.7,.4,1) infinite;transform-origin:50% 100%}
+.rbk-w:hover .rbk-sd{animation:rbSentuhSd .9s ease-in-out infinite}
+.rbk-w:hover .tgR,.rbl-w:not(.tutup):not(.salah):hover .tgR{animation:rbLambai .45s ease-in-out infinite alternate}
+.rbk-w:hover .tgL,.rbl-w:not(.tutup):not(.salah):hover .tgL{animation:rbLambaiL .45s ease-in-out infinite alternate}
+.rbk-w:hover .mata,.rbl-w:not(.tutup):not(.salah):hover .mata{animation:rbBinar .45s ease-in-out infinite alternate}
+@keyframes rbSentuh{0%{transform:translateY(0) scale(1.06,.92)}18%{transform:translateY(0) scale(.96,1.05)}45%{transform:translateY(-26px) rotate(-4deg)}70%{transform:translateY(-26px) rotate(4deg)}88%,100%{transform:translateY(0) scale(1.06,.92)}}
+@keyframes rbSentuhSd{45%,70%{transform:translateX(-50%) scale(.6);opacity:.5}}
+@keyframes rbLambai{from{transform:translate(2px,-22px) rotate(-25deg)}to{transform:translate(8px,-30px) rotate(25deg)}}
+@keyframes rbLambaiL{from{transform:translate(-2px,-4px) rotate(10deg)}to{transform:translate(-4px,-8px) rotate(-8deg)}}
+@keyframes rbBinar{to{transform:scale(1.28)}}
+@media(prefers-reduced-motion:reduce){.rbk-w:hover .rbk,.rbk-w:hover .rbk-sd,.rbk-w:hover .tgL,.rbk-w:hover .tgR,.rbk-w:hover .mata,.rbl-w:hover .rblv,.rbl-w:hover .tgL,.rbl-w:hover .tgR,.rbl-w:hover .mata{animation:none}}
+}
