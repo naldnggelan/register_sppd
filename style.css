@@ -749,3 +749,12 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .lk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.lk-body.on{grid-template-rows:1fr}
 .lk-in{overflow:hidden;min-height:0}.lk-body:not(.on) .lk-in{visibility:hidden;transition:visibility 0s .35s}
 @media(prefers-reduced-motion:reduce){.lk-body,.lk-chev{transition:none}}
+
+/* Klik robot (laptop): balon sapaan */
+.rb-sapa{display:none}
+@media(min-width:1024px){
+.rbk-w,.rbl-w{cursor:pointer}
+.rb-sapa{display:block;position:absolute;z-index:6;width:max-content;max-width:220px;padding:6px 12px;border-radius:12px;background:rgba(5,15,20,.88);border:1px solid #43f0c4;color:#c8fff0;font-size:13px;font-weight:700;text-align:center;pointer-events:none}
+.rbk-w .rb-sapa{left:100%;top:8px;margin-left:6px}
+.rbl-w .rb-sapa{left:50%;bottom:100%;margin-bottom:-6px;margin-left:0;translate:-50% 0}
+}

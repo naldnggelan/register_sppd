@@ -304,6 +304,15 @@ function robotLoginInit(){ // jaringan titik + robot di halaman login (hanya lap
   e.addEventListener('focus',()=>{if(Date.now()-Math.max(t0,tLamp)>1300)tutup()});
   e.addEventListener('input',tutup);e.addEventListener('click',tutup);
   e.addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(!a||(a.id!=='u'&&a.id!=='p'))w.classList.remove('tutup')},150))})}
+// Klik robot (Login & Dashboard, laptop): tangan kanan melambai + balon sapaan berganti-ganti
+if(!window._rbK){window._rbK=1;const SAPA=['Halo! 👋','Ada yang bisa dibantu?','Semangat kerjanya! 💪','Jangan lupa istirahat ☕','Data aman ✓'];let si=0;
+ document.addEventListener('click',e=>{const rw=e.target.closest&&e.target.closest('.rbk-w,.rbl-w');if(!rw||!matchMedia('(min-width:1024px)').matches)return;
+  if(rw.classList.contains('tutup')||rw.classList.contains('salah'))return;
+  const old=rw.querySelector('.rb-sapa');if(old)old.remove();
+  const b=document.createElement('div');b.className='rb-sapa';b.textContent=SAPA[si++%SAPA.length];rw.appendChild(b);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>b.remove(),2000);return}
+  b.animate([{opacity:0,transform:'translateY(8px) scale(.7)'},{opacity:1,transform:'translateY(0) scale(1)',offset:.15},{opacity:1,offset:.85},{opacity:0,transform:'translateY(-6px)'}],{duration:2000}).onfinish=()=>b.remove();
+  const R=rw.querySelector('.tgR');if(R)R.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(4px,-26px) rotate(-28deg)',offset:.15},{transform:'translate(8px,-30px) rotate(24deg)',offset:.3},{transform:'translate(4px,-26px) rotate(-28deg)',offset:.45},{transform:'translate(8px,-30px) rotate(24deg)',offset:.6},{transform:'translate(0,0) rotate(0)'}],{duration:1200})})}
 function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${robotLoginHtml()}${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
 <div class="text-center"><div id="lg" style="width:84px;height:84px;margin:0 auto" class="flex items-center justify-center"><div style="background:var(--primary);color:#fff;width:64px;height:64px;border-radius:16px" class="flex items-center justify-center"><span class="ms" style="font-size:34px">assignment_turned_in</span></div></div>
 <div id="lb" class="text-xs font-bold mt-3" style="letter-spacing:.1em;color:var(--accent-text);display:none"></div><h1 id="lt" class="text-2xl font-bold mt-1" style="color:var(--heading)">REGISTER SPPD</h1><p id="ls" style="color:var(--text-2)">Penomoran & Registrasi Surat Tugas / SPPD</p></div>
