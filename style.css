@@ -742,3 +742,10 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 @keyframes rbBinar{to{transform:scale(1.28)}}
 @media(prefers-reduced-motion:reduce){.rbk-w:hover .rbk,.rbk-w:hover .rbk-sd,.rbk-w:hover .tgL,.rbk-w:hover .tgR,.rbk-w:hover .mata,.rbl-w:hover .rblv,.rbl-w:hover .tgL,.rbl-w:hover .tgR,.rbl-w:hover .mata{animation:none}}
 }
+
+/* Pengingat Kelengkapan Dokumen: dropdown (judul ditekan membuka/menutup daftar) */
+.lk-tg{cursor:pointer;min-height:44px;border-radius:12px}.lk-tg:focus-visible{outline:2px solid var(--pri,#43f0c4);outline-offset:3px}
+.lk-chev{margin-left:auto;font-size:28px;transition:transform .35s}.lk-tg.on .lk-chev{transform:rotate(180deg)}
+.lk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.lk-body.on{grid-template-rows:1fr}
+.lk-in{overflow:hidden;min-height:0}.lk-body:not(.on) .lk-in{visibility:hidden;transition:visibility 0s .35s}
+@media(prefers-reduced-motion:reduce){.lk-body,.lk-chev{transition:none}}
