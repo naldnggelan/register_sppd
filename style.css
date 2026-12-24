@@ -724,3 +724,5 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .kc-tab.on{background:#16402a;color:#fff;border-color:#16402a}
 .kc-tab.add{background:linear-gradient(#16a34a,#0e7a37);color:#fff;border-color:#0e7a37}
 .kc-tab.del{background:#c9564a;color:#fff;border-color:#9d3a30;margin-left:auto}
+.kc-auto{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(#16a34a,#0e7a37);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #0a5a28}
+.kc-auto:active{transform:translateY(3px);box-shadow:none}.kc-auto:disabled{opacity:.45;cursor:not-allowed}
