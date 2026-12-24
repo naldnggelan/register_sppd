@@ -335,6 +335,13 @@ if(!window._klkR){window._klkR=1;document.addEventListener('pointerdown',functio
     an.onfinish=function(){d.remove()}}
   buat('klk-dot',0,1,2.6,420);buat('klk-ring',0,0,1,520);buat('klk-ring',130,0,1.6,620)
 },true)}
+/* Layar penuh otomatis untuk aplikasi terpasang di laptop (menyembunyikan bilah judul dan tombol X). Esc mengembalikan bilah judul. */
+if(!window._fsR){window._fsR=1;document.addEventListener('pointerdown',function(e){
+  if(window._fsSudah||e.pointerType==='touch'||!matchMedia('(min-width:1024px)').matches)return;
+  if(!(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||matchMedia('(display-mode: minimal-ui)').matches))return; /* hanya aplikasi terpasang, bukan tab Chrome biasa */
+  if(document.fullscreenElement||!document.documentElement.requestFullscreen)return;
+  window._fsSudah=1;try{document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(function(){})}catch(x){}
+},true)}
 function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${robotLoginHtml()}${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
 <div class="text-center"><div id="lg" style="width:84px;height:84px;margin:0 auto" class="flex items-center justify-center"><div style="background:var(--primary);color:#fff;width:64px;height:64px;border-radius:16px" class="flex items-center justify-center"><span class="ms" style="font-size:34px">assignment_turned_in</span></div></div>
 <div id="lb" class="text-xs font-bold mt-3" style="letter-spacing:.1em;color:var(--accent-text);display:none"></div><h1 id="lt" class="text-2xl font-bold mt-1" style="color:var(--heading)">REGISTER SPPD</h1><p id="ls" style="color:var(--text-2)">Penomoran & Registrasi Surat Tugas / SPPD</p></div>
