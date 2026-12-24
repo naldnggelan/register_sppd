@@ -761,3 +761,9 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 
 /* Animasi klik kursor: Riak cahaya */
 .klk-fx{position:fixed;width:60px;height:60px;border-radius:50%;border:3px solid #43f0c4;box-shadow:0 0 14px #43f0c4;pointer-events:none;z-index:99999;will-change:transform,opacity}
+
+/* Robot di kotak Keluar (laptop): tertidur, berpamitan */
+.kxm .kx{position:relative}
+.kx-rob{width:84px;margin:-6px auto 0}.kx-rob .mata{transform-box:fill-box;transform-origin:center}
+.kx-bl{position:absolute;left:50%;top:-30px;translate:-50% 0;padding:8px 12px;border-radius:14px;background:#fff;color:#161514;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006}
+.kx-z{position:absolute;font-weight:800;color:#9fe6ff;pointer-events:none}

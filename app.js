@@ -57,19 +57,32 @@ const badge=b=>`<span class="bd" style="background:color-mix(in srgb,var(--b-${(
 const S0=()=>({t:'',role:'',nama:'',d:[],pg:[],us:[],jadwal:[],bidang:'',lap:[],wil:[],foto:'',kwi:[],tarif:{luar:170000,dalam:70000,luarDaerah:450000},logo:'',footer:'',view:'dash',page:1,q:'',fb:'',fm:'',yr:String(new Date().getFullYear()),pick:[],cfgCache:null,dpaCache:{},bkuCache:null,pegCache:null,maintenance:false});
 let S=S0(),charts=[];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function kxTidur(m,pamit){ // robot di kotak Keluar (laptop): tertidur, dan saat Keluar ditekan berpamitan "Sampai jumpa!"
+ const r=m.querySelector('.kx-rob'),k=m.querySelector('.kx');if(!r||!k)return;
+ if(!pamit){const e=r.querySelector('.mata');if(e)e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.12)'}],{duration:600,fill:'forwards'});
+  const s=r.querySelector('path[d^="M51 66"]');if(s&&s.animate)try{s.animate([{d:"path('M51 66q9 8 18 0')"},{d:"path('M53 68q7 3 14 0')"}],{duration:600,fill:'forwards'})}catch(e){}}
+ else{const b=document.createElement('div');b.className='kx-bl';b.textContent='Sampai jumpa! \u{1F634}';k.appendChild(b);
+  b.animate([{opacity:0,transform:'translateY(6px) scale(.8)'},{opacity:1,transform:'none',offset:.2},{opacity:1,offset:.85},{opacity:1}],{duration:1500,fill:'forwards'})}
+ for(let i=0;i<3;i++){const z=document.createElement('div');z.className='kx-z';z.textContent='z';z.style.cssText='left:'+(62+i*14)+'%;top:'+(pamit?'26':'30')+'%;font-size:'+(14+i*5)+'px';k.appendChild(z);
+  z.animate([{opacity:0,transform:'translate(0,0)'},{opacity:1,offset:.3},{opacity:0,transform:'translate(14px,-40px)'}],{duration:1600,delay:i*(pamit?250:450),iterations:pamit?1:2}).onfinish=()=>z.remove()}}
 function keluarTanya(){ // pesan konfirmasi Keluar: gembok menutup, lalu layar perpisahan "Anda telah keluar" (keluar otomatis karena sesi berakhir tetap tanpa pesan)
  if(document.querySelector('.kxm'))return;
  const m=document.createElement('div');m.className='modal kxm';
- m.innerHTML=`<div class="glass2 kx p-5" style="max-width:380px;width:100%;text-align:center"><svg class="kxic" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="kxshk"><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g><rect x="5" y="11" width="14" height="10" rx="2"/></svg><b class="text-lg" style="display:block;margin-top:.5rem">Keluar dari aplikasi?</b><div class="flex justify-center gap-2 mt-4"><button class="btn2" id="kxNo">Batal</button><button class="btn-d" id="kxYes">Keluar</button></div></div>`;
+ const rob=matchMedia('(min-width:1024px)').matches&&typeof ROBOT_LOGIN_SVG==='string'; // laptop saja: robot menggantikan ikon gembok
+ m.innerHTML=`<div class="glass2 kx p-5" style="max-width:380px;width:100%;text-align:center">${rob?'<div class="kx-rob">'+ROBOT_LOGIN_SVG+'</div>':'<svg class="kxic" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="kxshk"><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g><rect x="5" y="11" width="14" height="10" rx="2"/></svg>'}<b class="text-lg" style="display:block;margin-top:.5rem">Keluar dari aplikasi?</b><div class="flex justify-center gap-2 mt-4"><button class="btn2" id="kxNo">Batal</button><button class="btn-d" id="kxYes">Keluar</button></div></div>`;
  document.body.appendChild(m);
+ if(rob&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(()=>kxTidur(m,false),350);
  const tutup=()=>m.remove();
  m.querySelector('#kxNo').onclick=tutup;m.onclick=e=>{if(e.target===m)tutup()};
- m.querySelector('#kxYes').onclick=()=>{tutup();
+ const jalan=()=>{tutup();
   const b=document.createElement('div');b.className='kxn';b.setAttribute('role','status');
   // animasi keluar: papan neon SPPD (sama dengan halaman login) padam, sakelar turun, lalu "Anda telah keluar"
   b.innerHTML=lampuHtml().replace(/<p class="lmp-hint"[^>]*>[^<]*<\/p>/,'').replace(/ id="lmp(Svg|Tap)"/g,'').replace(/ tabindex="0" role="button" aria-pressed="false" aria-label="[^"]*"/,'').replace(/(<rect x="121" y="306"[\s\S]*?<line x1="124"[^>]*\/>)/,'<g class="kxn-lv">$1</g>')+'<div class="kxn-t"><span>Sampai jumpa, <b>'+esc(S.nama||'')+'</b></span><small>'+esc(S.role==='Admin'&&S.bidang?'Admin Bidang '+S.bidang:(S.role||'Pengguna')+(S.bidang?' '+S.bidang:''))+' telah keluar dari aplikasi</small></div>';
   document.body.appendChild(b);logout();
-  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},3300)}}
+  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},3300)};
+ m.querySelector('#kxYes').onclick=()=>{
+  if(!rob||matchMedia('(prefers-reduced-motion:reduce)').matches){jalan();return}
+  m.querySelectorAll('button').forEach(x=>x.disabled=true);m.onclick=null;kxTidur(m,true);setTimeout(jalan,1500)}}
 async function logout(){const t=S.t;clearInterval(window._pv);store.del('sppd_t');store.del('sppd_v');store.del('sppd_boot');charts.forEach(c=>c.destroy());charts=[];document.querySelectorAll('.modal').forEach(m=>m.remove());S=S0();window._lampOn=false;loginView();if(t)api('logout',t).catch(()=>{})}
 const izin=k=>{if(S.role==='Super Admin')return true;const h=(S.akses||{})[S.role];return!(Array.isArray(h)&&h.includes(k))}, // Hak Akses Fitur: false = fitur disembunyikan Super Admin untuk peran ini (bawaan: semua tampil)
  BIDX=()=>sup()?BID:[S.bidang],adm=()=>S.role==='Admin'||S.role==='Super Admin',sup=()=>S.role==='Super Admin',dpaRO=()=>['Kasubag Keuangan','Bendahara','KABID','KASI','SEKRETARIS'].includes(S.role); // Kasubag Keuangan: DPA hanya bisa dilihat, tidak bisa diubah
