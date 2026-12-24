@@ -386,6 +386,43 @@ function sideCatOf_(k){const c=SIDE_CAT.find(x=>x.isi.includes(k));return c?c.id
 function sideCats_(mi){return SIDE_CAT.filter(c=>mi.some(m=>sideCatOf_(m[0])===c.id))}
 function sideRail_(mi,cat){const cs=sideCats_(mi);return(S.logo?`<img src="${S.logo}" alt="Logo" class="sr-logo">`:'')+cs.map(c=>`<div class="sr-ic${c.id===cat?' a':''}" data-cat="${c.id}" role="button" tabindex="0" aria-label="${c.nama}" title="${c.nama}"><span class="ms">${c.ikon}</span></div>`).join('')}
 function sideList_(mi,cat){const c=SIDE_CAT.find(x=>x.id===cat);return`<div class="sl-h">${c?c.nama:''}</div>`+mi.filter(m=>sideCatOf_(m[0])===cat).map(m=>`<div class="nav ${S.view===m[0]?'on':''}" data-v="${m[0]}" role="button" tabindex="0" title="${m[2]}"><span class="ms">${m[1]}</span><span class="nav-label">${m[2]}</span></div>`).join('')}
+// ---------- Robot berpindah ke menu (laptop saja, gaya Portal cahaya): di Dashboard robot ada di sapaan; di menu lain robot ada di samping menu yang aktif ----------
+{const _s=shell,_l=loginView,_m=maintScreen,H=document.documentElement,W=40;
+ const lap=()=>matchMedia('(min-width:1024px)').matches,kurang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let G=null,V=null;
+ const rc=e=>e?e.getBoundingClientRect():null,ada=r=>!!r&&r.width>0&&r.height>0;
+ const gEl=()=>{if(!G){G=document.createElement('div');G.id='rbG';G.setAttribute('aria-hidden','true');G.innerHTML=ROBOT_SVG;document.body.appendChild(G)}return G};
+ const hapus=()=>{if(G){G.remove();G=null}V=null;H.classList.remove('rb-ada');H.removeAttribute('data-rb-masuk')};
+ const ring=(cx,cy,tunda)=>{const d=document.createElement('i');d.className='rb-ring';d.style.left=(cx-30)+'px';d.style.top=(cy-30)+'px';document.body.appendChild(d);const a=d.animate([{transform:'scale(0)',opacity:0},{transform:'scale(1.3)',opacity:1,offset:.4},{transform:'scale(.2)',opacity:0}],{duration:600,delay:tunda,fill:'both'});a.onfinish=()=>d.remove()};
+ const muncul=(el,tunda)=>el.animate([{transform:'scale(.05) rotate(-900deg)',opacity:0},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:600,delay:tunda,fill:'backwards',easing:'cubic-bezier(.3,1.2,.5,1)'});
+ const hilang=(el,fn)=>{const a=el.animate([{transform:'scale(1) rotate(0deg)',opacity:1},{transform:'scale(.05) rotate(900deg)',opacity:0}],{duration:500,fill:'forwards',easing:'ease-in'});a.onfinish=()=>{a.cancel();fn&&fn()}};
+ const target=()=>{const sd=document.querySelector('#side');if(!sd)return null;
+  if(!sd.classList.contains('collapsed')){const n=rc(document.querySelector('#sbList .nav.on')),l=rc(document.querySelector('#sbList'));if(ada(n)&&l&&n.top>=l.top-1&&n.bottom<=l.bottom+1)return{x:n.right-W-8,y:n.top+(n.height-W*.93)/2,ada:1}}
+  const r=rc(document.querySelector('#sbRail .sr-ic.a')),s=rc(sd);return ada(r)?{x:s.right+2,y:r.top+(r.height-W*.93)/2}:null};
+ const taruh=(g,t)=>{g.style.left=t.x+'px';g.style.top=t.y+'px';g.style.display='block';H.classList.toggle('rb-ada',!!t.ada)};
+ const tengah=t=>[t.x+W/2,t.y+W*.93/2];
+ function pasang(hr,gv,anim,n){n=n||0;const v=S.view;
+  if(!lap()){hapus();return}
+  if(v==='dash'){const hero=document.querySelector('.rbk-w');
+   if(!ada(rc(hero))){if(n<25)setTimeout(()=>pasang(hr,gv,anim,n+1),60);else H.removeAttribute('data-rb-masuk');return}
+   V=v;H.classList.remove('rb-ada');
+   if(G&&G.style.display!=='none'&&anim){const gr=rc(G),hc=rc(hero);ring(gr.left+gr.width/2,gr.top+gr.height/2,0);hilang(G,()=>{G.style.display='none'});ring(hc.left+hc.width/2,hc.top+hc.height/2,500);H.removeAttribute('data-rb-masuk');muncul(hero,500)}
+   else{if(G)G.style.display='none';H.removeAttribute('data-rb-masuk')}
+   return}
+  const t=target();V=v;if(!t){if(G)G.style.display='none';return}
+  const g=gEl();
+  if(!anim||kurang()||!(hr||gv)){const baru=g.style.display!=='block';taruh(g,t);if(baru&&!kurang())muncul(g,250);return}
+  if(gv){ // dari menu lain: robot lenyap di tempat lama, muncul di menu baru
+   const [lx,ly]=[gv.left+gv.width/2,gv.top+gv.height/2];ring(lx,ly,0);g.style.display='block';H.classList.remove('rb-ada');
+   hilang(g,()=>{const t2=target()||t;taruh(g,t2);const c=tengah(t2);ring(c[0],c[1],0);muncul(g,120)})}
+  else{ // dari Dashboard: robot masuk portal di sapaan, keluar di samping menu
+   ring(hr.left+hr.width/2,hr.top+hr.height/2,0);taruh(g,t);const c=tengah(t);ring(c[0],c[1],500);muncul(g,500)}}
+ shell=function(){const lalu=V,hero=document.querySelector('.rbk-w'),hr=lap()&&ada(rc(hero))?rc(hero):null,gv=(G&&G.style.display==='block'&&lalu&&lalu!=='dash')?rc(G):null,anim=lap()&&!!lalu&&lalu!==S.view;
+  if(anim&&S.view==='dash'&&gv&&!kurang())H.setAttribute('data-rb-masuk','1');
+  const r=_s.apply(this,arguments);try{pasang(hr,gv,anim)}catch(e){H.removeAttribute('data-rb-masuk')}return r};
+ loginView=function(){hapus();return _l.apply(this,arguments)};maintScreen=function(){hapus();return _m.apply(this,arguments)};
+ let rq=0;const atur=()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{if(!G||G.style.display!=='block'||S.view==='dash')return;if(!lap()){hapus();return}const t=target();if(t)taruh(G,t);else G.style.display='none'})};
+ addEventListener('resize',atur);document.addEventListener('scroll',atur,true);document.addEventListener('click',()=>{setTimeout(atur,120);setTimeout(atur,360)},true)}
 function shell(){if(!izin(S.view))S.view='dash';store.set('sppd_v',S.view);if(window.Partikel)Partikel.halaman(S.view);if(S._twPrev&&S.view!=='tampilan'){S._twPrev=0;try{look(JSON.parse(store.get('sppd_look')||'null'))}catch(e){}} // pratinjau Warna Tampilan yang belum disimpan dikembalikan saat pindah menu
  const mi=menu(),sc=store.get('sppd_side')==='1',cat0=(S.cat&&sideCats_(mi).some(c=>c.id===S.cat))?S.cat:sideCatOf_(S.view);$('#app').innerHTML=`<div class="flex gap-3 p-3" style="min-height:calc(100vh / var(--uz,1))"><aside id="side" class="glass sb2 shrink-0${sc?' collapsed':''}">
 <div class="sb-rail" id="sbRail">${sideRail_(mi,cat0)}</div>
