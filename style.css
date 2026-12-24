@@ -691,22 +691,22 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 /* Kalkulator Perjalanan: gaya Kasir struk (kalkulator + hasil seperti struk). Hanya tampilan. */
 .kc-wrap{display:grid;gap:14px;margin-bottom:16px}
 @media(min-width:820px){.kc-wrap{grid-template-columns:380px 1fr;align-items:start}}
-.kcalc{background:linear-gradient(160deg,#f3ead7,#d9cba9);border:1px solid #b8a77f;border-radius:26px;padding:16px;box-shadow:0 18px 40px -16px #000a,inset 0 1px 0 #fff8}
-.kc-lcd{background:linear-gradient(#1b1710,#0f0c08);color:#ffb020;border-radius:14px;padding:10px 14px;box-shadow:inset 0 3px 8px #0006;font-family:ui-monospace,Consolas,monospace}
-.kc-lcd small{display:block;font-size:12px;font-weight:700;color:#ffb020;opacity:.85;letter-spacing:.04em}
+.kcalc{background:linear-gradient(160deg,#d8f1e4,#a9d9c0);border:1px solid #6fb592;border-radius:26px;padding:16px;box-shadow:0 18px 40px -16px #000a,inset 0 1px 0 #fff8}
+.kc-lcd{background:linear-gradient(#0c2318,#06140d);color:#5dff9a;border-radius:14px;padding:10px 14px;box-shadow:inset 0 3px 8px #0006;font-family:ui-monospace,Consolas,monospace}
+.kc-lcd small{display:block;font-size:12px;font-weight:700;color:#5dff9a;opacity:.85;letter-spacing:.04em}
 .kc-v{font-size:34px;font-weight:800;text-align:right;overflow:hidden;white-space:nowrap}
 .kc-r{min-height:18px;font-size:13px}
 .kc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px}
-.kc-chip{border:1px solid #b8a77f;background:#efe5cb;color:#5b4e32;border-radius:12px;padding:6px 4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:48px}
+.kc-chip{border:1px solid #6fb592;background:#e3f6ec;color:#1f5a3b;border-radius:12px;padding:6px 4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:48px}
 .kc-chip b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kc-chip.on{border-color:#e25a3a;box-shadow:0 0 0 2px #e25a3a66}
+.kc-chip.on{border-color:#16a34a;box-shadow:0 0 0 2px #16a34a66}
 .kc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.kc-k{height:54px;border-radius:14px;border:0;font:inherit;font-size:21px;font-weight:700;cursor:pointer;color:#3b3222;background:linear-gradient(#fffaf0,#e6dcc2);box-shadow:0 3px 0 #a89a76,0 6px 10px #0004;transition:transform .08s,box-shadow .08s}
-.kc-k:active{transform:translateY(3px);box-shadow:0 0 0 #a89a76}
-.kc-k.f{background:linear-gradient(#8a7a55,#6a5c3c);color:#fff;font-size:17px}.kc-k.c{background:linear-gradient(#c9564a,#9d3a30);color:#fff;font-size:17px}
-.kc-k.e{background:linear-gradient(#e25a3a,#b93c20);color:#fff;font-size:26px;grid-column:span 2}.kc-k.w{grid-column:span 2}
+.kc-k{height:54px;border-radius:14px;border:0;font:inherit;font-size:21px;font-weight:700;cursor:pointer;color:#16402a;background:linear-gradient(#f4fff8,#cfeedd);box-shadow:0 3px 0 #7fb99a,0 6px 10px #0004;transition:transform .08s,box-shadow .08s}
+.kc-k:active{transform:translateY(3px);box-shadow:0 0 0 #7fb99a}
+.kc-k.f{background:linear-gradient(#3f7f5f,#2d604a);color:#fff;font-size:17px}.kc-k.c{background:linear-gradient(#c9564a,#9d3a30);color:#fff;font-size:17px}
+.kc-k.e{background:linear-gradient(#16a34a,#0e7a37);color:#fff;font-size:26px;grid-column:span 2}.kc-k.w{grid-column:span 2}
 .kc-wait{display:grid;place-items:center;min-height:140px;text-align:center;color:var(--text-2);font-weight:600}
-.kc-wait b{display:block;font-size:30px;color:#e25a3a;margin-bottom:4px}
+.kc-wait b{display:block;font-size:30px;color:#16a34a;margin-bottom:4px}
 .kstruk{background:#fffdf6;border-radius:4px 4px 0 0;position:relative;padding:18px 16px 22px;font-family:ui-monospace,Consolas,monospace;filter:drop-shadow(0 6px 10px #0006)}
 .kstruk,.kstruk small,.kstruk b,.kstruk div,.kstruk td,.kstruk span{color:#2b2415}
 .kstruk::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(-45deg,transparent 6px,#fffdf6 0) 0 0/12px 8px,linear-gradient(45deg,transparent 6px,#fffdf6 0) 0 0/12px 8px;background-repeat:repeat-x}
@@ -718,3 +718,9 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 #ksp{margin-top:6px}
 .kstruk .kst-ok{color:#1b7a3a}.kstruk .kst-no{color:#b3261e}
 @media(prefers-reduced-motion:reduce){.kc-k{transition:none}}
+.kc-wrap>*{min-width:0}
+.kc-tabs{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding:2px}.kc-tabs:empty{display:none}
+.kc-tab{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #6fb592;background:#e3f6ec;color:#1f5a3b;font:inherit;font-weight:700;cursor:pointer}
+.kc-tab.on{background:#16402a;color:#fff;border-color:#16402a}
+.kc-tab.add{background:linear-gradient(#16a34a,#0e7a37);color:#fff;border-color:#0e7a37}
+.kc-tab.del{background:#c9564a;color:#fff;border-color:#9d3a30;margin-left:auto}
