@@ -759,8 +759,10 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .rbl-w .rb-sapa{left:50%;bottom:100%;margin-bottom:-6px;margin-left:0;translate:-50% 0}
 }
 
-/* Animasi klik kursor: Riak cahaya */
-.klk-fx{position:fixed;width:60px;height:60px;border-radius:50%;border:3px solid #43f0c4;box-shadow:0 0 14px #43f0c4;pointer-events:none;z-index:99999;will-change:transform,opacity}
+/* Animasi klik kursor: Riak cahaya (berpusat di titik kursor) */
+.klk-fx{position:fixed;box-sizing:border-box;translate:-50% -50%;border-radius:50%;pointer-events:none;z-index:99999;will-change:transform,opacity}
+.klk-ring{width:44px;height:44px;border:2px solid #43f0c4;box-shadow:0 0 10px #43f0c4}
+.klk-dot{width:8px;height:8px;background:#43f0c4;box-shadow:0 0 8px #43f0c4}
 
 /* Robot di kotak Keluar (laptop): tertidur, berpamitan */
 .kxm .kx{position:relative}

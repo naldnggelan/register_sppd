@@ -326,12 +326,14 @@ if(!window._rbK){window._rbK=1;const SAPA=['Halo! 👋','Ada yang bisa dibantu?'
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>b.remove(),2000);return}
   b.animate([{opacity:0,transform:'translateY(8px) scale(.7)'},{opacity:1,transform:'translateY(0) scale(1)',offset:.15},{opacity:1,offset:.85},{opacity:0,transform:'translateY(-6px)'}],{duration:2000}).onfinish=()=>b.remove();
   const R=rw.querySelector('.tgR');if(R)R.animate([{transform:'translate(0,0) rotate(0)'},{transform:'translate(4px,-26px) rotate(-28deg)',offset:.15},{transform:'translate(8px,-30px) rotate(24deg)',offset:.3},{transform:'translate(4px,-26px) rotate(-28deg)',offset:.45},{transform:'translate(8px,-30px) rotate(24deg)',offset:.6},{transform:'translate(0,0) rotate(0)'}],{duration:1200})})}
-/* Animasi klik kursor: Riak cahaya (laptop saja) */
+/* Animasi klik kursor: Riak cahaya (laptop saja), berpusat tepat di ujung kursor */
 if(!window._klkR){window._klkR=1;document.addEventListener('pointerdown',function(e){
   if(e.button!==0||e.pointerType==='touch'||!matchMedia('(min-width:1024px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  for(var i=0;i<2;i++){var d=document.createElement('i');d.className='klk-fx';d.style.left=(e.clientX-30)+'px';d.style.top=(e.clientY-30)+'px';document.body.appendChild(d);
-    var an=d.animate([{transform:'scale(0)',opacity:.9},{transform:'scale(1.6)',opacity:0}],{duration:650,delay:i*140,fill:'forwards',easing:'ease-out'});
-    an.onfinish=(function(x){return function(){x.remove()}})(d)}
+  var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,x=e.clientX/z,y=e.clientY/z; /* zoom halaman (Ukuran teks) ikut dihitung agar titik tetap presisi */
+  function buat(k,tunda,dari,ke,dur){var d=document.createElement('i');d.className='klk-fx '+k;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);
+    var an=d.animate([{transform:'scale('+dari+')',opacity:.95},{transform:'scale('+ke+')',opacity:0}],{duration:dur,delay:tunda,fill:'both',easing:'ease-out'});
+    an.onfinish=function(){d.remove()}}
+  buat('klk-dot',0,1,2.6,420);buat('klk-ring',0,0,1,520);buat('klk-ring',130,0,1.6,620)
 },true)}
 function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${robotLoginHtml()}${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
 <div class="text-center"><div id="lg" style="width:84px;height:84px;margin:0 auto" class="flex items-center justify-center"><div style="background:var(--primary);color:#fff;width:64px;height:64px;border-radius:16px" class="flex items-center justify-center"><span class="ms" style="font-size:34px">assignment_turned_in</span></div></div>
