@@ -1526,13 +1526,14 @@ async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Lua
  <div><label for="kt">Tarif per Hari (Rp)</label><input id="kt" type="text" inputmode="numeric" class="inp krp" value="${dot(st.tf)}"></div>
  <div><label for="kb">Bidang</label>${sup()?`<select id="kb" class="inp">${BD.map(b=>`<option${b===st.bd?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="kb" class="inp" value="${esc(st.bd)}" readonly>`}</div>
  <div><label for="ko">Jumlah Petugas</label><input id="ko" type="number" min="1" class="inp" value="${st.org}"></div>
- <div><label for="kh">Lama Perjalanan (hari)</label><input id="kh" type="number" min="1" class="inp" value="${st.hr}"></div></div></div>
+ <div><label for="kh">Lama Perjalanan (hari)</label><input id="kh" type="number" min="1" class="inp" value="${st.hr}"></div>
+ <div><label for="kpg">Pagu (Rp)</label><input id="kpg" type="text" inputmode="numeric" class="inp krp" placeholder="Isi untuk dikurangi biaya" value="${st.pg?dot(st.pg):''}"></div></div></div>
  <div id="kx" style="display:none"><b class="block mb-2">Komponen Tambahan (opsional)</b>
  ${opt(1,'Transport keluar daerah','pergi-pulang per petugas',`<div><label for="kt1">Biaya per orang sekali jalan (Rp)</label><input id="kt1" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t1)}"></div><div><label for="kn1">Kali perjalanan</label><input id="kn1" type="number" min="1" class="inp" value="${st.n1}"></div>`)}
  ${opt(2,'Penginapan','per kamar per malam',`<div><label for="kt2">Tarif per kamar per malam (Rp)</label><input id="kt2" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t2)}"></div><div><label for="kn2">Jumlah malam</label><input id="kn2" type="number" min="0" class="inp" value="${st.n2}"></div><div><label for="kk2">Orang per kamar</label><input id="kk2" type="number" min="1" class="inp" value="${st.k2}"></div>`)}
  ${opt(3,'Transport lokal di tujuan','per hari, per kendaraan',`<div><label for="kt3">Biaya per hari (Rp)</label><input id="kt3" type="text" inputmode="numeric" class="inp krp" value="${dot(st.t3)}"></div><div><label for="kn3">Jumlah kendaraan</label><input id="kn3" type="number" min="1" class="inp" value="${st.n3}"></div>`)}</div>
  <div class="glass p-5 mb-4"><small style="color:var(--text-2)">Rincian Biaya</small><table class="w-full mt-1" id="krn"></table></div>
- <div class="grid gap-3 md:grid-cols-2 mb-4"><div class="glass p-5"><small style="color:var(--text-2)">Rata-rata per Petugas</small><div id="kpp" class="text-2xl font-bold">-</div></div><div class="glass p-5"><small style="color:var(--text-2)">Total Perkiraan Biaya</small><div id="ktt" class="text-2xl font-bold" style="color:var(--accent-text)">-</div></div></div>
+ <div class="grid gap-3 md:grid-cols-2 mb-4" id="kcards"><div class="glass p-5"><small style="color:var(--text-2)">Rata-rata per Petugas</small><div id="kpp" class="text-2xl font-bold">-</div></div><div class="glass p-5"><small style="color:var(--text-2)">Total Perkiraan Biaya</small><div id="ktt" class="text-2xl font-bold" style="color:var(--accent-text)">-</div></div><div class="glass p-5" id="ksp" style="display:none"><small style="color:var(--text-2)">Sisa Pagu (Pagu − Total Biaya)</small><div id="ksg" class="text-2xl font-bold">-</div><small id="ksn" style="color:var(--text-2)"></small></div></div>
  <div id="kdpa"></div>
  <div class="flex gap-2 flex-wrap"><button class="btn" id="kin"><span class="ms">edit_document</span> Lanjut ke Input Surat Tugas</button><button class="btn2" id="krs"><span class="ms">restart_alt</span> Reset</button></div>`;
  const hit=()=>{const tf=num('#kt'),org=int('#ko',1),hr=int('#kh',1),bd=$('#kb').value,luar=$('#kj').value==='Luar Daerah',rows=[];let est=tf*hr*org;
@@ -1544,6 +1545,7 @@ async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Lua
   st.jn=$('#kj').value;st.tf=tf;st.org=org;st.hr=hr;st.bd=bd;st.t1=num('#kt1');st.n1=int('#kn1',1);st.t2=num('#kt2');st.n2=int('#kn2',0);st.k2=int('#kk2',1);st.t3=num('#kt3');st.n3=int('#kn3',1);
   $('#krn').innerHTML=rows.map(r=>`<tr><td class="t">${esc(r[0])}</td><td class="t" style="text-align:right;white-space:nowrap">${rp(r[1])}</td></tr>`).join('')+(rows.length>1?`<tr><td class="t"><b>Total</b></td><td class="t" style="text-align:right"><b>${rp(est)}</b></td></tr>`:'');
   $('#kpp').textContent=rp(est/org);$('#ktt').textContent=rp(est);
+  st.pg=num('#kpg');{const sp=$('#ksp'),kc=$('#kcards');if(sp&&kc){sp.style.display=st.pg?'':'none';kc.className='grid gap-3 mb-4 '+(st.pg?'md:grid-cols-3':'md:grid-cols-2');if(st.pg){const s=st.pg-est;sp.style.borderColor=s<0?'#9b3b3b':'';$('#ksg').textContent=(s<0?'−':'')+rp(Math.abs(s));$('#ksg').style.color=s<0?'#f87171':'var(--accent-text)';$('#ksn').textContent=s<0?'Melebihi Pagu '+rp(-s):(s/st.pg*100).toFixed(1).replace('.',',')+'% dari Pagu'}}} // kolom Pagu (opsional): Sisa Pagu = Pagu - total perkiraan biaya; hanya simulasi
   const el=$('#kdpa'),r=S.dpaCache[y];if(!r){el.innerHTML='';return}const rec=r.find(x=>x.Bidang===bd);
   if(!rec){el.innerHTML='';return}
   if(!rec.Pagu){el.innerHTML=`<div class="dw dw-info mb-4"><span class="ms">info</span><div>Pagu DPA Bidang <b>${esc(bd)}</b> tahun ${esc(y)} belum diisi, sehingga sisa anggaran tidak dapat dibandingkan.</div></div>`;return}
@@ -1554,6 +1556,7 @@ async function kalkV(){const y=S.yr,BD=BIDX(),jns=['Dalam Kota','Luar Kota','Lua
   <span>ST lain belum ada Kwitansi</span><b>${rp(pend)}</b><small>perkiraan, belum masuk realisasi</small>
   <span>Perkiraan sisa setelah perjalanan ini</span><b class="dw-s">${rp(sisa)}</b><small>${(sisa/rec.Pagu*100).toFixed(1).replace('.',',')}% dari Pagu</small></div></div></div>`};
  document.querySelectorAll('.krp').forEach(el=>el.addEventListener('input',()=>{const d=el.value.slice(el.selectionStart||0).replace(/\D/g,'').length;el.value=dot(String(el.value).replace(/\D/g,''));let p=el.value.length,c=0;while(p>0&&c<d){p--;if(/\d/.test(el.value[p]))c++}el.setSelectionRange(p,p);hit()})); // titik pemisah ribuan otomatis saat mengetik
+ $('#kpg').addEventListener('input',e=>{if(e.target.value==='0')e.target.value=''});
  $('#kj').onchange=()=>{$('#kt').value=dot(tarifFor($('#kj').value));hit()};
  ['#ko','#kn1','#kn2','#kk2','#kn3','#kc1','#kc2','#kc3'].forEach(i=>{$(i).oninput=hit;$(i).onchange=hit});$('#kh').oninput=()=>{if($('#kc2').checked)$('#kn2').value=Math.max(0,int('#kh',1)-1);hit()};if(sup())$('#kb').onchange=hit;
  $('#krs').onclick=()=>{S.kalk=null;kalkV()};$('#kin').onclick=()=>{S.view='input';S.page=1;shell()};
