@@ -749,10 +749,3 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .lk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.lk-body.on{grid-template-rows:1fr}
 .lk-in{overflow:hidden;min-height:0}.lk-body:not(.on) .lk-in{visibility:hidden;transition:visibility 0s .35s}
 @media(prefers-reduced-motion:reduce){.lk-body,.lk-chev{transition:none}}
-
-/* Robot berpindah ke menu (laptop): robot kecil di samping menu aktif, cincin portal cahaya */
-#rbG{display:none;position:fixed;z-index:30;width:40px;pointer-events:none}
-#rbG .rbk{display:block;width:100%}
-.rb-ring{position:fixed;z-index:31;width:60px;height:60px;border-radius:50%;border:3px solid #43f0c4;box-shadow:0 0 18px #43f0c4,inset 0 0 14px #43f0c4;pointer-events:none}
-@media(min-width:1024px){html[data-rb-masuk] .rbk-w{visibility:hidden}html.rb-ada #sbList .nav.on{padding-right:46px}}
-@media(max-width:1023px){#rbG,.rb-ring{display:none!important}}
