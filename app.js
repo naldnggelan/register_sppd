@@ -335,10 +335,6 @@ if(!window._klkR){window._klkR=1;document.addEventListener('pointerdown',functio
     an.onfinish=function(){d.remove()}}
   buat('klk-dot',0,1,2.6,420);buat('klk-ring',0,0,1,520);buat('klk-ring',130,0,1.6,620)
 },true)}
-/* Peringatan saat jendela ditutup (tombol X / Refresh) selama sudah login (laptop): peringatan bawaan Chrome, teksnya tidak bisa diubah */
-if(!window._bfuR){window._bfuR=1;window.addEventListener('beforeunload',function(e){
-  if(S&&S.t&&matchMedia('(min-width:1024px)').matches){e.preventDefault();e.returnValue=''}
-})}
 function loginView(){warmPing();lampuCss();if(window.Partikel)Partikel.halaman('login');$('#app').innerHTML=`<button class="btn2" id="th" aria-label="Ganti Tema" title="Ganti Tema" style="position:fixed;top:12px;right:12px;z-index:5"><span class="ms" id="thi"></span></button><div id="lw" class="min-h-screen flex items-center justify-center p-4 lampmode">${robotLoginHtml()}${lampuHtml()}<div id="lcard" class="glass2 p-8 w-full max-w-md${window._lampOn?'':' lampoff'}">
 <div class="text-center"><div id="lg" style="width:84px;height:84px;margin:0 auto" class="flex items-center justify-center"><div style="background:var(--primary);color:#fff;width:64px;height:64px;border-radius:16px" class="flex items-center justify-center"><span class="ms" style="font-size:34px">assignment_turned_in</span></div></div>
 <div id="lb" class="text-xs font-bold mt-3" style="letter-spacing:.1em;color:var(--accent-text);display:none"></div><h1 id="lt" class="text-2xl font-bold mt-1" style="color:var(--heading)">REGISTER SPPD</h1><p id="ls" style="color:var(--text-2)">Penomoran & Registrasi Surat Tugas / SPPD</p></div>
