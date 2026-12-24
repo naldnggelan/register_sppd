@@ -57,6 +57,11 @@ const badge=b=>`<span class="bd" style="background:color-mix(in srgb,var(--b-${(
 const S0=()=>({t:'',role:'',nama:'',d:[],pg:[],us:[],jadwal:[],bidang:'',lap:[],wil:[],foto:'',kwi:[],tarif:{luar:170000,dalam:70000,luarDaerah:450000},logo:'',footer:'',view:'dash',page:1,q:'',fb:'',fm:'',yr:String(new Date().getFullYear()),pick:[],cfgCache:null,dpaCache:{},bkuCache:null,pegCache:null,maintenance:false});
 let S=S0(),charts=[];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+function kxTutupJendela(){ // setelah Keluar: aplikasi terpasang di laptop menutup jendelanya (kembali ke desktop); tab Chrome biasa dan HP tetap di halaman login
+ if(!matchMedia('(min-width:1024px)').matches)return;
+ if(!['standalone','window-controls-overlay','minimal-ui','fullscreen'].some(m=>matchMedia('(display-mode: '+m+')').matches))return;
+ try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+ setTimeout(()=>{try{window.close()}catch(e){}},250)}
 function kxTidur(m,pamit){ // robot di kotak Keluar (laptop): tertidur, dan saat Keluar ditekan berpamitan "Sampai jumpa!"
  const r=m.querySelector('.kx-rob'),k=m.querySelector('.kx');if(!r||!k)return;
  if(!pamit){const e=r.querySelector('.mata');if(e)e.animate([{transform:'scaleY(1)'},{transform:'scaleY(.12)'}],{duration:600,fill:'forwards'});
@@ -79,7 +84,7 @@ function keluarTanya(){ // pesan konfirmasi Keluar: gembok menutup, lalu layar p
   // animasi keluar: papan neon SPPD (sama dengan halaman login) padam, sakelar turun, lalu "Anda telah keluar"
   b.innerHTML=lampuHtml().replace(/<p class="lmp-hint"[^>]*>[^<]*<\/p>/,'').replace(/ id="lmp(Svg|Tap)"/g,'').replace(/ tabindex="0" role="button" aria-pressed="false" aria-label="[^"]*"/,'').replace(/(<rect x="121" y="306"[\s\S]*?<line x1="124"[^>]*\/>)/,'<g class="kxn-lv">$1</g>')+'<div class="kxn-t"><span>Sampai jumpa, <b>'+esc(S.nama||'')+'</b></span><small>'+esc(S.role==='Admin'&&S.bidang?'Admin Bidang '+S.bidang:(S.role||'Pengguna')+(S.bidang?' '+S.bidang:''))+' telah keluar dari aplikasi</small></div>';
   document.body.appendChild(b);logout();
-  setTimeout(()=>{b.classList.add('out');setTimeout(()=>b.remove(),450)},3300)};
+  setTimeout(()=>{b.classList.add('out');setTimeout(()=>{b.remove();kxTutupJendela()},450)},3300)};
  m.querySelector('#kxYes').onclick=()=>{
   if(!rob||matchMedia('(prefers-reduced-motion:reduce)').matches){jalan();return}
   m.querySelectorAll('button').forEach(x=>x.disabled=true);m.onclick=null;kxTidur(m,true);setTimeout(jalan,1500)}}
