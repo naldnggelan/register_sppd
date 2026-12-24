@@ -758,3 +758,6 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .rbk-w .rb-sapa{left:100%;top:8px;margin-left:6px}
 .rbl-w .rb-sapa{left:50%;bottom:100%;margin-bottom:-6px;margin-left:0;translate:-50% 0}
 }
+
+/* Animasi klik kursor: Riak cahaya */
+.klk-fx{position:fixed;width:60px;height:60px;border-radius:50%;border:3px solid #43f0c4;box-shadow:0 0 14px #43f0c4;pointer-events:none;z-index:99999;will-change:transform,opacity}
