@@ -769,3 +769,12 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .kx-rob{width:84px;margin:-6px auto 0}.kx-rob .mata{transform-box:fill-box;transform-origin:center}
 .kx-bl{position:absolute;left:50%;top:-30px;translate:-50% 0;padding:8px 12px;border-radius:14px;background:#fff;color:#161514;font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006}
 .kx-z{position:absolute;font-weight:800;color:#9fe6ff;pointer-events:none}
+
+/* Struk Kalkulator: gaya Kasir Klasik (huruf mesin kasir, gerigi bawah, Sisa Pagu di tengah). Hanya tampilan - HP & laptop. */
+.kstruk,.kstruk *{font-family:ui-monospace,Consolas,'Courier New',monospace}
+.kstruk{padding-bottom:34px}
+.kstruk::before{content:"*** TERIMA KASIH ***";position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;letter-spacing:1px;color:#2b2415}
+.kstruk table td{font-size:13px}
+.kst-h b{font-size:15px;letter-spacing:1px}
+#ksp{text-align:center}#ksp .kst-r{text-align:left}
+#ksp .kst-b{font-size:24px}
