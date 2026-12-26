@@ -803,3 +803,5 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 body.plx{background-image:none}
 body.plx::before{content:"";position:fixed;left:0;right:0;top:0;bottom:-240px;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--ov,transparent),var(--ov,transparent)),var(--bg-img,none),var(--canvas);background-size:cover;background-position:center;transform:translate3d(0,calc(var(--py,0px) * -1),0);will-change:transform}
 @media(prefers-reduced-motion:reduce){body.plx::before{transform:none}}
+/* Kilau bintang berkelip Tema Natal & Tahun Baru dihapus (laptop & HP) */
+#natal .nt-star{display:none!important}
