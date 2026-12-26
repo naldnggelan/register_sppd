@@ -575,7 +575,7 @@ function rekap(){const g=groups(),n=10,pgs=Math.max(1,Math.ceil(g.length/n));S.p
 function aksiMenu(b){const lama=document.getElementById('aksi-mn'),sama=lama&&lama._b===b;if(lama)lama.remove();if(sama)return;
  const k=b.dataset.mn,f=(b.dataset.f||'').split(','),it=(a,ic,t,c)=>`<button type="button" role="menuitem" data-a="${a}"${c?' class="'+c+'"':''}><span class="ms">${ic}</span>${t}</button>`;
  const m=document.createElement('div');m.id='aksi-mn';m.className='aksi-mn';m.setAttribute('role','menu');m._b=b;
- m.innerHTML=(f.includes('kh')?it('pvsp','flight_takeoff','Cetak SPPD'):'')+it('ttdb','draw','TTD Belakang SPPD')+(f.includes('adm')?'<hr>'+it('ed','edit','Ubah'):'')+(f.includes('lon')?it('rn','format_list_numbered','Rapikan Nomor','o'):'')+(f.includes('sup')?it('dl','delete','Hapus','d'):'');
+ m.innerHTML=it('pvsp','flight_takeoff','Cetak SPPD')+it('ttdb','draw','TTD Belakang SPPD')+(f.includes('adm')?'<hr>'+it('ed','edit','Ubah'):'')+(f.includes('lon')?it('rn','format_list_numbered','Rapikan Nomor','o'):'')+(f.includes('sup')?it('dl','delete','Hapus','d'):'');
  document.body.appendChild(m);const r=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;let t=r.bottom+6;if(t+h>innerHeight-8)t=Math.max(8,r.top-h-6);
  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=t+'px';
  m.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{m.remove();act(x.dataset.a,k,document.createElement('button'))});
