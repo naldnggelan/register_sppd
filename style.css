@@ -799,3 +799,7 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .pvtx .tx-k button{min-width:44px;min-height:44px;padding:0 .7rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
 .pvtx .tx-k input[type=range]{width:150px;accent-color:#1f9d57}
 .pvtx .tx-k small{flex-basis:100%;opacity:.7}
+/* Parallax latar: lapisan latar bergerak lebih lambat dari isi saat digulir (laptop & HP) */
+body.plx{background-image:none}
+body.plx::before{content:"";position:fixed;left:0;right:0;top:0;bottom:-240px;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--ov,transparent),var(--ov,transparent)),var(--bg-img,none),var(--canvas);background-size:cover;background-position:center;transform:translate3d(0,calc(var(--py,0px) * -1),0);will-change:transform}
+@media(prefers-reduced-motion:reduce){body.plx::before{transform:none}}

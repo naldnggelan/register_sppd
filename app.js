@@ -1806,3 +1806,5 @@ function resetDataDlg(){const m=document.createElement('div');m.className='modal
   const done=busy($('#rk'),'Memproses…');
   try{const ok=await run(()=>api('resetData',S.t,pass));if(ok){m.remove();S.rrpdCache={};S.ajuSnap=null;S.kasSnap=null;toast('Data SPPD, Kwitansi, Laporan, Pengajuan Pencairan, dan RRPD berhasil direset. Nomor Surat Tugas/SPPD dimulai dari awal.');S.view='dash';load()}else if(document.body.contains(m)){$('#rp1').value=''}}finally{done()}}}
 restore();
+// Parallax latar: latar bergerak ±35% dari kecepatan gulir (maks. 240px); mati bila perangkat meminta gerak dikurangi
+(function(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=document.body,r=document.documentElement;b.classList.add('plx');let t=0;const u=()=>{t=0;r.style.setProperty('--py',Math.min(240,Math.max(0,(window.scrollY||r.scrollTop||0)*.35)).toFixed(1)+'px')};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});u()}catch(e){}})();
