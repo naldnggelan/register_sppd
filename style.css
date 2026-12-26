@@ -795,3 +795,7 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .pvtx .tx-n{border-style:dashed;padding-left:.8rem;font-weight:600}
 .pvtx .tx-d{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;font-size:1.2rem;cursor:pointer;opacity:.7}
 @media(max-width:1023px){.pvm .pvtx{display:none}}
+.pvtx .tx-k{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.85rem}
+.pvtx .tx-k button{min-width:44px;min-height:44px;padding:0 .7rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.pvtx .tx-k input[type=range]{width:150px;accent-color:#1f9d57}
+.pvtx .tx-k small{flex-basis:100%;opacity:.7}
