@@ -778,3 +778,10 @@ body.bopen #bnav .bfab::before,body.bopen #bnav .bfab::after{animation:none;opac
 .kst-h b{font-size:15px;letter-spacing:1px}
 #ksp{text-align:center}#ksp .kst-r{text-align:left}
 #ksp .kst-b{font-size:24px}
+
+/* ---------- Cetak SPPD: pilihan SPPD depan / Belakang SPPD / Depan + Belakang (hanya laptop; di HP disembunyikan, HP hanya Unduh) ---------- */
+.pvbs{display:flex;width:fit-content;max-width:100%;margin:0 0 .5rem;border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+.pvbs button{padding:.45rem .9rem;font-size:.85rem;border:0;border-right:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.pvbs button:last-child{border-right:0}
+.pvbs button.on{background:rgba(31,157,87,.22);font-weight:700}
+@media(max-width:1023px){.pvm .pvbs{display:none}}
