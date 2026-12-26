@@ -57,8 +57,10 @@ const badge=b=>`<span class="bd" style="background:color-mix(in srgb,var(--b-${(
 const S0=()=>({t:'',role:'',nama:'',d:[],pg:[],us:[],jadwal:[],bidang:'',lap:[],wil:[],foto:'',kwi:[],tarif:{luar:170000,dalam:70000,luarDaerah:450000},logo:'',footer:'',view:'dash',page:1,q:'',fb:'',fm:'',yr:String(new Date().getFullYear()),pick:[],cfgCache:null,dpaCache:{},bkuCache:null,pegCache:null,maintenance:false});
 let S=S0(),charts=[];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-function kxTutupJendela(){ // setelah Keluar: aplikasi terpasang di laptop menutup jendelanya (kembali ke desktop); tab Chrome biasa dan HP tetap di halaman login
- if(!matchMedia('(min-width:1024px)').matches)return;
+function kxTutupJendela(){ // setelah Keluar: aplikasi terpasang di laptop menutup jendelanya (kembali ke desktop); tab Chrome biasa tetap di halaman login
+ if(!matchMedia('(min-width:1024px)').matches){ // HP: aplikasi terpasang mencoba menutup diri (kembali ke layar depan HP); bila ditolak browser, tetap di halaman login
+  if(['standalone','minimal-ui','fullscreen'].some(m=>matchMedia('(display-mode: '+m+')').matches)){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}setTimeout(()=>{try{window.close()}catch(e){}},250)}
+  return}
  if(!['standalone','window-controls-overlay','minimal-ui','fullscreen'].some(m=>matchMedia('(display-mode: '+m+')').matches))return;
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
  setTimeout(()=>{try{window.close()}catch(e){}},250)}
