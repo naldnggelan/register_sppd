@@ -1027,8 +1027,7 @@ html #side.sb2 .sb-rail::after{font-size:15px;letter-spacing:.4em;font-weight:60
 #side.sb2 .wp-pill::before{top:-34px;background:radial-gradient(circle at 0 0,transparent 34px,#fff 34.5px)}
 #side.sb2 .wp-pill::after{bottom:-34px;background:radial-gradient(circle at 0 100%,transparent 34px,#fff 34.5px)}
 #side.sb2.wp-run .nav{z-index:1}
-#side.sb2.wp-run .nav.on{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;color:#eaf1ff!important}
-#side.sb2.wp-run .nav.on .ms{color:#eaf1ff!important}
-#side.sb2.wp-run .nav.on::before,#side.sb2.wp-run .nav.on::after{opacity:0!important}
-#side.sb2.wp-run.wp-in .nav.on,#side.sb2.wp-run.wp-in .nav.on .ms{color:#101a3a!important;transition:color .15s}
+@keyframes wpMuncul{from{clip-path:inset(-40px -20px -40px 100%)}to{clip-path:inset(-40px -20px -40px -6px)}}
+html #side.sb2.wp-run .nav.on{animation:wpMuncul .62s .24s cubic-bezier(.25,1.5,.45,1) both}
 }
+@media(prefers-reduced-motion:reduce){#side.sb2.wp-run .nav.on{animation:none!important}}
