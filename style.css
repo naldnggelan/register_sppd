@@ -944,3 +944,9 @@ html #side.sb2.collapsed:hover .nav.on{margin-right:-12px;border-radius:15px 0 0
 #side.sb2.collapsed .sb-foot>.flex{justify-content:flex-start;gap:.75rem}
 #side.sb2.collapsed:hover .sb-foot{width:auto;padding:.75rem}
 }
+
+/* TEMA BIRU - AVATAR BULAT + TEKS MENU PANJANG (laptop): avatar tidak gepeng saat diciutkan; judul menu panjang diberi titik-titik */
+@media(min-width:1024px){
+#side.sb2 .sb-foot>.flex>:first-child{flex:none}
+#side.sb2 .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
