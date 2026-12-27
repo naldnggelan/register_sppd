@@ -2054,3 +2054,25 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
  setInterval(function(){data=baca()||data;if(data)cek()},60000);
  cek();
 }catch(e){}})();
+
+/* ===== GRAFIK TREN SPPD: AREA GRADASI LEMBUT (hanya tambahan; tidak mengubah kode lama) ===== */
+(function(){try{
+ var kurang=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function rgb(c){var s=document.createElement('span');s.style.color=c;document.body.appendChild(s);var v=getComputedStyle(s).color;s.remove();var m=v.match(/\d+(\.\d+)?/g);return m?m.slice(0,3).join(','):'16,185,129'}
+ function ubah(ch){
+  if(!ch||ch._cw2)return;ch._cw2=1;
+  var ds=ch.data.datasets[0],o=ch.config.options,w=rgb(ds.borderColor);
+  ds.borderWidth=3;ds.tension=.45;ds.fill=true;
+  ds.backgroundColor=function(c){var a=c.chart.chartArea;if(!a)return'rgba('+w+',.18)';var g=c.chart.ctx.createLinearGradient(0,a.top,0,a.bottom);g.addColorStop(0,'rgba('+w+',.55)');g.addColorStop(1,'rgba('+w+',0)');return g};
+  ds.pointRadius=function(c){return c.raw>0?5:0};ds.pointHoverRadius=7;
+  ds.pointBackgroundColor='#fff';ds.pointBorderColor=ds.borderColor;ds.pointBorderWidth=2;
+  o.interaction={mode:'nearest',intersect:false};
+  o.plugins=o.plugins||{};o.plugins.tooltip={displayColors:false,padding:10,callbacks:{label:function(c){return c.parsed.y+' SPPD'}}};
+  if(!kurang){o.animation={duration:1600,easing:'easeOutQuart'};o.animations={y:{from:function(c){return c.chart.scales.y.getPixelForValue(0)},duration:1600,easing:'easeOutCubic'}}}
+  ch.reset();ch.update();
+ }
+ function cari(n){var cv=document.getElementById('c1');var ch=cv&&window.Chart&&Chart.getChart(cv);if(ch&&ch.config.type==='line'){ubah(ch);return}if(cv&&n<25)setTimeout(function(){cari(n+1)},120)}
+ var mo=new MutationObserver(function(){var cv=document.getElementById('c1');if(cv&&!cv._cw2k){cv._cw2k=1;cari(0)}});
+ mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+ cari(0);
+}catch(e){}})();
