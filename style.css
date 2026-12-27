@@ -1027,3 +1027,20 @@ html #side.sb2 .sb-rail::after{font-size:15px;letter-spacing:.4em;font-weight:60
 html #side.sb2.wp-run .nav.on{animation:wpLuncur .55s cubic-bezier(.3,1.6,.5,1) both}
 }
 @media(prefers-reduced-motion:reduce){html #side.sb2.wp-run .nav.on{animation:none!important}}
+
+/* ===== REL SAMPING GRADASI TRANSPARAN (laptop): biru muda memudar ke kanan; pil putih ikut gradasi rel; bayangan lembut di belakang pil ===== */
+@media(min-width:1024px){
+#side.sb2{--rl:rgba(150,180,255,.6)}
+html #side.sb2 .sb-rail{background:linear-gradient(90deg,var(--rl),rgba(150,180,255,.04));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html #side.sb2 .sr-ic,html #side.sb2 .sr-ic[data-cat]:not(.a){background:rgba(255,255,255,.16);color:#eaf1ff;box-shadow:none}
+html #side.sb2 .sr-ic:hover{background:rgba(255,255,255,.26)}
+html #side.sb2 .sr-ic.a{background:rgba(255,255,255,.3);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+html #side.sb2 .sb-rail::after{color:rgba(234,241,255,.8)}
+#side.sb2 .sb-rail::before{background:radial-gradient(circle at 0 100%,transparent 31px,var(--rl) 31.5px)}
+#side.sb2::before{background:radial-gradient(circle at 0 0,transparent 31px,var(--rl) 31.5px)}
+html #side.sb2 .nav.on{background:linear-gradient(90deg,#fff 62%,var(--rl)) border-box;border-color:transparent;box-shadow:none;filter:drop-shadow(-5px 9px 12px rgba(0,0,0,.25))}
+html #side.sb2 .nav.on::before,html #side.sb2 .nav.on::after{right:0}
+html #side.sb2 .nav.on::before{background:radial-gradient(circle at 0 0,transparent 34px,var(--rl) 34.5px)}
+html #side.sb2 .nav.on::after{background:radial-gradient(circle at 0 100%,transparent 34px,var(--rl) 34.5px)}
+html #side.sb2.collapsed:not(:hover) .nav.on{background:#fff;border-color:#fff;filter:none;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+}
