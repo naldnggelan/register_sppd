@@ -1933,8 +1933,8 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
  waBox();arsipBox();backupBox();
 }
 
-/* ===== Animasi putih mengalir lewat rel putih (laptop). Hanya tambahan: tidak mengubah shell(), menu, atau data.
-   Pil baru adalah menu aktif yang asli (muncul dari sisi rel lewat CSS), jadi pasti tepat di menu. Bayangan pil lama masuk ke rel. ===== */
+/* ===== Animasi putih meluncur dan memantul ke menu yang diklik (laptop). Hanya tambahan: tidak mengubah shell(), menu, atau data.
+   Menu aktif yang asli meluncur dari posisi menu lama ke tempatnya (transform berakhir di 0), jadi pasti tepat di menu. ===== */
 (function(){try{
  const app=document.getElementById('app');if(!app)return;
  const mq=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
@@ -1944,16 +1944,13 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
   const n=e.target.closest&&e.target.closest('#side .nav[data-v]');if(!n||n.classList.contains('on'))return;
   const sd=n.closest('#side'),l=sd.querySelector('.sb-list'),o=sd.querySelector('.nav.on');
   if(!l||!o||(sd.classList.contains('collapsed')&&l.offsetWidth<60))return;
-  const a=o.getBoundingClientRect(),b=l.getBoundingClientRect();
-  pend={t:a.top-b.top+l.scrollTop,h:a.height,l:a.left-b.left};setTimeout(()=>{pend=null},500);
+  pend={top:o.getBoundingClientRect().top};setTimeout(()=>{pend=null},500);
  },true);
  new MutationObserver(()=>{
   if(!pend||run)return;const p=pend;pend=null;
-  const sd=document.getElementById('side'),l=sd&&sd.querySelector('.sb-list');if(!l||!sd.querySelector('.nav.on'))return;
-  run=true;sd.classList.add('wp-run');
-  const el=document.createElement('div');el.className='wp-pill';el.style.cssText='left:'+p.l+'px;top:'+p.t+'px;height:'+p.h+'px';l.appendChild(el);
-  void el.offsetWidth;el.style.transition='left .26s cubic-bezier(.5,0,.8,.4)';el.style.left=l.clientWidth+'px';
-  setTimeout(()=>el.remove(),320);
-  setTimeout(()=>{sd.classList.remove('wp-run');run=false},950);
+  const sd=document.getElementById('side'),n=sd&&sd.querySelector('.nav.on');if(!n)return;
+  const d=p.top-n.getBoundingClientRect().top;if(Math.abs(d)<2)return;
+  run=true;n.style.setProperty('--wpd',d+'px');sd.classList.add('wp-run');
+  setTimeout(()=>{sd.classList.remove('wp-run');n.style.removeProperty('--wpd');run=false},900);
  }).observe(app,{childList:true});
 }catch(e){}})();

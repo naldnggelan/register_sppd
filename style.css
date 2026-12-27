@@ -1019,15 +1019,11 @@ html #side.sb2 .nav.on::after{bottom:-34px;background:radial-gradient(circle at 
 html #side.sb2 .sb-rail::after{font-size:15px;letter-spacing:.4em;font-weight:600;color:#9aa6c4}
 }
 
-/* ===== ANIMASI PUTIH MENGALIR LEWAT REL (laptop saja; hanya tambahan, tidak mengubah menu) ===== */
+/* ===== ANIMASI PUTIH MELUNCUR DAN MEMANTUL (laptop saja; hanya tambahan, tidak mengubah menu) ===== */
 @media(min-width:1024px){
-#side.sb2 .sb-list{position:relative}
-#side.sb2 .wp-pill{position:absolute;z-index:0;right:0;min-width:0!important;background:#fff;border-radius:15px 0 0 15px;pointer-events:none;box-shadow:-4px 8px 22px rgba(0,0,0,.28)}
-#side.sb2 .wp-pill::before,#side.sb2 .wp-pill::after{content:'';position:absolute;right:-1px;width:34px;height:34px}
-#side.sb2 .wp-pill::before{top:-34px;background:radial-gradient(circle at 0 0,transparent 34px,#fff 34.5px)}
-#side.sb2 .wp-pill::after{bottom:-34px;background:radial-gradient(circle at 0 100%,transparent 34px,#fff 34.5px)}
 #side.sb2.wp-run .nav{z-index:1}
-@keyframes wpMuncul{from{clip-path:inset(-40px -20px -40px 100%)}to{clip-path:inset(-40px -20px -40px -6px)}}
-html #side.sb2.wp-run .nav.on{animation:wpMuncul .62s .24s cubic-bezier(.25,1.5,.45,1) both}
+#side.sb2.wp-run .nav.on{z-index:2}
+@keyframes wpLuncur{from{transform:translateY(var(--wpd,0px))}to{transform:translateY(0)}}
+html #side.sb2.wp-run .nav.on{animation:wpLuncur .55s cubic-bezier(.3,1.6,.5,1) both}
 }
-@media(prefers-reduced-motion:reduce){#side.sb2.wp-run .nav.on{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html #side.sb2.wp-run .nav.on{animation:none!important}}
