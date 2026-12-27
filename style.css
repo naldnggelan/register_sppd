@@ -883,3 +883,7 @@ html.tbi #main>*:nth-child(7){animation-delay:1.64s}
 html.tbi #main>*:nth-child(8){animation-delay:1.73s}
 html.tbi #main>*:nth-child(9){animation-delay:1.82s}
 }
+
+/* TEMA BIRU - kartu profil selalu di paling bawah (laptop): saat gambar tema Natal disembunyikan (diciutkan / layar pendek), aturan lama ".nt-scene+.sb-foot" melepas dorongan ke bawah */
+@media(min-width:1024px){#side.sb2.collapsed .sb-foot{margin-top:auto!important}}
+@media(min-width:1024px) and (max-height:780px){#side.sb2 .sb-foot{margin-top:auto!important}}
