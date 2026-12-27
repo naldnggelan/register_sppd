@@ -1027,3 +1027,9 @@ html #side.sb2 .sb-rail::after{font-size:15px;letter-spacing:.4em;font-weight:60
 html #side.sb2.wp-run .nav.on{animation:wpLuncur .55s cubic-bezier(.3,1.6,.5,1) both}
 }
 @media(prefers-reduced-motion:reduce){html #side.sb2.wp-run .nav.on{animation:none!important}}
+
+/* BAYANGAN DI BELAKANG PIL PUTIH (laptop) */
+@media(min-width:1024px){
+html #side.sb2 .nav.on{box-shadow:-6px 10px 24px rgba(0,0,0,.42),-2px 3px 8px rgba(0,0,0,.25)}
+html #side.sb2.collapsed:not(:hover) .nav.on{box-shadow:0 10px 24px -6px rgba(0,0,0,.6)}
+}
