@@ -1836,3 +1836,14 @@ restore();
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.sr-ic'))setTimeout(set,0)},true);
  set();
 }catch(e){}})();
+
+// Tema Biru (laptop): logo bulat di atas kolom ikon (logo aplikasi bila ada, bila tidak huruf R). Hanya tampilan.
+(function(){try{
+ if(!matchMedia('(min-width:1024px)').matches)return;
+ const app=document.getElementById('app');if(!app)return;
+ const pasang=()=>{const b=document.querySelector('#side .sb-brand');if(!b||b.querySelector('.tb-lg'))return;
+  const L=document.querySelector('#side .sr-logo');let n;
+  if(L){n=document.createElement('img');n.src=L.src;n.alt='';n.className='tb-lg'}else{n=document.createElement('div');n.className='tb-lg';n.textContent='R'}
+  b.insertBefore(n,b.firstChild)};
+ new MutationObserver(pasang).observe(app,{childList:true});pasang();
+}catch(e){}})();

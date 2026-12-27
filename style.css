@@ -906,3 +906,33 @@ html #side.sb2 .nav{min-height:44px;padding:0 13px;gap:10px;font-size:13.5px;fon
 #side.sb2.collapsed .sb-list>*{min-width:208px}
 html.tbi #side.sb2 .sr-ic:not(.a){animation:tbPop .5s .9s cubic-bezier(.3,1.6,.5,1) both}
 }
+
+/* TEMA BIRU - MODE IKON (Auto Hide, laptop): saat diciutkan hanya kolom ikon menu (logo di atas, avatar di bawah); mouse mendekat = melebar jadi 292px dengan rel putih */
+@media(min-width:1024px){
+#side.sb2 .sr-logo{display:none}
+#side.sb2 .tb-lg{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#6a8cff,#6366f1);box-shadow:0 6px 16px rgba(99,102,241,.45);object-fit:contain}
+#side.sb2 img.tb-lg{background:rgba(255,255,255,.18);padding:6px;box-shadow:none}
+#side.sb2.collapsed{width:84px}
+#side.sb2.collapsed .sb-rail{flex:none}
+#side.sb2.collapsed .sb-list{width:234px;flex:none;padding:.75rem;opacity:1;pointer-events:auto;overflow-x:hidden}
+#side.sb2.collapsed .sb-list>*{min-width:0}
+#side.sb2.collapsed:hover{width:292px;margin-right:-208px}
+#side.sb2.collapsed:hover .sb-list{width:234px;padding:.75rem}
+#side.sb2 .sb-brand{padding-left:10px;padding-right:0;overflow:hidden;white-space:nowrap}
+#side.sb2 .nav{overflow:hidden;white-space:nowrap;padding-left:20px;transition:width .45s cubic-bezier(.2,.9,.25,1),margin .45s,border-radius .45s,background-color .18s,transform .12s}
+#side.sb2.collapsed .nav{width:60px;padding:0 0 0 20px;justify-content:flex-start}
+#side.sb2.collapsed:hover .nav{width:auto}
+html #side.sb2.collapsed .nav.on{margin-right:0;border-radius:15px}
+html #side.sb2.collapsed:hover .nav.on{margin-right:-12px;border-radius:15px 0 0 15px}
+#side.sb2.collapsed .nav.on::before,#side.sb2.collapsed .nav.on::after{opacity:0;transition:opacity .2s}
+#side.sb2.collapsed:hover .nav.on::before,#side.sb2.collapsed:hover .nav.on::after{opacity:1;transition-delay:.25s}
+#side.sb2 .sl-h{overflow:hidden;white-space:nowrap;max-height:30px;transition:max-height .35s,opacity .3s,margin .35s}
+#side.sb2.collapsed .sl-h{max-height:0;opacity:0;margin-top:0;margin-bottom:0}
+#side.sb2.collapsed:hover .sl-h{max-height:30px;opacity:1;margin:2px 10px 8px}
+#side.sb2.collapsed .sb-foot{background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .35s,border-color .35s}
+#side.sb2.collapsed:hover .sb-foot{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.12)}
+#side.sb2.collapsed .sb-foot{margin-top:auto!important;overflow:hidden;white-space:nowrap}
+#side.sb2 .nav-label,#side.sb2 .sb-text{transition:opacity .25s .15s}
+#side.sb2.collapsed .nav-label,#side.sb2.collapsed .sb-text{opacity:0;transition-delay:0s}
+#side.sb2.collapsed:hover .nav-label,#side.sb2.collapsed:hover .sb-text{opacity:1;transition-delay:.2s}
+}
