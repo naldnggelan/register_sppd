@@ -1001,3 +1001,15 @@ html #side.sb2 .nav.on{overflow:visible}
 .kl-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--text-2);margin-top:12px}.kl-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.kl-leg i.kl-r{background:#ef4444;border-radius:8px}
 .kl-it{border-left:4px solid var(--c);background:rgba(128,128,128,.1);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:.82rem}.kl-it b{display:block;margin-bottom:3px}.kl-it small{display:block;margin-top:2px;color:var(--text-2)}.kl-it small.kl-w{color:#f87171;font-weight:700}
 @media(max-width:820px){.kl-lay{grid-template-columns:1fr}.kl-d{min-height:66px}.kl-ev span{display:none}.kl-ev{height:7px;margin-top:2px}.kl-ev.md,.kl-ev.en{margin-left:-4px;margin-right:-4px}}
+
+/* TEMA BIRU - LENGKUNG BESAR (laptop): sudut putih pil menu 34px; pertemuan panel biru dengan rel putih di atas dan bawah melengkung 31px */
+@media(min-width:1024px){
+html #side.sb2 .nav.on::before,html #side.sb2 .nav.on::after{width:34px;height:34px}
+html #side.sb2 .nav.on::before{top:-34px;background:radial-gradient(circle at 0 0,transparent 34px,#fff 34.5px)}
+html #side.sb2 .nav.on::after{bottom:-34px;background:radial-gradient(circle at 0 100%,transparent 34px,#fff 34.5px)}
+#side.sb2 .sb-rail{position:relative}
+#side.sb2 .sb-rail::before{content:'';position:absolute;right:100%;top:0;width:31px;height:31px;pointer-events:none;z-index:2;background:radial-gradient(circle at 0 100%,transparent 31px,#fff 31.5px)}
+#side.sb2::before{content:'';position:absolute;right:58px;bottom:0;width:31px;height:31px;pointer-events:none;z-index:5;background:radial-gradient(circle at 0 0,transparent 31px,#fff 31.5px);transition:opacity .2s}
+#side.sb2.collapsed:not(:hover)::before{opacity:0}
+#side.sb2.collapsed:hover::before{transition-delay:.25s}
+}
