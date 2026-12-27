@@ -1107,3 +1107,10 @@ html #side.sb2 .sb-rail::after{color:#fff}
 @keyframes cwK{50%{opacity:.2;transform:scale(.6)}}
 @keyframes cwG{to{transform:translateX(340px)}}
 @media(prefers-reduced-motion:reduce){#cw .cw-bg i{animation:none!important}}
+
+/* ===== TOMBOL "TERBITKAN 1 SPPD" KUNING (laptop dan HP) ===== */
+#main .btn2.btn-kn,.btn2.btn-kn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#fff176,#ffb300);color:#3a2600;border:1px solid #fff3a0;border-radius:999px;font-weight:700;box-shadow:0 0 0 0 #ffd84d99;animation:knDenyut 2.4s infinite}
+.btn2.btn-kn:hover{filter:brightness(1.07);background:linear-gradient(135deg,#fff176,#ffb300);color:#3a2600}
+.btn2.btn-kn:disabled{animation:none;opacity:.6}
+@keyframes knDenyut{70%{box-shadow:0 0 0 12px #ffd84d00}100%{box-shadow:0 0 0 0 #ffd84d00}}
+@media(prefers-reduced-motion:reduce){.btn2.btn-kn{animation:none}}
