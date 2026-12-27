@@ -1034,9 +1034,9 @@ html #side.sb2 .nav.on{box-shadow:-6px 10px 24px rgba(0,0,0,.42),-2px 3px 8px rg
 html #side.sb2.collapsed:not(:hover) .nav.on{box-shadow:0 10px 24px -6px rgba(0,0,0,.6)}
 }
 
-/* WARNA ORANYE PASTEL PIL DAN REL (laptop) */
+/* WARNA BIRU LAUT PIL DAN REL (laptop) */
 @media(min-width:1024px){
-#side.sb2{--wo:#ffe0c2}
+#side.sb2{--wo:#0b6fb8}
 html #side.sb2 .nav.on{background:var(--wo);border-color:var(--wo)}
 html #side.sb2 .sb-rail{background:var(--wo)}
 html #side.sb2 .nav.on::before{background:radial-gradient(circle at 0 0,transparent 34px,var(--wo) 34.5px)}
@@ -1048,4 +1048,10 @@ html #side.sb2 .nav.on::after{background:radial-gradient(circle at 0 100%,transp
 /* PERBAIKI GARIS TIPIS ANTARA SIDEBAR DAN REL (laptop): rel masuk 2px ke bawah daftar menu */
 @media(min-width:1024px){
 #side.sb2:not(.collapsed) .sb-rail,#side.sb2.collapsed:hover .sb-rail{margin-left:-2px}
+}
+
+/* BIRU LAUT: tulisan pil putih agar terbaca (laptop) */
+@media(min-width:1024px){
+html #side.sb2 .nav.on,html #side.sb2 .nav.on .ms,html #side.sb2 .nav.on .nav-label{color:#fff}
+html #side.sb2 .sb-rail::after{color:#fff}
 }
