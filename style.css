@@ -1082,3 +1082,9 @@ html #side.sb2 .sb-rail::after{color:#fff}
 @keyframes atNaik{to{transform:rotateX(0)}}
 @media(max-width:480px){.at-f{width:20px;height:32px;font-size:23px;line-height:32px}.at-f .at-t span,.at-f .at-b span{height:32px}.at-sep{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.at-ketik .at-c,.at-ketik .at-c::after,.at-f .at-fl.go,.at-f .at-fb.go{animation:none!important}}
+
+/* KALENDER: Maksud perjalanan dinas dan jumlah petugas (daftar nama dilipat) */
+.kl-mk{background:rgba(255,224,59,.12);border-left:3px solid #ffd84d;padding:5px 8px;border-radius:6px;margin-top:6px;font-size:12.5px;line-height:1.45}
+.kl-mk em{font-style:normal;font-weight:700;color:#ffd84d}
+.kl-pt{margin-top:6px}.kl-pt summary{cursor:pointer;font-size:12.5px;color:#9cc2ff;min-height:24px}
+.kl-pt small{display:block;margin-top:4px}

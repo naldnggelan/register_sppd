@@ -1884,7 +1884,8 @@ function kalenderV(){
  const pad=n=>String(n).padStart(2,'0'),I=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),pd=s=>{const[y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,m-1,d)},addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},OK=s=>/^\d{4}-\d{2}-\d{2}$/.test(s),col=b=>RG_WB[b]||'#64748b';
  const M=new Map();
  (S.d||[]).forEach(r=>{const s=String(r.Berangkat||r.TglST||'').slice(0,10);if(!OK(s))return;let e=String(r.Kembali||'').slice(0,10);if(!OK(e))e=I(addD(pd(s),Math.max(1,Number(r.Lama)||1)-1));if(e<s)e=s;
-  let v=M.get(r.NoST);if(!v){v={no:r.NoST,b:r.Bidang||'-',s,e,t:r.Tujuan||'-',p:[]};M.set(r.NoST,v)}
+  let v=M.get(r.NoST);if(!v){v={no:r.NoST,b:r.Bidang||'-',s,e,t:r.Tujuan||'-',m:'',p:[]};M.set(r.NoST,v)}
+  if(!v.m&&r.Maksud)v.m=String(r.Maksud);
   if(s<v.s)v.s=s;if(e>v.e)v.e=e;v.p.push({k:String(r.NIP||r.Nama),n:r.Nama||'-'})});
  const ev=[...M.values()].sort((x,y)=>x.s.localeCompare(y.s)||String(x.no).localeCompare(String(y.no)));
  const now=new Date();if(KCL.y==null){KCL.y=now.getFullYear();KCL.m=now.getMonth();KCL.sel=I(now)}
@@ -1902,7 +1903,7 @@ function kalenderV(){
  const info=()=>{const p=$('#kpn');if(!KCL.sel){p.innerHTML='<div style="color:var(--text-2);font-size:.85rem">Klik sebuah tanggal untuk melihat detail.</div>';return}
   const k=KCL.sel,es=act(k),bt=new Set(clash(k));
   p.innerHTML=`<h3 class="font-bold mb-2">${esc(idn(k))}</h3>`+(es.length?es.map(e=>{const n=Math.round((pd(e.e)-pd(e.s))/864e5)+1,w=e.p.filter(x=>bt.has(x.k));
-   return`<div class="kl-it" style="--c:${col(e.b)}"><b>${esc(e.no)} · ${esc(e.b)}</b><small>Tujuan: ${esc(e.t)} · ${n} hari (${esc(idn(e.s))} – ${esc(idn(e.e))})</small><small>Petugas: ${e.p.map(x=>esc(x.n)).join(', ')}</small>${w.length?`<small class="kl-w">Bentrok: ${w.map(x=>esc(x.n)).join(', ')} bertugas di dua surat pada tanggal ini</small>`:''}</div>`}).join(''):'<div style="color:var(--text-2);font-size:.85rem">Tidak ada perjalanan dinas di tanggal ini.</div>')};
+   return`<div class="kl-it" style="--c:${col(e.b)}"><b>${esc(e.no)} · ${esc(e.b)}</b><small>Tujuan: ${esc(e.t)} · ${n} hari (${esc(idn(e.s))} – ${esc(idn(e.e))})</small>${e.m?`<div class="kl-mk"><em>Maksud:</em> ${esc(e.m)}</div>`:''}<details class="kl-pt"><summary>Petugas: ${e.p.length} orang (klik untuk lihat nama)</summary><small>${e.p.map(x=>esc(x.n)).join(', ')}</small></details>${w.length?`<small class="kl-w">Bentrok: ${w.map(x=>esc(x.n)).join(', ')} bertugas di dua surat pada tanggal ini</small>`:''}</div>`}).join(''):'<div style="color:var(--text-2);font-size:.85rem">Tidak ada perjalanan dinas di tanggal ini.</div>')};
  $('#kpv').onclick=()=>{const d=new Date(KCL.y,KCL.m-1,1);KCL.y=d.getFullYear();KCL.m=d.getMonth();draw()};
  $('#knx').onclick=()=>{const d=new Date(KCL.y,KCL.m+1,1);KCL.y=d.getFullYear();KCL.m=d.getMonth();draw()};
  $('#ktd').onclick=()=>{const t=new Date();KCL.y=t.getFullYear();KCL.m=t.getMonth();KCL.sel=I(t);draw();info()};
