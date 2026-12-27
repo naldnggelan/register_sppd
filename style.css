@@ -950,3 +950,9 @@ html #side.sb2.collapsed:hover .nav.on{margin-right:-12px;border-radius:15px 0 0
 #side.sb2 .sb-foot>.flex>:first-child{flex:none}
 #side.sb2 .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+
+/* TEMA BIRU - IKON MENU TIDAK GEPENG (laptop): badge ikon berwarna dipaksa persegi 32x32, tidak menyusut */
+@media(min-width:1024px){
+html #side.sb2 .nav[data-v]:not(.on)>.ms{width:32px;height:32px;flex:none;font-size:19px;line-height:1}
+html #side.sb2.collapsed:not(:hover) .nav[data-v]:not(.on){padding-left:13px}
+}
