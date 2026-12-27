@@ -1055,3 +1055,30 @@ html #side.sb2 .nav.on::after{background:radial-gradient(circle at 0 100%,transp
 html #side.sb2 .nav.on,html #side.sb2 .nav.on .ms,html #side.sb2 .nav.on .nav-label{color:#fff}
 html #side.sb2 .sb-rail::after{color:#fff}
 }
+
+/* ANIMASI TEKS DASHBOARD: mesin ketik + jam flip */
+.at-hide{display:none}
+.at-ketik .at-w{display:inline-block}
+.at-ketik .at-c{position:relative;animation:atMuncul .01s calc(var(--i)*.07s) both}
+.at-ketik .at-c::after{content:"";position:absolute;right:-.09em;top:.12em;width:.06em;height:.95em;background:currentColor;opacity:0;animation:atKursor .07s calc(var(--i)*.07s)}
+.at-ketik .at-w:last-child .at-c:last-child::after{animation:atKedip .9s calc(var(--i)*.07s) 6}
+@keyframes atMuncul{from{opacity:0}}
+@keyframes atKursor{from,to{opacity:1}}
+@keyframes atKedip{0%,50%{opacity:1}51%,to{opacity:0}}
+.at-row{display:flex;gap:3px;align-items:center}
+.at-sep{font-size:24px;font-weight:800;opacity:.8;padding:0 1px}
+.at-f{position:relative;width:24px;height:38px;perspective:240px;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:38px;text-align:center;color:#fff}
+.at-f>div{position:absolute;left:0;right:0;overflow:hidden;background:#1d2c55}
+.at-f .at-t{top:0;height:50%;border-radius:6px 6px 0 0;border-bottom:1px solid #0a1630}
+.at-f .at-b{bottom:0;height:50%;border-radius:0 0 6px 6px}
+.at-f .at-t span{position:absolute;left:0;right:0;top:0;height:38px}
+.at-f .at-b span{position:absolute;left:0;right:0;bottom:0;height:38px}
+.at-f .at-fl{transform-origin:50% 100%;backface-visibility:hidden;z-index:3}
+.at-f .at-fl.go{animation:atJatuh .5s ease-in forwards}
+.at-f .at-fb{transform-origin:50% 0;transform:rotateX(90deg);backface-visibility:hidden;z-index:2}
+.at-f .at-fb.go{animation:atNaik .5s .25s ease-out forwards}
+.at-f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0a1630;z-index:5}
+@keyframes atJatuh{to{transform:rotateX(-90deg)}}
+@keyframes atNaik{to{transform:rotateX(0)}}
+@media(max-width:480px){.at-f{width:20px;height:32px;font-size:23px;line-height:32px}.at-f .at-t span,.at-f .at-b span{height:32px}.at-sep{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.at-ketik .at-c,.at-ketik .at-c::after,.at-f .at-fl.go,.at-f .at-fb.go{animation:none!important}}

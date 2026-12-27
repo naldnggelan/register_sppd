@@ -1954,3 +1954,61 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
   setTimeout(()=>{sd.classList.remove('wp-run');n.style.removeProperty('--wpd');run=false},900);
  }).observe(app,{childList:true});
 }catch(e){}})();
+
+/* ANIMASI TEKS DASHBOARD: sapaan mesin ketik + jam flip kalender (hanya tampilan, tick() asli tidak diubah) */
+(function(){try{
+ if(window.__atTeks)return;window.__atTeks=1;
+ var RM=matchMedia('(prefers-reduced-motion:reduce)');
+ var pad=function(n){return String(n).padStart(2,'0')};
+ function ketik(){
+  var gr=document.getElementById('gr');if(!gr||document.getElementById('gr2'))return;
+  var h=gr.parentNode,nodes=[];
+  for(var i=0;i<h.childNodes.length;i++)nodes.push(h.childNodes[i]);
+  var full=h.textContent.trim();if(!full)return;
+  var g2=document.createElement('span');g2.id='gr2';g2.className='at-ketik';
+  g2.setAttribute('aria-hidden','true');
+  h.setAttribute('aria-label',full);
+  var ci=0;
+  full.split(/\s+/).forEach(function(w,wi,arr){
+   var ws=document.createElement('span');ws.className='at-w';
+   Array.from(w).forEach(function(c){var s=document.createElement('span');s.className='at-c';s.style.setProperty('--i',ci++);s.textContent=c;ws.appendChild(s)});
+   g2.appendChild(ws);if(wi<arr.length-1)g2.appendChild(document.createTextNode(' '));
+  });
+  nodes.forEach(function(n){var w=document.createElement('span');w.className='at-hide';h.replaceChild(w,n);w.appendChild(n)});
+  h.insertBefore(g2,h.firstChild);
+ }
+ var digs=[];
+ function mkDigit(row){
+  var f=document.createElement('div');f.className='at-f';
+  f.innerHTML='<div class="at-t"><span></span></div><div class="at-b"><span></span></div><div class="at-fl at-t"><span></span></div><div class="at-fb at-b"><span></span></div>';
+  f.dataset.v='';row.appendChild(f);return f;
+ }
+ function setD(f,v,anim){
+  var old=f.dataset.v;if(old===v)return;
+  var q=function(s){return f.querySelector(s)};
+  if(!anim||old===''||RM.matches){f.querySelectorAll('span').forEach(function(s){s.textContent=v});f.dataset.v=v;return}
+  q('.at-t span').textContent=v;q('.at-fl span').textContent=old;q('.at-fb span').textContent=v;q('.at-b span').textContent=old;
+  var fl=q('.at-fl'),fb=q('.at-fb');fl.classList.remove('go');fb.classList.remove('go');void f.offsetWidth;fl.classList.add('go');fb.classList.add('go');
+  clearTimeout(f._t);f._t=setTimeout(function(){f.querySelectorAll('span').forEach(function(s){s.textContent=v});fl.classList.remove('go');fb.classList.remove('go')},800);
+  f.dataset.v=v;
+ }
+ var first=true;
+ function jam(){
+  var ck=document.getElementById('ck');if(!ck)return;
+  var row=document.getElementById('ck2');
+  if(!row){
+   row=document.createElement('div');row.id='ck2';row.className='at-row';row.setAttribute('aria-hidden','true');
+   digs=[];['h','h',':','m','m',':','s','s'].forEach(function(k){
+    if(k===':'){var s=document.createElement('span');s.className='at-sep';s.textContent=':';row.appendChild(s)}else digs.push(mkDigit(row))});
+   ck.style.display='none';ck.parentNode.insertBefore(row,ck);first=true;
+  }
+  var d=new Date(),s=pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds());
+  digs.forEach(function(f,i){setD(f,s[i],!first)});first=false;
+ }
+ var timer=null;
+ function run(){if(timer)return;timer=setInterval(function(){if(!document.getElementById('ck')&&!document.getElementById('ck2')){clearInterval(timer);timer=null;return}jam()},250)}
+ function check(){ketik();if(document.getElementById('ck')&&!document.getElementById('ck2')){jam();run()}}
+ var mo=new MutationObserver(function(){if(document.getElementById('gr')||document.getElementById('ck'))check()});
+ mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+ check();
+}catch(e){}})();
