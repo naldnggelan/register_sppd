@@ -1952,13 +1952,22 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
   run=true;sd.classList.add('wp-run');
   let last='',tries=0;
   const mulai=()=>{
-   const g=geo(n,l),W=l.clientWidth,el=document.createElement('div');el.className='wp-pill';
+   const W=l.clientWidth,el=document.createElement('div');el.className='wp-pill';
    const put=(t,h)=>{el.style.top=t+'px';el.style.height=h+'px'};
    el.style.left=p.o.l+'px';put(p.o.t,p.o.h);l.appendChild(el);void el.offsetWidth;
+   const t0=performance.now();let fase=1,stabil=0,lg='';
    el.style.transition='left .26s cubic-bezier(.5,0,.8,.4)';el.style.left=W+'px';
-   setTimeout(()=>{const g2=geo(n,l);el.style.transition='none';put(g2.t,g2.h);void el.offsetWidth;el.style.transition='left .42s cubic-bezier(.3,1.2,.5,1)';el.style.left=g2.l+'px'},280);
+   setTimeout(()=>{const g2=geo(n,l);el.style.transition='none';put(g2.t,g2.h);void el.offsetWidth;el.style.transition='left .42s cubic-bezier(.3,1.2,.5,1)';el.style.left=g2.l+'px';fase=2},280);
+   setTimeout(()=>{fase=3;el.style.transition='none'},720);
    setTimeout(()=>sd.classList.add('wp-in'),520);
-   setTimeout(()=>{el.remove();sd.classList.remove('wp-run','wp-in');run=false},760);
+   // pil selalu mengikuti posisi menu yang sebenarnya (jarak menu bisa berubah saat sidebar melebar)
+   const ikut=()=>{
+    if(fase>=2){const g=geo(n,l);put(g.t,g.h);if(fase===3)el.style.left=g.l+'px';
+     const k=g.t+'|'+g.h+'|'+g.l;stabil=(k===lg)?stabil+1:0;lg=k}
+    const lama=performance.now()-t0;
+    if(fase===3&&(stabil>=8||lama>2200)){el.remove();sd.classList.remove('wp-run','wp-in');run=false;return}
+    requestAnimationFrame(ikut)};
+   requestAnimationFrame(ikut);
   };
   // tunggu sidebar selesai melebar (mode ikon/hover) supaya posisi menu terukur tepat
   const tunggu=()=>{const g=geo(n,l),k=l.offsetWidth+'|'+g.t+'|'+g.l+'|'+g.h;
