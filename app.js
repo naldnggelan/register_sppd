@@ -1950,12 +1950,20 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
   if(!pend||run)return;const p=pend;pend=null;
   const sd=document.getElementById('side'),l=sd&&sd.querySelector('.sb-list'),n=sd&&sd.querySelector('.nav.on');if(!l||!n)return;
   run=true;sd.classList.add('wp-run');
-  const g=geo(n,l),W=l.clientWidth,el=document.createElement('div');el.className='wp-pill';
-  const put=(t,h)=>{el.style.top=t+'px';el.style.height=h+'px'};
-  el.style.left=p.o.l+'px';put(p.o.t,p.o.h);l.appendChild(el);void el.offsetWidth;
-  el.style.transition='left .26s cubic-bezier(.5,0,.8,.4)';el.style.left=W+'px';
-  setTimeout(()=>{el.style.transition='none';put(g.t,g.h);void el.offsetWidth;el.style.transition='left .42s cubic-bezier(.3,1.2,.5,1)';el.style.left=g.l+'px'},280);
-  setTimeout(()=>sd.classList.add('wp-in'),520);
-  setTimeout(()=>{el.remove();sd.classList.remove('wp-run','wp-in');run=false},760);
+  let last='',tries=0;
+  const mulai=()=>{
+   const g=geo(n,l),W=l.clientWidth,el=document.createElement('div');el.className='wp-pill';
+   const put=(t,h)=>{el.style.top=t+'px';el.style.height=h+'px'};
+   el.style.left=p.o.l+'px';put(p.o.t,p.o.h);l.appendChild(el);void el.offsetWidth;
+   el.style.transition='left .26s cubic-bezier(.5,0,.8,.4)';el.style.left=W+'px';
+   setTimeout(()=>{const g2=geo(n,l);el.style.transition='none';put(g2.t,g2.h);void el.offsetWidth;el.style.transition='left .42s cubic-bezier(.3,1.2,.5,1)';el.style.left=g2.l+'px'},280);
+   setTimeout(()=>sd.classList.add('wp-in'),520);
+   setTimeout(()=>{el.remove();sd.classList.remove('wp-run','wp-in');run=false},760);
+  };
+  // tunggu sidebar selesai melebar (mode ikon/hover) supaya posisi menu terukur tepat
+  const tunggu=()=>{const g=geo(n,l),k=l.offsetWidth+'|'+g.t+'|'+g.l+'|'+g.h;
+   if(l.offsetWidth>60&&k===last)return mulai();
+   last=k;if(++tries<45)requestAnimationFrame(tunggu);else mulai()};
+  requestAnimationFrame(tunggu);
  }).observe(app,{childList:true});
 }catch(e){}})();
