@@ -1090,7 +1090,7 @@ html #side.sb2 .sb-rail::after{color:#fff}
 .kl-pt small{display:block;margin-top:4px}
 
 /* ===== CUACA DASHBOARD (laptop dan HP) ===== */
-#cw{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;min-height:40px;border-radius:14px;color:#fff;font-size:13px;font-weight:600;max-width:100%;background:linear-gradient(135deg,#2b8fe6,#7cc7ff)}
+#cw{position:relative;overflow:hidden;display:flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;min-height:40px;border-radius:14px;color:#fff;font-size:13px;font-weight:600;max-width:100%;background:linear-gradient(135deg,#2b8fe6,#7cc7ff)}
 #cw.cw-awan{background:linear-gradient(135deg,#5c7089,#93a8bd)}
 #cw.cw-hujan{background:linear-gradient(135deg,#1c2b4d,#4c6a92)}
 #cw.cw-malam{background:linear-gradient(135deg,#0a1230,#3a2f78)}

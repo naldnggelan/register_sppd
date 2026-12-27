@@ -2034,7 +2034,7 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
    }).catch(function(){loading=false});
  }
  function gambar(){
-  var p=document.querySelector('.hero p');var ada=document.getElementById('cw');
+  var p=document.querySelector('.hero #cd');var ada=document.getElementById('cw');
   if(!p||!data){return}
   var w=W[data.k]||['Berawan','cloud','awan'],ic=w[1],kl=w[2];
   if(data.m){kl=kl==='cerah'?'malam':kl;if(ic==='wb_sunny')ic='bedtime';if(ic==='partly_cloudy_day')ic='nights_stay'}
@@ -2049,7 +2049,7 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
   var l=document.createElement('small');l.className='cw-l';l.textContent='Bajawa';
   ada.append(bg,a,t,k,l);
  }
- function cek(){if(document.getElementById('cw')){return}if(document.querySelector('.hero p')){if(data)gambar();else muat()}}
+ function cek(){if(document.getElementById('cw')){return}if(document.querySelector('.hero #cd')){if(data)gambar();else muat()}}
  var mo=new MutationObserver(cek);mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
  setInterval(function(){data=baca()||data;if(data)cek()},60000);
  cek();
