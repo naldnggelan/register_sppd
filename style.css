@@ -1045,7 +1045,7 @@ html #side.sb2 .nav.on::after{background:radial-gradient(circle at 0 100%,transp
 #side.sb2::before{background:radial-gradient(circle at 0 0,transparent 31px,var(--wo) 31.5px)}
 }
 
-/* PERBAIKI SUDUT BAWAH SAAT HOVER MODE IKON (laptop): lengkung bawah mundur 2px agar menyentuh rel */
+/* PERBAIKI GARIS TIPIS ANTARA SIDEBAR DAN REL (laptop): rel masuk 2px ke bawah daftar menu */
 @media(min-width:1024px){
-#side.sb2.collapsed:hover::before{right:56px}
+#side.sb2:not(.collapsed) .sb-rail,#side.sb2.collapsed:hover .sb-rail{margin-left:-2px}
 }
