@@ -805,3 +805,81 @@ body.plx::before{content:"";position:fixed;left:0;right:0;top:0;bottom:-240px;z-
 @media(prefers-reduced-motion:reduce){body.plx::before{transform:none}}
 /* Kilau bintang berkelip Tema Natal & Tahun Baru dihapus (laptop & HP) */
 #natal .nt-star{display:none!important}
+
+/* ===== TEMA BIRU (laptop) - hanya tampilan Side Panel + animasi masuk; logika aplikasi tidak disentuh ===== */
+@media(min-width:1024px){
+#side.sb2{--text:#eaf1ff;--text-2:rgba(234,241,255,.74);--heading:#fff;--accent-text:#bcd7ff;color:#eaf1ff;flex-direction:row;overflow:hidden;border-radius:30px;z-index:40;
+ background:linear-gradient(160deg,rgba(70,100,220,.58),rgba(28,44,120,.66) 55%,rgba(16,26,70,.74));border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 60px rgba(8,14,50,.5)}
+#side.sb2 .sb-rail{order:2;background:#fff;border:0;border-radius:0;width:56px;gap:8px}
+#side.sb2 .sb-list{order:1;overflow-x:hidden}
+#side.sb2 .sr-ic{color:#1b2a5c}
+#side.sb2 .sr-ic:hover{background:#e6ecf8}
+#side.sb2 .sr-ic.a{background:#e6ecf8;color:#1b2a5c;box-shadow:none}
+#side.sb2 #sbList{display:flex;flex-direction:column;gap:12px}
+#side.sb2 .nav{border-radius:15px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));color:#eaf1ff;position:relative}
+html #side.sb2 .nav:hover:not(.on){background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));transform:translateX(2px)}
+html #side.sb2 .nav.on{background:#fff;background-image:none;color:#101a3a;border-color:#fff;border-radius:15px 0 0 15px;margin-right:-12px;box-shadow:-4px 8px 22px rgba(0,0,0,.28);animation:none}
+html #side.sb2 .nav.on .ms{color:#101a3a}
+#side.sb2 .nav.on::before,#side.sb2 .nav.on::after{content:'';position:absolute;right:-1px;width:16px;height:16px;pointer-events:none;border:0}
+#side.sb2 .nav.on::before{top:-16px;left:auto;bottom:auto;background:radial-gradient(circle at 0 0,transparent 16px,#fff 16.5px)}
+#side.sb2 .nav.on::after{bottom:-16px;background:radial-gradient(circle at 0 100%,transparent 16px,#fff 16.5px)}
+#side.sb2 .sl-h{color:rgba(234,241,255,.8)}
+#side.sb2 .sb-foot{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.12)}
+/* Auto Hide: dalam keadaan diciutkan hanya rel putih (ikon) yang terlihat; mouse mendekat = melebar menimpa isi, isi halaman tidak bergeser */
+#side.sb2.collapsed{width:56px;transition:width .45s cubic-bezier(.2,.9,.25,1),margin .45s cubic-bezier(.2,.9,.25,1)}
+#side.sb2.collapsed .sb-list{display:flex!important;width:0;min-width:0;padding:0;opacity:0;pointer-events:none;overflow:hidden;transition:width .45s cubic-bezier(.2,.9,.25,1),opacity .3s}
+#side.sb2.collapsed:hover{width:310px;margin-right:-254px;background:linear-gradient(160deg,#3a55c2,#1e317f 55%,#111b50);box-shadow:0 24px 70px rgba(4,8,40,.65)}
+#side.sb2.collapsed:hover .sb-list{width:254px;padding:.75rem;opacity:1;pointer-events:auto}
+#side.sb2.collapsed .sb-list>*{min-width:228px}
+#side.sb2.collapsed .nav-label{display:inline}
+#side.sb2.collapsed .sb-text{display:block}
+#side.sb2.collapsed .nav{justify-content:flex-start;padding:.46rem .8rem}
+#side.sb2.collapsed .sb-brand{justify-content:flex-start}
+#side.sb2.collapsed .sb-foot>.flex{justify-content:flex-start}
+#side.sb2.collapsed .nav.on{margin-right:-12px}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+/* animasi masuk sekali (kelas tbi dipasang JS saat Side Panel pertama tampil) */
+html.tbi #side.sb2{animation:tbDrop 1.7s cubic-bezier(.16,.84,.24,1) both}
+@keyframes tbDrop{0%{opacity:0;transform:translateY(-118vh) scale(.92);filter:blur(14px) brightness(1.6)}55%{opacity:1;filter:blur(0) brightness(1.15)}78%{transform:translateY(14px) scale(1.005);box-shadow:0 30px 90px rgba(96,165,250,.55)}90%{transform:translateY(-4px)}100%{transform:none;filter:none}}
+html.tbi #side.sb2::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(180deg,transparent,rgba(255,255,255,.26),transparent);transform:translateY(-130%);animation:tbSheen 1.3s 1.05s ease-in-out both;pointer-events:none;z-index:6}
+@keyframes tbSheen{to{transform:translateY(480%)}}
+html.tbi #side.sb2 .sr-logo{animation:tbPop .7s .35s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes tbPop{from{opacity:0;transform:scale(0) rotate(-90deg)}}
+html.tbi #side.sb2 .sr-ic{animation:tbPop .5s .9s cubic-bezier(.3,1.6,.5,1) both}
+html.tbi #side.sb2 .sb-brand,html.tbi #side.sb2 .sl-h,html.tbi #side.sb2 .sb-foot{animation:tbUp .6s .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tbUp{from{opacity:0;transform:translateY(-16px)}}
+html.tbi #side.sb2 .nav{animation:tbNav .6s .8s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes tbNav{from{opacity:0;transform:translateY(-30px) scale(.97);filter:blur(6px)}}
+html.tbi .topbar-tetap{animation:tbTop .8s .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tbTop{from{opacity:0;transform:translateY(-34px)}}
+html.tbi #main>*{animation:tbCard .85s 1.1s cubic-bezier(.2,.85,.25,1) both}
+@keyframes tbCard{from{opacity:0;transform:translateY(46px) scale(.93);filter:blur(6px)}}
+html.tbi #side.sb2 #sbList>.nav:nth-child(2){animation-delay:0.87s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(3){animation-delay:0.94s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(4){animation-delay:1.01s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(5){animation-delay:1.08s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(6){animation-delay:1.15s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(7){animation-delay:1.22s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(8){animation-delay:1.29s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(9){animation-delay:1.36s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(10){animation-delay:1.43s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(11){animation-delay:1.50s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(12){animation-delay:1.57s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(13){animation-delay:1.64s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(14){animation-delay:1.71s}
+html.tbi #side.sb2 #sbList>.nav:nth-child(15){animation-delay:1.78s}
+html.tbi #side.sb2 .sr-ic:nth-of-type(1){animation-delay:0.98s}
+html.tbi #side.sb2 .sr-ic:nth-of-type(2){animation-delay:1.06s}
+html.tbi #side.sb2 .sr-ic:nth-of-type(3){animation-delay:1.14s}
+html.tbi #side.sb2 .sr-ic:nth-of-type(4){animation-delay:1.22s}
+html.tbi #main>*:nth-child(1){animation-delay:1.10s}
+html.tbi #main>*:nth-child(2){animation-delay:1.19s}
+html.tbi #main>*:nth-child(3){animation-delay:1.28s}
+html.tbi #main>*:nth-child(4){animation-delay:1.37s}
+html.tbi #main>*:nth-child(5){animation-delay:1.46s}
+html.tbi #main>*:nth-child(6){animation-delay:1.55s}
+html.tbi #main>*:nth-child(7){animation-delay:1.64s}
+html.tbi #main>*:nth-child(8){animation-delay:1.73s}
+html.tbi #main>*:nth-child(9){animation-delay:1.82s}
+}

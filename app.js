@@ -1810,3 +1810,19 @@ function resetDataDlg(){const m=document.createElement('div');m.className='modal
 restore();
 // Parallax latar: latar bergerak ±35% dari kecepatan gulir (maks. 240px); mati bila perangkat meminta gerak dikurangi
 (function(){try{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=document.body,r=document.documentElement;b.classList.add('plx');let t=0;const u=()=>{t=0;r.style.setProperty('--py',Math.min(240,Math.max(0,(window.scrollY||r.scrollTop||0)*.35)).toFixed(1)+'px')};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(u)},{passive:true});u()}catch(e){}})();
+
+// Tema Biru (laptop): animasi masuk Side Panel sekali + tab putih meluncur ke menu yang diklik. Hanya tampilan; tidak mengubah shell(), menu, izin, atau data.
+(function(){try{
+ if(!matchMedia('(min-width:1024px)').matches)return;
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,H=document.documentElement;let intro=false,prevY=null,prevSide=null;
+ if(store.get('sppd_side')===null)store.set('sppd_side','1'); // Auto Hide menyala sejak awal; pilihan yang sudah tersimpan tidak diubah
+ const cek=()=>{const s=document.getElementById('side');if(!s)return;
+  if(!intro){intro=true;if(!rm){H.classList.add('tbi');setTimeout(()=>H.classList.remove('tbi'),4600)}}
+  const on=s.querySelector('.nav.on');if(!on){prevY=null;return}
+  const y=on.getBoundingClientRect().top,cat=document.querySelector('.sr-ic.a');const ck=cat?cat.dataset.cat:'';
+  if(!rm&&!H.classList.contains('tbi')&&prevY!==null&&prevSide===ck&&Math.abs(prevY-y)>2&&on.animate){on.animate([{transform:'translateY('+(prevY-y)+'px)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.3,1.2,.4,1)'})}
+  prevY=y;prevSide=ck};
+ const app=document.getElementById('app');if(!app)return;
+ new MutationObserver(()=>{try{requestAnimationFrame(cek)}catch(e){}}).observe(app,{childList:true});
+ cek();
+}catch(e){}})();
