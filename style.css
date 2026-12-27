@@ -1114,3 +1114,7 @@ html #side.sb2 .sb-rail::after{color:#fff}
 .btn2.btn-kn:disabled,.btn.btn-kn:disabled{animation:none;opacity:.6}
 @keyframes knDenyut{70%{box-shadow:0 0 0 12px #ffd84d00}100%{box-shadow:0 0 0 0 #ffd84d00}}
 @media(prefers-reduced-motion:reduce){.btn2.btn-kn,.btn.btn-kn{animation:none}}
+
+/* ===== KALKULATOR: KOTAK TARIF/HARI DISEMBUNYIKAN (laptop dan HP) ===== */
+#kcch .kc-chip[data-k="#kt"]{display:none}
+#kcch.kc-chips{grid-template-columns:repeat(3,1fr)}

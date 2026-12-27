@@ -2076,3 +2076,11 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
  mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
  cari(0);
 }catch(e){}})();
+
+/* ===== KALKULATOR: SEMBUNYIKAN KOTAK TARIF/HARI (hanya tambahan; tarif tetap otomatis & ikut dihitung) ===== */
+(function(){try{
+ function pilihPetugas(){var c=document.querySelector('#kcch .kc-chip[data-k="#ko"]');if(c)c.click()}
+ var mo=new MutationObserver(function(){var w=document.getElementById('kcch');if(w&&!w.dataset.kt0){w.dataset.kt0='1';pilihPetugas()}});
+ mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+ document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.kc-tab.add'))setTimeout(pilihPetugas,0)});
+}catch(e){}})();
