@@ -956,3 +956,17 @@ html #side.sb2.collapsed:hover .nav.on{margin-right:-12px;border-radius:15px 0 0
 html #side.sb2 .nav[data-v]:not(.on)>.ms{width:32px;height:32px;flex:none;font-size:19px;line-height:1}
 html #side.sb2.collapsed:not(:hover) .nav[data-v]:not(.on){padding-left:13px}
 }
+
+/* TEMA BIRU - PANEL LEBIH BESAR & RAPAT (laptop): saat diciutkan lebar 84 -> 104px, kotak menu 80px, ikon 38px, jarak ke halaman 8px */
+@media(min-width:1024px){
+#side.sb2.collapsed{width:104px;margin-right:-4px}
+#side.sb2.collapsed:hover{width:292px;margin-right:-192px}
+#side.sb2.collapsed .nav{width:80px;min-height:54px;transition:width .45s cubic-bezier(.2,.9,.25,1),min-height .45s,margin .45s,border-radius .45s,background-color .18s,transform .12s}
+#side.sb2.collapsed:hover .nav{width:auto;min-height:44px}
+html #side.sb2.collapsed:not(:hover) .nav[data-v]:not(.on){padding-left:20px}
+html #side.sb2.collapsed:not(:hover) .nav.on{padding-left:30px}
+html #side.sb2.collapsed .nav[data-v]:not(.on)>.ms{width:38px;height:38px;font-size:22px}
+#side.sb2.collapsed .sb-foot{width:80px;padding:6px 0 6px 16px}
+#side.sb2.collapsed:hover .sb-foot{width:auto;padding:.75rem}
+#side.sb2.collapsed:not(:hover) .sb-brand{padding-left:20px}
+}
