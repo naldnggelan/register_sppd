@@ -1826,3 +1826,13 @@ restore();
  new MutationObserver(()=>{try{requestAnimationFrame(cek)}catch(e){}}).observe(app,{childList:true});
  cek();
 }catch(e){}})();
+
+// Tema Biru (laptop): label vertikal di rel putih = nama kategori yang aktif. Hanya tampilan.
+(function(){try{
+ if(!matchMedia('(min-width:1024px)').matches)return;
+ const app=document.getElementById('app');if(!app)return;
+ const set=()=>{const r=document.getElementById('sbRail');if(!r)return;const a=r.querySelector('.sr-ic.a');r.dataset.nama=a?(a.getAttribute('title')||''):''};
+ new MutationObserver(set).observe(app,{childList:true});
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.sr-ic'))setTimeout(set,0)},true);
+ set();
+}catch(e){}})();
