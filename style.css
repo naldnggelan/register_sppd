@@ -976,3 +976,13 @@ html #side.sb2.collapsed .nav[data-v]:not(.on)>.ms{width:38px;height:38px;font-s
 html #side.sb2 .nav.on{overflow:visible}
 #side.sb2 .nav.on .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ANIMASI ANGKA, DIAGRAM, GRAFIK (laptop): hanya tampilan; kelas .tba dipasang oleh app.js saat halaman pertama tampil */
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+@keyframes tbGrow{from{height:0}}
+@keyframes tbSweep{from{stroke-dasharray:0 100}}
+@keyframes tbSheen2{from{left:-45%}to{left:115%}}
+.rg-bars u.tba{animation:tbGrow 1.1s cubic-bezier(.2,.9,.25,1) backwards}
+.rg-donat svg circle.tba{animation:tbSweep 1.2s cubic-bezier(.3,0,.2,1) backwards}
+.stat3d.tba::after{animation:tbSheen2 1.2s ease var(--tbd,.5s) 1}
+}

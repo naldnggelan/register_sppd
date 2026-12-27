@@ -1847,3 +1847,33 @@ restore();
   b.insertBefore(n,b.firstChild)};
  new MutationObserver(pasang).observe(app,{childList:true});pasang();
 }catch(e){}})();
+
+// Animasi angka, diagram, dan grafik (laptop): angka berhitung naik, batang tumbuh, donat menyapu, kilau di kartu angka. Hanya tampilan: teks akhir selalu sama persis dengan aslinya; tidak mengubah data/alur.
+(function(){try{
+ if(!matchMedia('(min-width:1024px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const app=document.getElementById('app');if(!app)return;
+ try{if(window.Chart&&Chart.defaults&&Chart.defaults.animation)Object.assign(Chart.defaults.animation,{duration:1700,easing:'easeOutQuart'})}catch(e){}
+ const last={};
+ const firstText=el=>{for(const n of el.childNodes)if(n.nodeType===3&&/\d/.test(n.nodeValue))return n;return null};
+ const cnt=(tn,delay)=>{if(!tn)return;const m=/^(\s*)(\d+(?:[.,]\d+)?)([\s\S]*)$/.exec(tn.nodeValue);if(!m)return;
+  const raw=m[2],dec=(raw.split(/[.,]/)[1]||'').length,sep=raw.indexOf(',')>-1?',':'.',to=parseFloat(raw.replace(',','.'));
+  if(!isFinite(to)||to<=0)return;
+  const pre=m[1],suf=m[3],t0=performance.now()+delay,du=1500,fmt=x=>x.toFixed(dec).replace('.',sep);
+  tn.nodeValue=pre+fmt(0)+suf;
+  (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/du));
+   tn.nodeValue=pre+(k>=1?raw:fmt(to*(1-Math.pow(1-k,3))))+suf;
+   if(k<1&&tn.isConnected)requestAnimationFrame(f)})(performance.now())};
+ const go=()=>{const main=document.getElementById('main');if(!main)return;
+  const st=[...main.querySelectorAll('.stat3d .text-3xl,.rg-stat b')],bars=[...main.querySelectorAll('.rg-bars u')],cir=[...main.querySelectorAll('.rg-donat svg circle[stroke-dasharray]')];
+  if(!st.length&&!bars.length&&!cir.length)return;
+  if(main.querySelector('.tba'))return;
+  const v=(typeof S!=='undefined'&&S&&S.view)||'',now=Date.now();
+  if(now-(last[v]||0)<8000)return;last[v]=now;
+  st.forEach((e,i)=>{cnt(firstText(e),200+i*120);const c=e.closest('.stat3d');if(c){c.classList.add('tba');c.style.setProperty('--tbd',(500+i*120)+'ms')}else e.classList.add('tba')});
+  bars.forEach((u,i)=>{u.classList.add('tba');u.style.animationDelay=(i*70)+'ms';const em=u.parentNode&&u.parentNode.querySelector('em');if(em)cnt(firstText(em),250+i*70)});
+  cir.forEach((c,i)=>{c.classList.add('tba');c.style.animationDelay=(i*320)+'ms'});
+  main.querySelectorAll('.rg-donat svg text').forEach(t=>cnt(firstText(t),300));
+ };
+ new MutationObserver(()=>{try{requestAnimationFrame(go)}catch(e){}}).observe(app,{childList:true,subtree:true});
+ go();
+}catch(e){}})();
