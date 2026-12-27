@@ -1088,3 +1088,22 @@ html #side.sb2 .sb-rail::after{color:#fff}
 .kl-mk em{font-style:normal;font-weight:700;color:#ffd84d}
 .kl-pt{margin-top:6px}.kl-pt summary{cursor:pointer;font-size:12.5px;color:#9cc2ff;min-height:24px}
 .kl-pt small{display:block;margin-top:4px}
+
+/* ===== CUACA DASHBOARD (laptop dan HP) ===== */
+#cw{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 12px;min-height:40px;border-radius:14px;color:#fff;font-size:13px;font-weight:600;max-width:100%;background:linear-gradient(135deg,#2b8fe6,#7cc7ff)}
+#cw.cw-awan{background:linear-gradient(135deg,#5c7089,#93a8bd)}
+#cw.cw-hujan{background:linear-gradient(135deg,#1c2b4d,#4c6a92)}
+#cw.cw-malam{background:linear-gradient(135deg,#0a1230,#3a2f78)}
+#cw>*{position:relative;z-index:1}
+#cw .cw-ic{font-size:24px}
+#cw .cw-t{font-size:18px;font-weight:800}
+#cw .cw-l{opacity:.85;font-size:12px;margin-left:2px}
+#cw .cw-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#cw .cw-bg i{position:absolute;display:block}
+.cw-hujan .cw-bg i{top:-10px;left:calc(var(--n)*10%);width:2px;height:10px;border-radius:2px;background:linear-gradient(#fff0,#bfe0ff);animation:cwJ .8s linear infinite;animation-delay:calc(var(--n)*-.13s)}
+.cw-malam .cw-bg i{left:calc(var(--n)*13% + 4%);top:calc(var(--n)*9% + 8%);width:3px;height:3px;border-radius:50%;background:#fff;animation:cwK 2.4s ease-in-out infinite;animation-delay:calc(var(--n)*-.3s)}
+.cw-awan .cw-bg i,.cw-cerah .cw-bg i{top:calc(var(--n)*30% + 5%);left:-40px;width:34px;height:12px;border-radius:12px;background:#fff;opacity:.35;animation:cwG calc(14s + var(--n)*5s) linear infinite;animation-delay:calc(var(--n)*-5s)}
+@keyframes cwJ{to{transform:translateY(52px)}}
+@keyframes cwK{50%{opacity:.2;transform:scale(.6)}}
+@keyframes cwG{to{transform:translateX(340px)}}
+@media(prefers-reduced-motion:reduce){#cw .cw-bg i{animation:none!important}}

@@ -2013,3 +2013,44 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
  mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
  check();
 }catch(e){}})();
+
+/* ===== CUACA DASHBOARD (hanya tambahan; tidak mengubah kode lama) ===== */
+(function(){try{
+ var LAT=-8.7867,LON=120.9767,KEY='rs_cuaca_v1',TTL=15*60*1000;
+ var W={0:['Cerah','wb_sunny','cerah'],1:['Cerah berawan','partly_cloudy_day','cerah'],2:['Berawan','partly_cloudy_day','awan'],3:['Mendung','cloud','awan'],
+  45:['Berkabut','foggy','awan'],48:['Berkabut','foggy','awan'],51:['Gerimis','rainy','hujan'],53:['Gerimis','rainy','hujan'],55:['Gerimis','rainy','hujan'],
+  61:['Hujan ringan','rainy','hujan'],63:['Hujan','rainy','hujan'],65:['Hujan lebat','rainy','hujan'],80:['Hujan sesaat','rainy','hujan'],81:['Hujan sesaat','rainy','hujan'],82:['Hujan deras','rainy','hujan'],95:['Badai petir','thunderstorm','hujan'],96:['Badai petir','thunderstorm','hujan'],99:['Badai petir','thunderstorm','hujan']};
+ var data=null,loading=false;
+ function baca(){try{var j=JSON.parse(sessionStorage.getItem(KEY)||'null');if(j&&Date.now()-j.t<TTL)return j.d}catch(e){}return null}
+ function muat(){
+  if(loading||data)return;var c=baca();if(c){data=c;return}
+  loading=true;
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,weather_code,is_day&timezone=auto')
+   .then(function(r){return r.ok?r.json():null}).then(function(j){
+    loading=false;if(!j||!j.current)return;
+    data={t:Math.round(j.current.temperature_2m),k:j.current.weather_code,m:j.current.is_day===0};
+    try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:data}))}catch(e){}
+    gambar();
+   }).catch(function(){loading=false});
+ }
+ function gambar(){
+  var p=document.querySelector('.hero p');var ada=document.getElementById('cw');
+  if(!p||!data){return}
+  var w=W[data.k]||['Berawan','cloud','awan'],ic=w[1],kl=w[2];
+  if(data.m){kl=kl==='cerah'?'malam':kl;if(ic==='wb_sunny')ic='bedtime';if(ic==='partly_cloudy_day')ic='nights_stay'}
+  if(!ada){ada=document.createElement('div');ada.id='cw';ada.setAttribute('role','status');p.parentNode.insertBefore(ada,p.nextSibling)}
+  var s='cw '+kl;if(ada.dataset.s===s+data.t+ic){return}ada.dataset.s=s+data.t+ic;ada.className='cw-'+kl;
+  ada.textContent='';
+  var bg=document.createElement('div');bg.className='cw-bg';bg.setAttribute('aria-hidden','true');
+  for(var i=0;i<(kl==='hujan'?10:kl==='malam'?8:3);i++){var e=document.createElement('i');e.style.setProperty('--n',i);bg.appendChild(e)}
+  var a=document.createElement('span');a.className='ms cw-ic';a.setAttribute('aria-hidden','true');a.textContent=ic;
+  var t=document.createElement('b');t.className='cw-t';t.textContent=data.t+'°C';
+  var k=document.createElement('span');k.className='cw-k';k.textContent=w[0];
+  var l=document.createElement('small');l.className='cw-l';l.textContent='Bajawa';
+  ada.append(bg,a,t,k,l);
+ }
+ function cek(){if(document.getElementById('cw')){return}if(document.querySelector('.hero p')){if(data)gambar();else muat()}}
+ var mo=new MutationObserver(cek);mo.observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
+ setInterval(function(){data=baca()||data;if(data)cek()},60000);
+ cek();
+}catch(e){}})();
