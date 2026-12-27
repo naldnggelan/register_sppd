@@ -1932,3 +1932,30 @@ function sisdatV(){if(!sup()){S.view='dash';return shell()}
  $('#regDl').onclick=async()=>{const done=busy($('#regDl'),'Membuat Excel…');try{const p=await run(()=>api('exportRegisterXlsx',S.t,$('#regYr').value),'Excel Register siap diunduh');if(p)dlXlsx(p)}finally{done()}};
  waBox();arsipBox();backupBox();
 }
+
+/* ===== Animasi putih mengalir lewat rel putih (laptop). Hanya tambahan: tidak mengubah shell(), menu, atau data. ===== */
+(function(){try{
+ const app=document.getElementById('app');if(!app)return;
+ const mq=window.matchMedia?matchMedia('(prefers-reduced-motion:reduce)'):{matches:false};
+ let pend=null,run=false;
+ const geo=(n,l)=>{const a=n.getBoundingClientRect(),b=l.getBoundingClientRect();return{t:a.top-b.top+l.scrollTop,h:a.height,l:a.left-b.left}};
+ document.addEventListener('click',e=>{
+  if(run||mq.matches||innerWidth<1024)return;
+  const n=e.target.closest&&e.target.closest('#side .nav[data-v]');if(!n||n.classList.contains('on'))return;
+  const sd=n.closest('#side'),l=sd.querySelector('.sb-list'),o=sd.querySelector('.nav.on');
+  if(!l||!o||(sd.classList.contains('collapsed')&&l.offsetWidth<60))return;
+  pend={o:geo(o,l)};setTimeout(()=>{pend=null},500);
+ },true);
+ new MutationObserver(()=>{
+  if(!pend||run)return;const p=pend;pend=null;
+  const sd=document.getElementById('side'),l=sd&&sd.querySelector('.sb-list'),n=sd&&sd.querySelector('.nav.on');if(!l||!n)return;
+  run=true;sd.classList.add('wp-run');
+  const g=geo(n,l),W=l.clientWidth,el=document.createElement('div');el.className='wp-pill';
+  const put=(t,h)=>{el.style.top=t+'px';el.style.height=h+'px'};
+  el.style.left=p.o.l+'px';put(p.o.t,p.o.h);l.appendChild(el);void el.offsetWidth;
+  el.style.transition='left .26s cubic-bezier(.5,0,.8,.4)';el.style.left=W+'px';
+  setTimeout(()=>{el.style.transition='none';put(g.t,g.h);void el.offsetWidth;el.style.transition='left .42s cubic-bezier(.3,1.2,.5,1)';el.style.left=g.l+'px'},280);
+  setTimeout(()=>sd.classList.add('wp-in'),520);
+  setTimeout(()=>{el.remove();sd.classList.remove('wp-run','wp-in');run=false},760);
+ }).observe(app,{childList:true});
+}catch(e){}})();
