@@ -936,3 +936,11 @@ html #side.sb2.collapsed:hover .nav.on{margin-right:-12px;border-radius:15px 0 0
 #side.sb2.collapsed .nav-label,#side.sb2.collapsed .sb-text{opacity:0;transition-delay:0s}
 #side.sb2.collapsed:hover .nav-label,#side.sb2.collapsed:hover .sb-text{opacity:1;transition-delay:.2s}
 }
+
+/* TEMA BIRU - AVATAR TENGAH (laptop): avatar profil sejajar tengah dengan ikon menu saat sidebar diciutkan */
+@media(min-width:1024px){
+#side.sb2 .sb-foot{transition:width .45s cubic-bezier(.2,.9,.25,1),padding .45s,background .35s,border-color .35s}
+#side.sb2.collapsed .sb-foot{width:60px;padding:6px 0 6px 6px} /* 4px lainnya = garis tepi kiri kartu */
+#side.sb2.collapsed .sb-foot>.flex{justify-content:flex-start;gap:.75rem}
+#side.sb2.collapsed:hover .sb-foot{width:auto;padding:.75rem}
+}
