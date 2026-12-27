@@ -970,3 +970,9 @@ html #side.sb2.collapsed .nav[data-v]:not(.on)>.ms{width:38px;height:38px;font-s
 #side.sb2.collapsed:hover .sb-foot{width:auto;padding:.75rem}
 #side.sb2.collapsed:not(:hover) .sb-brand{padding-left:20px}
 }
+
+/* TEMA BIRU - LENGKUNG PUTIH (laptop): kotak menu aktif tidak lagi memotong lengkungan cekung atas/bawah yang menyambung ke rel putih */
+@media(min-width:1024px){
+html #side.sb2 .nav.on{overflow:visible}
+#side.sb2 .nav.on .nav-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
