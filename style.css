@@ -1013,3 +1013,8 @@ html #side.sb2 .nav.on::after{bottom:-34px;background:radial-gradient(circle at 
 #side.sb2.collapsed:not(:hover)::before{opacity:0}
 #side.sb2.collapsed:hover::before{transition-delay:.25s}
 }
+
+/* TEMA BIRU - TULISAN REL BESAR (laptop): tulisan vertikal di rel putih 15px, jarak huruf 0.40em, tebal sedang, warna abu-abu */
+@media(min-width:1024px){
+html #side.sb2 .sb-rail::after{font-size:15px;letter-spacing:.4em;font-weight:600;color:#9aa6c4}
+}
